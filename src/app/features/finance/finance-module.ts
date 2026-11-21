@@ -19,6 +19,7 @@ import { QrCodeComponent } from 'ng-qrcode';
 import { TreasurerAccess } from './components/treasurer-access/treasurer-access';
 import { WelfareDetail } from './components/welfare-detail/welfare-detail';
 import { WelfareList } from './components/welfare-list/welfare-list';
+import { PlanLimitsCard } from '../../shared/components/plan-limits-card/plan-limits-card';
 
 
 
@@ -41,12 +42,13 @@ import { WelfareList } from './components/welfare-list/welfare-list';
     WelfareList
   ],
   imports: [
-      CommonModule,
+    CommonModule,
     ReactiveFormsModule,
     FormsModule,
     SharedModule,
     QrCodeComponent,
-    FinanceRoutingModule
+    FinanceRoutingModule,
+    PlanLimitsCard
   ],
   exports: [
     FinanceRevenueChart

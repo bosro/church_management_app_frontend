@@ -21,6 +21,10 @@ export interface Communication {
   recipient_count?: number;
   sent_count?: number;
   failed_count?: number;
+
+  send_total?: number | null;
+  send_done?: number | null;
+  send_heartbeat?: string | null;
 }
 
 export interface SmsLog {

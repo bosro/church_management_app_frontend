@@ -26,7 +26,7 @@ import { MemberService } from '../../../members/services/member.service';
 import { Member } from '../../../../models/member.model';
 import { Location } from '@angular/common';
 
-import { RequiresPlan } from '../../../../core/plan-gate';
+import { PlanGate, RequiresPlan } from '../../../../core/plan-gate';
 @Component({
   selector: 'app-giving-list',
   standalone: false,
@@ -36,6 +36,8 @@ import { RequiresPlan } from '../../../../core/plan-gate';
 export class GivingList implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
+  historyCutoff = PlanGate.historyCutoff();
+  
   transactions: any[] = [];
   categories: GivingCategory[] = [];
   categorySummaries: CategorySummary[] = [];

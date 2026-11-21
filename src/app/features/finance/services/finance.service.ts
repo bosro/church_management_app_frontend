@@ -15,6 +15,7 @@ import {
 } from '../../../models/giving.model';
 import { SupabaseService } from '../../../core/services/supabase';
 import { AuthService } from '../../../core/services/auth';
+import { PlanGate } from '../../../core/plan-gate';
 
 export interface GivingStatistics {
   total_giving: number;
@@ -284,6 +285,11 @@ export class FinanceService {
         { count: 'exact' },
       )
       .eq('church_id', churchId);
+
+    // Plan history window (e.g. Free sees the last 3 months). null = full history / not enforced.
+    // getGivingTransactionsFiltered and the CSV export both go through here too.
+    const cutoff = PlanGate.historyCutoff();
+    if (cutoff) query = query.gte('transaction_date', cutoff);
 
     if (isBranchPastor && branchId) query = query.eq('branch_id', branchId);
     if (filters?.startDate)

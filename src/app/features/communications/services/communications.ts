@@ -220,47 +220,54 @@ createCommunication(communicationData: {
 
   // ==================== SEND ====================
 
-  sendCommunication(communicationId: string): Observable<Communication> {
+  sendCommunication(communicationId: string, resume = false): Observable<Communication> {
     const churchId = this.authService.getChurchId();
 
     return from(
       (async () => {
-        const { data: communication, error: fetchErr } =
-          await this.supabase.client
-            .from('communications')
-            .select('*')
-            .eq('id', communicationId)
-            .eq('church_id', churchId)
-            .single();
+        const { data: communication, error: fetchErr } = await this.supabase.client
+          .from('communications')
+          .select('*')
+          .eq('id', communicationId)
+          .eq('church_id', churchId)
+          .single();
 
-        if (fetchErr || !communication)
-          throw new Error('Communication not found or access denied');
-        if (communication.status === 'sent')
-          throw new Error('Communication already sent');
-        if (communication.status === 'sending')
-          throw new Error('Communication is already being sent');
+        if (fetchErr || !communication) throw new Error('Communication not found or access denied');
+        if (communication.status === 'sent') throw new Error('Communication already sent');
 
-        const { data: fnData, error: fnErr } =
-          await this.supabase.client.functions.invoke('send-communication', {
-            body: { communicationId },
-          });
+        // The server sends for up to ~100s at a time, then asks us to call again ("partial").
+        // People who already received the message are skipped, so repeating a call is safe.
+        let continuation = false;
+        for (let round = 0; round < 30; round++) {
+          const { data: fnData, error: fnErr } = await this.supabase.client.functions.invoke(
+            'send-communication',
+            { body: { communicationId, resume, continuation } },
+          );
 
-        if (fnErr) {
-          await this.supabase.client
-            .from('communications')
-            .update({ status: 'draft' })
-            .eq('id', communicationId);
-          throw new Error(fnErr.message || 'Edge function failed');
-        }
+          if (fnErr) {
+            // Do NOT touch the status: the server may still be sending, or stopped halfway.
+            // Either way the message can be resumed from the Communications list.
+            const lost = /failed to send a request|fetch|network/i.test(fnErr.message || '');
+            throw new Error(
+              lost
+                ? 'Connection lost. The message may be partly sent. Open Communications and tap "Resume" to finish — nobody gets it twice.'
+                : fnErr.message || 'Edge function failed',
+            );
+          }
 
-        if (!fnData?.success) {
-          // Plan blocks (feature not in plan / SMS allowance used up) keep the message as a draft
-          const planBlocked = ['FEATURE_LOCKED', 'SMS_LIMIT_REACHED', 'SMS_BLOCKED', 'SMS_CAP_REACHED'].includes(fnData?.code);
-          await this.supabase.client
-            .from('communications')
-            .update({ status: planBlocked ? 'draft' : 'failed' })
-            .eq('id', communicationId);
-          throw new Error(fnData?.error || 'Send failed');
+          if (!fnData?.success) {
+            if (fnData?.code === 'STILL_SENDING') throw new Error(fnData.error);
+            // Plan blocks (feature not in plan / SMS allowance used up) keep the message as a draft
+            const planBlocked = ['FEATURE_LOCKED', 'SMS_LIMIT_REACHED', 'SMS_BLOCKED', 'SMS_CAP_REACHED'].includes(fnData?.code);
+            await this.supabase.client
+              .from('communications')
+              .update({ status: planBlocked ? 'draft' : 'failed' })
+              .eq('id', communicationId);
+            throw new Error(fnData?.error || 'Send failed');
+          }
+
+          if (fnData.partial) { continuation = true; continue; }
+          break;
         }
 
         const { data: updated } = await this.supabase.client
@@ -316,14 +323,14 @@ createCommunication(communicationData: {
    * Sends a message with a live progress toast ("Sending… 40%") that turns into a "Done" toast.
    * The send and the toast keep going even if the user leaves the page; pages can also subscribe for the numbers.
    */
-  sendWithProgress(communicationId: string, type: CommunicationType, title?: string): Observable<SendProgress> {
+  sendWithProgress(communicationId: string, type: CommunicationType, title?: string, resume = false): Observable<SendProgress> {
     const toastId = `send-${communicationId}`;
     const label = title ? ` “${title.length > 40 ? title.slice(0, 40) + '…' : title}”` : '';
     const out = new ReplaySubject<SendProgress>(1);
 
     this.toast.progress(toastId, `Sending${label}`, 0, 'Starting…');
 
-    this.sendAndPoll(communicationId, type).subscribe({
+    this.sendAndPoll(communicationId, type, 1000, resume).subscribe({
       next: (p) => {
         out.next(p);
         if (!p.done) {
@@ -352,7 +359,7 @@ createCommunication(communicationData: {
     return out.asObservable();
   }
 
-  private sendAndPoll(communicationId: string, type: CommunicationType, pollMs = 1000): Observable<SendProgress> {
+  private sendAndPoll(communicationId: string, type: CommunicationType, pollMs = 1000, resume = false): Observable<SendProgress> {
     return new Observable<SendProgress>((subscriber) => {
       let finished = false;
 
@@ -368,7 +375,7 @@ createCommunication(communicationData: {
       };
       loop();
 
-      this.sendCommunication(communicationId).subscribe({
+      this.sendCommunication(communicationId, resume).subscribe({
         next: async () => {
           finished = true;
           let last: SendProgress;
@@ -595,5 +602,3 @@ createCommunication(communicationData: {
     return Math.ceil(length / 153);
   }
 }
-
-

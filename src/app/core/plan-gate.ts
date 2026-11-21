@@ -1,41 +1,63 @@
-// src/app/core/plan-gate.ts
-// One place that decides "may this church use this paid feature right now?" for
-// buttons that are not tied to a route (e.g. Export). Usage:
-//
-//   @RequiresPlan('export')
-//   exportReport(): void { ... }
-//
-// While platform_settings.enforce_plan_limits = 'false' (default) the decorator does NOTHING.
-// When it is 'true' and the church's plan lacks the feature, the method does not run and a
-// "Upgrade required" pop-up (rendered once in app.html) is shown instead.
+// src/app/core/plan-gate.ts  — COMPLETE FILE (replaces the old one)
+// One place that decides "may this church use this paid feature right now?" and tells them WHICH plan unlocks it.
+//   @RequiresPlan('export')   on a button's method   → shows the upgrade pop-up instead of running
+//   PlanGate.allow('expenses')                         → true/false (pop-up shown on false)
+//   PlanGate.has('giving_receipts')                    → true/false, silent (for hiding/locking UI)
+// While platform_settings.enforce_plan_limits = 'false' nothing is ever blocked.
 import { Subject } from 'rxjs';
 
-export type GatedFeature = 'export' | 'communications' | 'reports' | 'custom_branding';
+export type GatedFeature =
+  | 'export' | 'communications' | 'reports' | 'custom_branding'
+  | 'expenses' | 'giving_receipts' | 'pledges';
 
 export class PlanGate {
-  /** set by SubscriptionService when the status is loaded */
   static enforcement = false;
   static checker: ((feature: GatedFeature) => boolean) | null = null;
+  /** "Starter plan (GHS 30/month)" – the cheapest plan that unlocks the feature. Set by SubscriptionService. */
+  static planFinder: ((feature: GatedFeature) => string) | null = null;
+  /** months of giving history this plan can see (null = all). Set by SubscriptionService. */
+  static historyMonths: (() => number | null) | null = null;
 
   static readonly prompt$ = new Subject<{ feature: GatedFeature; message: string }>();
 
-  private static messages: Record<GatedFeature, string> = {
-    export: 'Exporting data (Excel, CSV, PDF) is available on the Starter plan and above.',
-    communications: 'Sending SMS and email messages is available on the Starter plan and above.',
-    reports: 'Advanced reports are available on the Growth plan and above.',
-    custom_branding: 'Custom branding is available on the Premium plan.',
+  private static what: Record<GatedFeature, string> = {
+    export: 'Exporting data (Excel, CSV, PDF)',
+    communications: 'Sending SMS and email messages',
+    reports: 'Advanced reports',
+    custom_branding: 'Custom branding',
+    expenses: 'Expense tracking',
+    giving_receipts: 'SMS and email giving receipts',
+    pledges: 'Pledges',
   };
 
-  /** true = go ahead. false = blocked (pop-up shown). Never blocks when unsure. */
-  static allow(feature: GatedFeature): boolean {
+  static message(feature: GatedFeature): string {
+    let plan = 'a paid plan';
+    try { plan = PlanGate.planFinder?.(feature) || plan; } catch { /* keep default */ }
+    return `${PlanGate.what[feature]} is available on the ${plan} and above.`;
+  }
+
+  /** Silent check (no pop-up). Never blocks when unsure. */
+  static has(feature: GatedFeature): boolean {
     if (!PlanGate.enforcement || !PlanGate.checker) return true;
-    try {
-      if (PlanGate.checker(feature)) return true;
-    } catch {
-      return true;
-    }
-    PlanGate.prompt$.next({ feature, message: PlanGate.messages[feature] });
+    try { return PlanGate.checker(feature); } catch { return true; }
+  }
+
+  /** true = go ahead. false = blocked (pop-up shown). */
+  static allow(feature: GatedFeature): boolean {
+    if (PlanGate.has(feature)) return true;
+    PlanGate.prompt$.next({ feature, message: PlanGate.message(feature) });
     return false;
+  }
+
+  /** 'YYYY-MM-DD' = oldest giving date this plan may see, or null for no limit */
+  static historyCutoff(): string | null {
+    if (!PlanGate.enforcement) return null;
+    let m: number | null = null;
+    try { m = PlanGate.historyMonths?.() ?? null; } catch { m = null; }
+    if (!m || m <= 0) return null;
+    const d = new Date();
+    d.setMonth(d.getMonth() - m);
+    return d.toISOString().slice(0, 10);
   }
 }
 

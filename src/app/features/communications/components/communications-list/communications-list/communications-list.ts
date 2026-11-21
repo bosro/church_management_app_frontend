@@ -36,6 +36,8 @@ export class CommunicationsList implements OnInit, OnDestroy {
   canManageCommunications = false;
   canSendCommunications = false;
 
+  
+
   constructor(
     private communicationsService: CommunicationsService,
     private router: Router,
@@ -178,6 +180,21 @@ export class CommunicationsList implements OnInit, OnDestroy {
           console.error('Send error:', error);
           this.loadCommunications();
         },
+      });
+  }
+
+    /** Finish a message that stopped halfway (internet dropped / timed out). Already-delivered people are skipped. */
+  resumeCommunication(communicationId: string, event: MouseEvent): void {
+    event.stopPropagation();
+    const c = this.communications.find((x) => x.id === communicationId);
+    if (!c) return;
+    if (!confirm(`Resume sending "${c.title}"? People who already received it will be skipped.`)) return;
+
+    this.communicationsService
+      .sendWithProgress(communicationId, c.communication_type, c.title, true)
+      .subscribe({
+        next: (p) => { if (p.done) { this.loadCommunications(); this.loadStatistics(); } },
+        error: (e) => { this.errorMessage = e.message || 'Could not resume'; this.loadCommunications(); },
       });
   }
 

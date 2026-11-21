@@ -143,6 +143,24 @@
             <i [class]="plan.can_remove_ads ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
             Ad-free
           </div>
+          <div class="feature-item" [class.enabled]="plan.can_track_expenses !== false">
+            <i [class]="plan.can_track_expenses !== false ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
+            Expense tracking
+          </div>
+          <div class="feature-item" [class.enabled]="plan.can_send_giving_receipts !== false">
+            <i [class]="plan.can_send_giving_receipts !== false ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
+            Giving receipts
+          </div>
+          <div class="feature-item" [class.enabled]="plan.can_use_pledges !== false">
+            <i [class]="plan.can_use_pledges !== false ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
+            Pledges
+          </div>
+          <div class="feature-item enabled">
+            <i class="ri-price-tag-3-line"></i> {{ plan.max_giving_categories == null ? 'Unlimited' : plan.max_giving_categories }} giving categories
+          </div>
+          <div class="feature-item enabled">
+            <i class="ri-history-line"></i> {{ plan.history_months == null ? 'Full giving history' : plan.history_months + ' months of giving history' }}
+          </div>
           <div class="feature-item enabled">
             <i class="ri-message-3-line"></i> {{ smsLabel(plan) }}
           </div>
@@ -249,6 +267,16 @@
           <label>Max Departments</label>
           <input type="number" class="form-control" [(ngModel)]="planForm.max_ministries" min="0" />
         </div>
+        <div class="form-group">
+          <label>Max Giving Categories</label>
+          <input type="number" class="form-control" [(ngModel)]="planForm.max_giving_categories" min="0"
+            placeholder="empty = unlimited" />
+        </div>
+        <div class="form-group">
+          <label>Giving history (months)</label>
+          <input type="number" class="form-control" [(ngModel)]="planForm.history_months" min="0"
+            placeholder="empty = all history" />
+        </div>
       </div>
 
       <h4 class="section-label">Messaging, support &amp; display</h4>
@@ -308,6 +336,27 @@
           <span>Custom Branding</span>
           <label class="toggle">
             <input type="checkbox" [(ngModel)]="planForm.can_custom_branding" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>Expense tracking</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="planForm.can_track_expenses" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>SMS / email giving receipts</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="planForm.can_send_giving_receipts" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>Pledges</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="planForm.can_use_pledges" />
             <span class="toggle-slider"></span>
           </label>
         </label>

@@ -3,6 +3,13 @@
   <app-sidebar></app-sidebar>
   <div class="dashboard-content">
     <app-header></app-header>
+
+    <div *ngIf="historyCutoff"
+      style="background:#f5f0ff;color:#3b1d7a;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px">
+      🔒 Your plan shows giving since {{ historyCutoff | date:'mediumDate' }}. Older records are safe — upgrade to see
+      them.
+      <a routerLink="/main/settings" [queryParams]="{ tab: 'subscription' }">See plans</a>
+    </div>
     <div class="dashboard-body">
       <div class="giving-list-container">
         <button class="btn-back" (click)="goBack()">

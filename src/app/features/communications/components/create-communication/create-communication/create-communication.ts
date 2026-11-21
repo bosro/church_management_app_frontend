@@ -30,6 +30,7 @@ import {
   BulkMembershipService,
   BulkTarget,
 } from '../../../../members/services/bulk-membership.service';
+import { MessageTemplatesService, SavedTemplate } from '../../../services/message-template.service';
 
 interface MessageTemplate {
   name: string;
@@ -113,6 +114,11 @@ export class CreateCommunication implements OnInit, OnDestroy {
     { name: 'Prayer Request Response',message: 'Dear {name}, we are praying for you. Remember that God is with you always.' },
   ];
 
+    savedTemplates: SavedTemplate[] = [];
+  templateName = '';
+  savingTemplate = false;
+  templateMsg = '';
+  
   canManageCommunications = false;
   sendingAs = '';
   /** The church's approved sender IDs; the message can use any of them */
@@ -129,6 +135,7 @@ export class CreateCommunication implements OnInit, OnDestroy {
     public permissionService: PermissionService,
     private authService: AuthService,
     private senderIdService: SenderIdService,
+    private templatesService: MessageTemplatesService,
   ) {}
 
   ngOnInit(): void {
@@ -144,6 +151,7 @@ export class CreateCommunication implements OnInit, OnDestroy {
     this.setupCustomSearch();
     this.loadSavedGroups();
     this.loadImportTargets();
+    this.loadSavedTemplates()
   }
 
   ngOnDestroy(): void {
@@ -462,6 +470,35 @@ export class CreateCommunication implements OnInit, OnDestroy {
 
   applyTemplate(template: MessageTemplate): void {
     this.communicationForm.patchValue({ title: template.name, message: template.message });
+  }
+
+    async loadSavedTemplates(): Promise<void> {
+    try { this.savedTemplates = await this.templatesService.list(); } catch { this.savedTemplates = []; }
+  }
+
+  async saveCurrentAsTemplate(): Promise<void> {
+    const message = (this.communicationForm.value?.message || '').trim();
+    const name = (this.templateName || this.communicationForm.value?.title || '').trim();
+    if (!message) { this.templateMsg = 'Type your message first.'; return; }
+    if (!name) { this.templateMsg = 'Give the template a name.'; return; }
+    this.savingTemplate = true; this.templateMsg = '';
+    try {
+      const t = await this.templatesService.save(name, message);
+      this.savedTemplates = [t, ...this.savedTemplates];
+      this.templateName = '';
+      this.templateMsg = 'Template saved.';
+    } catch (e: any) { this.templateMsg = e?.message || 'Could not save template.'; }
+    this.savingTemplate = false;
+    setTimeout(() => (this.templateMsg = ''), 3000);
+  }
+
+  async deleteSavedTemplate(t: SavedTemplate, event: Event): Promise<void> {
+    event.stopPropagation();
+    if (!confirm(`Delete template "${t.name}"?`)) return;
+    try {
+      await this.templatesService.remove(t.id);
+      this.savedTemplates = this.savedTemplates.filter((x) => x.id !== t.id);
+    } catch (e: any) { this.templateMsg = e?.message || 'Could not delete.'; }
   }
 
   // ── Submit ─────────────────────────────────────────────────────────────────

@@ -13,7 +13,8 @@
             <div>
               <h1>New Message</h1>
               <p class="subtitle">Send SMS or email to your members</p>
-              <a *ngIf="sendingAs && senderOptions.length <= 1" routerLink="/main/communications/sender-id" class="sending-as" title="Change sender ID">
+              <a *ngIf="sendingAs && senderOptions.length <= 1" routerLink="/main/communications/sender-id"
+                class="sending-as" title="Change sender ID">
                 <i class="ri-broadcast-line"></i> SMS sent as <strong>{{ sendingAs }}</strong>
               </a>
               <label *ngIf="senderOptions.length > 1" class="sending-as sender-pick">
@@ -48,22 +49,24 @@
                 <i class="ri-error-warning-line" *ngIf="sendProgress.done && sendProgress.failed > 0"></i>
                 <span *ngIf="!sendProgress.done">Sending messages...</span>
                 <span *ngIf="sendProgress.done && sendProgress.failed === 0">All messages sent</span>
-                <span *ngIf="sendProgress.done && sendProgress.failed > 0 && sendProgress.sent > 0">Sent with some failures</span>
+                <span *ngIf="sendProgress.done && sendProgress.failed > 0 && sendProgress.sent > 0">Sent with some
+                  failures</span>
                 <span *ngIf="sendProgress.done && sendProgress.failed > 0 && sendProgress.sent === 0">Send failed</span>
               </div>
               <span class="progress-percent">{{ sendProgress.percent }}%</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill"
-                [style.width.%]="sendProgress.percent"
-                [style.background]="getProgressBarColor()"
-                [class.progress-fill--animated]="!sendProgress.done">
+              <div class="progress-fill" [style.width.%]="sendProgress.percent"
+                [style.background]="getProgressBarColor()" [class.progress-fill--animated]="!sendProgress.done">
               </div>
             </div>
             <div class="progress-counts" *ngIf="sendProgress.total > 0">
-              <div class="count-item count-sent"><i class="ri-check-line"></i><span>{{ sendProgress.sent }} sent</span></div>
-              <div class="count-item count-failed" *ngIf="sendProgress.failed > 0"><i class="ri-close-line"></i><span>{{ sendProgress.failed }} failed</span></div>
-              <div class="count-item count-total"><i class="ri-group-line"></i><span>{{ sendProgress.processed }} of {{ sendProgress.total }} recipients</span></div>
+              <div class="count-item count-sent"><i class="ri-check-line"></i><span>{{ sendProgress.sent }} sent</span>
+              </div>
+              <div class="count-item count-failed" *ngIf="sendProgress.failed > 0"><i class="ri-close-line"></i><span>{{
+                  sendProgress.failed }} failed</span></div>
+              <div class="count-item count-total"><i class="ri-group-line"></i><span>{{ sendProgress.processed }} of {{
+                  sendProgress.total }} recipients</span></div>
             </div>
             <div class="progress-waiting" *ngIf="sendProgress.total === 0 && !sendProgress.done">
               <i class="ri-loader-4-line spin"></i>
@@ -83,8 +86,7 @@
                   <!-- Title -->
                   <div class="form-group full-width">
                     <label for="title">Message Title *</label>
-                    <input id="title" type="text" formControlName="title"
-                      placeholder="e.g., Sunday Service Reminder"
+                    <input id="title" type="text" formControlName="title" placeholder="e.g., Sunday Service Reminder"
                       [class.error]="communicationForm.get('title')?.invalid && communicationForm.get('title')?.touched" />
                     <span *ngIf="communicationForm.get('title')?.invalid && communicationForm.get('title')?.touched"
                       class="error-message">{{ getErrorMessage('title') }}</span>
@@ -113,12 +115,16 @@
                     <label>Select Member *</label>
                     <div *ngIf="selectedMember" class="selected-member-card">
                       <div class="selected-member-avatar">
-                        <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url" [alt]="selectedMember.first_name" />
-                        <div *ngIf="!selectedMember.photo_url" class="avatar-initials">{{ getMemberInitials(selectedMember) }}</div>
+                        <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url"
+                          [alt]="selectedMember.first_name" />
+                        <div *ngIf="!selectedMember.photo_url" class="avatar-initials">{{
+                          getMemberInitials(selectedMember) }}</div>
                       </div>
                       <div class="selected-member-info">
-                        <p class="selected-member-name">{{ selectedMember.first_name }} {{ selectedMember.last_name }}</p>
-                        <p class="selected-member-meta" *ngIf="selectedMember.member_number">{{ selectedMember.member_number }}</p>
+                        <p class="selected-member-name">{{ selectedMember.first_name }} {{ selectedMember.last_name }}
+                        </p>
+                        <p class="selected-member-meta" *ngIf="selectedMember.member_number">{{
+                          selectedMember.member_number }}</p>
                       </div>
                       <button type="button" class="btn-clear-member" (click)="clearSelectedMember()">
                         <i class="ri-close-line"></i>
@@ -127,12 +133,9 @@
                     <div class="member-search-wrapper" *ngIf="!selectedMember">
                       <div class="member-search-input-row">
                         <i class="ri-search-line member-search-icon"></i>
-                        <input type="text" class="member-search-input"
-                          [value]="memberSearchQuery"
-                          (input)="onMemberSearchInput($event)"
-                          (blur)="onMemberSearchBlur()"
-                          placeholder="Search by name or member number..."
-                          autocomplete="off" />
+                        <input type="text" class="member-search-input" [value]="memberSearchQuery"
+                          (input)="onMemberSearchInput($event)" (blur)="onMemberSearchBlur()"
+                          placeholder="Search by name or member number..." autocomplete="off" />
                         <i class="ri-loader-4-line spin" *ngIf="searchingMembers"></i>
                       </div>
                       <div class="member-dropdown" *ngIf="showMemberDropdown && memberSearchResults.length > 0">
@@ -140,7 +143,8 @@
                           (mousedown)="selectMember(member)">
                           <div class="dropdown-member-avatar">
                             <img *ngIf="member.photo_url" [src]="member.photo_url" [alt]="member.first_name" />
-                            <div *ngIf="!member.photo_url" class="avatar-initials-sm">{{ getMemberInitials(member) }}</div>
+                            <div *ngIf="!member.photo_url" class="avatar-initials-sm">{{ getMemberInitials(member) }}
+                            </div>
                           </div>
                           <div class="dropdown-member-info">
                             <p class="dropdown-member-name">{{ member.first_name }} {{ member.last_name }}</p>
@@ -171,9 +175,11 @@
                         <select class="group-select" aria-label="Load a saved group"
                           (change)="onLoadGroup($any($event.target).value); $any($event.target).value = ''">
                           <option value="">
-                            {{ loadingGroups ? 'Loading groups…' : (savedGroups.length ? 'Load a saved group…' : 'No saved groups yet') }}
+                            {{ loadingGroups ? 'Loading groups…' : (savedGroups.length ? 'Load a saved group…' : 'No
+                            saved groups yet') }}
                           </option>
-                          <option *ngFor="let g of savedGroups" [value]="g.id">{{ g.name }} ({{ g.member_count }})</option>
+                          <option *ngFor="let g of savedGroups" [value]="g.id">{{ g.name }} ({{ g.member_count }})
+                          </option>
                         </select>
                       </div>
 
@@ -191,7 +197,8 @@
                           <option value="" [selected]="!importTargetId">
                             {{ loadingImportTargets ? 'Loading…' : 'Add everyone from a ' + importTypeLabel + '…' }}
                           </option>
-                          <option *ngFor="let t of importTargets" [value]="t.id" [selected]="t.id === importTargetId">{{ t.name }}</option>
+                          <option *ngFor="let t of importTargets" [value]="t.id" [selected]="t.id === importTargetId">{{
+                            t.name }}</option>
                         </select>
                         <button type="button" class="btn-group-add" (click)="addFromTarget()"
                           [disabled]="!importTargetId || importing">
@@ -199,20 +206,19 @@
                         </button>
                       </div>
 
-                      <p class="group-feedback group-ok" *ngIf="groupMessage"><i class="ri-checkbox-circle-line"></i> {{ groupMessage }}</p>
-                      <p class="group-feedback group-bad" *ngIf="groupError"><i class="ri-error-warning-line"></i> {{ groupError }}</p>
+                      <p class="group-feedback group-ok" *ngIf="groupMessage"><i class="ri-checkbox-circle-line"></i> {{
+                        groupMessage }}</p>
+                      <p class="group-feedback group-bad" *ngIf="groupError"><i class="ri-error-warning-line"></i> {{
+                        groupError }}</p>
                     </div>
 
                     <!-- Search input -->
                     <div class="member-search-wrapper">
                       <div class="member-search-input-row">
                         <i class="ri-search-line member-search-icon"></i>
-                        <input type="text" class="member-search-input"
-                          [value]="customSearchQuery"
-                          (input)="onCustomSearchInput($event)"
-                          (blur)="onCustomSearchBlur()"
-                          placeholder="Search members to add..."
-                          autocomplete="off" />
+                        <input type="text" class="member-search-input" [value]="customSearchQuery"
+                          (input)="onCustomSearchInput($event)" (blur)="onCustomSearchBlur()"
+                          placeholder="Search members to add..." autocomplete="off" />
                         <i class="ri-loader-4-line spin" *ngIf="searchingCustom"></i>
                       </div>
 
@@ -222,7 +228,8 @@
                           (mousedown)="addToCustomList(member)">
                           <div class="dropdown-member-avatar">
                             <img *ngIf="member.photo_url" [src]="member.photo_url" [alt]="member.first_name" />
-                            <div *ngIf="!member.photo_url" class="avatar-initials-sm">{{ getMemberInitials(member) }}</div>
+                            <div *ngIf="!member.photo_url" class="avatar-initials-sm">{{ getMemberInitials(member) }}
+                            </div>
                           </div>
                           <div class="dropdown-member-info">
                             <p class="dropdown-member-name">{{ member.first_name }} {{ member.last_name }}</p>
@@ -256,26 +263,32 @@
                       <!-- Save group panel -->
                       <div class="save-group-panel" *ngIf="showSaveGroup">
                         <label for="group-name">Group name</label>
-                        <input id="group-name" type="text" maxlength="80" placeholder="e.g. Choir, Youth Leaders, Ushers"
-                          [value]="saveGroupName" (input)="saveGroupName = $any($event.target).value" />
+                        <input id="group-name" type="text" maxlength="80"
+                          placeholder="e.g. Choir, Youth Leaders, Ushers" [value]="saveGroupName"
+                          (input)="saveGroupName = $any($event.target).value" />
                         <div class="save-group-actions">
-                          <button type="button" class="btn-group-primary" (click)="confirmSaveGroup(false)" [disabled]="savingGroup">
+                          <button type="button" class="btn-group-primary" (click)="confirmSaveGroup(false)"
+                            [disabled]="savingGroup">
                             {{ savingGroup ? 'Saving…' : 'Save as new group' }}
                           </button>
                           <button type="button" class="btn-group-primary alt" *ngIf="activeGroup"
                             (click)="confirmSaveGroup(true)" [disabled]="savingGroup">
                             Update “{{ activeGroup.name }}”
                           </button>
-                          <button type="button" class="btn-group-ghost" (click)="showSaveGroup = false" [disabled]="savingGroup">Cancel</button>
+                          <button type="button" class="btn-group-ghost" (click)="showSaveGroup = false"
+                            [disabled]="savingGroup">Cancel</button>
                         </div>
                         <div class="delete-group-row" *ngIf="activeGroup">
-                          <button type="button" class="btn-group-danger" *ngIf="!confirmDeleteGroup" (click)="confirmDeleteGroup = true">
+                          <button type="button" class="btn-group-danger" *ngIf="!confirmDeleteGroup"
+                            (click)="confirmDeleteGroup = true">
                             <i class="ri-delete-bin-line"></i> Delete saved group “{{ activeGroup.name }}”
                           </button>
                           <span *ngIf="confirmDeleteGroup" class="delete-confirm">
                             Delete this saved group? (Members are not deleted.)
-                            <button type="button" class="btn-group-danger solid" (click)="deleteActiveGroup()" [disabled]="savingGroup">Yes, delete</button>
-                            <button type="button" class="btn-group-ghost" (click)="confirmDeleteGroup = false">Keep</button>
+                            <button type="button" class="btn-group-danger solid" (click)="deleteActiveGroup()"
+                              [disabled]="savingGroup">Yes, delete</button>
+                            <button type="button" class="btn-group-ghost"
+                              (click)="confirmDeleteGroup = false">Keep</button>
                           </span>
                         </div>
                       </div>
@@ -310,13 +323,13 @@
                   <!-- Message -->
                   <div class="form-group full-width">
                     <label for="message">Message *</label>
-                    <textarea id="message" formControlName="message" placeholder="Type your message here..."
-                      rows="6"
+                    <textarea id="message" formControlName="message" placeholder="Type your message here..." rows="6"
                       [class.error]="communicationForm.get('message')?.invalid && communicationForm.get('message')?.touched"></textarea>
                     <div class="character-count">
                       {{ getCharacterCount() }} characters
                       <span *ngIf="communicationForm.get('communication_type')?.value === 'sms'" class="sms-note">
-                        (SMS: ~{{ Math.ceil(getCharacterCount() / 160) }} message{{ Math.ceil(getCharacterCount() / 160) > 1 ? 's' : '' }})
+                        (SMS: ~{{ Math.ceil(getCharacterCount() / 160) }} message{{ Math.ceil(getCharacterCount() / 160)
+                        > 1 ? 's' : '' }})
                       </span>
                     </div>
                     <span *ngIf="communicationForm.get('message')?.invalid && communicationForm.get('message')?.touched"
@@ -356,6 +369,32 @@
           <div class="templates-sidebar">
             <h3>Message Templates</h3>
             <p class="sidebar-hint">Click to use a template</p>
+
+            <div class="save-template-box"
+              style="margin:0 0 14px;padding:12px;border:1px dashed #c4b5fd;border-radius:10px;background:#faf5ff">
+              <strong style="font-size:13px">Save this message as a template</strong>
+              <input type="text" class="form-control" style="margin-top:8px" [(ngModel)]="templateName"
+                [ngModelOptions]="{standalone: true}" placeholder="Template name (e.g. Churchmann intro)" />
+              <button type="button" class="btn-primary" style="margin-top:8px;width:100%"
+                (click)="saveCurrentAsTemplate()" [disabled]="savingTemplate">
+                <i class="ri-save-line"></i> {{ savingTemplate ? 'Saving…' : 'Save template' }}
+              </button>
+              <small *ngIf="templateMsg" style="display:block;margin-top:6px;color:#6b7280">{{ templateMsg }}</small>
+            </div>
+
+            <div class="templates-list" *ngIf="savedTemplates.length">
+              <h4 style="margin:4px 0 8px;font-size:13px;color:#6b7280">My templates</h4>
+              <div *ngFor="let template of savedTemplates" class="template-card" (click)="applyTemplate(template)">
+                <h4>{{ template.name }}
+                  <button type="button" title="Delete" (click)="deleteSavedTemplate(template, $event)"
+                    style="float:right;border:0;background:none;cursor:pointer;color:#dc2626"><i
+                      class="ri-delete-bin-line"></i></button>
+                </h4>
+                <p>{{ template.message }}</p>
+                <span class="use-template"><i class="ri-add-circle-line"></i> Use Template</span>
+              </div>
+            </div>
+            <h4 *ngIf="savedTemplates.length" style="margin:12px 0 8px;font-size:13px;color:#6b7280">Built-in</h4>
             <div class="templates-list">
               <div *ngFor="let template of messageTemplates" class="template-card" (click)="applyTemplate(template)">
                 <h4>{{ template.name }}</h4>
@@ -365,7 +404,9 @@
             </div>
             <div class="template-info">
               <i class="ri-information-line"></i>
-              <p><strong>Filled in for each person automatically:</strong> {{ '{name}' }}, {{ '{first_name}' }}, {{ '{last_name}' }}, {{ '{church_name}' }}. Things like {{ '{date}' }}, {{ '{time}' }}, {{ '{event_name}' }} or {{ '{amount}' }} are not automatic — type the real details in place of them.</p>
+              <p><strong>Filled in for each person automatically:</strong> {{ '{name}' }}, {{ '{first_name}' }}, {{
+                '{last_name}' }}, {{ '{church_name}' }}. Things like {{ '{date}' }}, {{ '{time}' }}, {{ '{event_name}'
+                }} or {{ '{amount}' }} are not automatic — type the real details in place of them.</p>
             </div>
           </div>
         </div>

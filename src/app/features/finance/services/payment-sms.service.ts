@@ -11,6 +11,7 @@ import { SupabaseService } from '../../../core/services/supabase';
 import { AuthService } from '../../../core/services/auth';
 import { PermissionService } from '../../../core/services/permission.service';
 import { CommunicationsService } from '../../communications/services/communications';
+import { PlanGate } from '../../../core/plan-gate';
 
 export interface SmsResult {
   sent: boolean;
@@ -26,12 +27,18 @@ export class PaymentSmsService {
     private authService: AuthService,
     private permissions: PermissionService,
     private communications: CommunicationsService,
-  ) {}
+  ) { }
 
   /** Same people who may use Communications may send payment alerts. */
+  // get canSendAlerts(): boolean {
+  //   return this.communications.canManageCommunications() || this.permissions.communications.send;
+  // }
+
   get canSendAlerts(): boolean {
-    return this.communications.canManageCommunications() || this.permissions.communications.send;
+    return PlanGate.has('giving_receipts') && (this.communications.canManageCommunications() || this.permissions.communications.send);
   }
+  /** true when the SMS/email receipt box should show a "paid plan" hint instead */
+  get receiptsLocked(): boolean { return !PlanGate.has('giving_receipts'); }
 
   // ── Public API ─────────────────────────────────────────────────────────────
 
@@ -142,6 +149,9 @@ export class PaymentSmsService {
       return null;
     }
   }
+
+
+
 
   private async getChurchName(): Promise<string> {
     if (this.churchName !== null) return this.churchName;

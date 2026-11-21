@@ -1,5 +1,5 @@
 // subscription.service.ts
-import { PlanGate } from '../plan-gate';
+import { PlanGate, GatedFeature } from '../plan-gate';
 import { Injectable } from '@angular/core';
 import { Observable, from, BehaviorSubject, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -29,8 +29,15 @@ export interface SubscriptionPlan {
   tagline?: string | null;
   sort_order?: number;
   plan_features?: string[];
-    price_monthly_usd?: number | null;
+  price_monthly_usd?: number | null;
   price_yearly_usd?: number | null;
+
+  // added by finance_tiers.sql
+  can_track_expenses?: boolean;
+  can_send_giving_receipts?: boolean;
+  can_use_pledges?: boolean;
+  max_giving_categories?: number | null;
+  history_months?: number | null;
 }
 
 export type SubscriptionState = 'free' | 'active' | 'expiring' | 'grace' | 'expired' | 'complimentary';
@@ -81,6 +88,9 @@ export class SubscriptionService {
   private statusSubject = new BehaviorSubject<SubscriptionStatus | null>(null);
   public status$ = this.statusSubject.asObservable();
 
+  /** Plans cached so PlanGate can name the cheapest plan that unlocks a feature. */
+  private cachedPlans: SubscriptionPlan[] = [];
+
   constructor(
     private supabase: SupabaseService,
     private authService: AuthService,
@@ -126,6 +136,12 @@ export class SubscriptionService {
       // arm the global feature gate (does nothing unless enforce_plan_limits = 'true')
       PlanGate.enforcement = await this.isEnforcementOn();
       PlanGate.checker = (f) => this.canUseFeature(f);
+      this.getPlans().subscribe({
+        next: (p) => (this.cachedPlans = p || []),
+        error: () => (this.cachedPlans = []),
+      });
+      PlanGate.planFinder = (f) => this.cheapestPlanFor(f);
+      PlanGate.historyMonths = () => this.statusSubject.value?.plan.history_months ?? null;
     } catch (err) {
       console.error('Failed to load subscription status:', err);
     }
@@ -133,6 +149,8 @@ export class SubscriptionService {
 
   clearStatus(): void {
     PlanGate.checker = null;
+    PlanGate.planFinder = null;
+    PlanGate.historyMonths = null;
     PlanGate.enforcement = false;
     this.statusSubject.next(null);
   }
@@ -205,9 +223,7 @@ export class SubscriptionService {
 
   // ─── Feature Access ──────────────────────────────────────────────
 
-  canUseFeature(
-    feature: 'export' | 'communications' | 'reports' | 'custom_branding',
-  ): boolean {
+  canUseFeature(feature: GatedFeature): boolean {
     const status = this.statusSubject.value;
     if (!status) return false;
 
@@ -216,9 +232,30 @@ export class SubscriptionService {
       communications: status.plan.can_send_communications,
       reports: status.plan.can_use_reports,
       custom_branding: status.plan.can_custom_branding,
+      // finance features: fail open when the column does not exist yet
+      expenses: status.plan.can_track_expenses !== false,
+      giving_receipts: status.plan.can_send_giving_receipts !== false,
+      pledges: status.plan.can_use_pledges !== false,
     };
 
     return featureMap[feature] ?? false;
+  }
+
+  /** "Starter plan (GHS 30/month)" – the cheapest plan that unlocks the feature. */
+  cheapestPlanFor(feature: GatedFeature): string {
+    const flag: Record<GatedFeature, (p: SubscriptionPlan) => boolean> = {
+      export: (p) => p.can_export,
+      communications: (p) => p.can_send_communications,
+      reports: (p) => p.can_use_reports,
+      custom_branding: (p) => p.can_custom_branding,
+      expenses: (p) => p.can_track_expenses !== false,
+      giving_receipts: (p) => p.can_send_giving_receipts !== false,
+      pledges: (p) => p.can_use_pledges !== false,
+    };
+    const hit = [...this.cachedPlans]
+      .sort((a, b) => Number(a.price_monthly) - Number(b.price_monthly))
+      .find((p) => flag[feature](p));
+    return hit ? `${hit.name} plan (${hit.currency} ${Number(hit.price_monthly)}/month)` : 'a paid plan';
   }
 
   // ─── Plan enforcement switch (platform_settings.enforce_plan_limits) ──
@@ -242,9 +279,7 @@ export class SubscriptionService {
    * Returns true when the church may use `feature` right now.
    * Super admins and churches while enforcement is OFF are always allowed.
    */
-  async checkFeatureAccess(
-    feature: 'export' | 'communications' | 'reports' | 'custom_branding',
-  ): Promise<boolean> {
+  async checkFeatureAccess(feature: GatedFeature): Promise<boolean> {
     if (!this.getChurchId()) return true; // super admin
     if (!(await this.isEnforcementOn())) return true;
     if (!this.statusSubject.value) await this.loadStatus();
@@ -485,7 +520,7 @@ export class SubscriptionService {
       const g = this.graceDaysLeft ?? 0;
       return { level: 'danger', text: `Your ${st.plan.name} plan has expired. Renew within ${g} day${g === 1 ? '' : 's'} to avoid moving to Free.` };
     }
-     if (st.state === 'expired') {
+    if (st.state === 'expired') {
       return { level: 'danger', text: `Your plan expired and your account is now on the Free plan. Your data is safe — upgrade to restore all features.` };
     }
     return null;
@@ -498,7 +533,3 @@ export class SubscriptionService {
     return tier === 'free' || tier === 'starter';
   }
 }
-
-
-
-

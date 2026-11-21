@@ -76,7 +76,7 @@ export class RecordGiving implements OnInit, OnDestroy {
     private router: Router,
     public permissionService: PermissionService,
     private authService: AuthService,
-    private paymentSms: PaymentSmsService,
+    public paymentSms: PaymentSmsService,
   ) {}
 
   ngOnInit(): void {

@@ -17,6 +17,7 @@ import { TreasurerAccess } from './components/treasurer-access/treasurer-access'
 import { TreasurerEntry } from '../public/treasurer-entry/treasurer-entry';
 import { WelfareList } from './components/welfare-list/welfare-list';
 import { WelfareDetail } from './components/welfare-detail/welfare-detail';
+import { PlanFeatureGuard } from '../../core/guards/plan-feature.guard';
 
 const FINANCE_VIEW_ROLES = [
   'super_admin',
@@ -84,11 +85,12 @@ const routes: Routes = [
   {
     path: 'pledges',
     component: Pledges,
-    canActivate: [PermissionGuard],
+    canActivate: [PermissionGuard, PlanFeatureGuard],
     data: {
       title: 'Pledges',
       permission: 'finance.view',
       roles: FINANCE_VIEW_ROLES,
+      planFeature: 'pledges',
     },
   },
   {
@@ -114,21 +116,23 @@ const routes: Routes = [
   {
     path: 'pledges/create',
     component: CreatePledge,
-    canActivate: [PermissionGuard],
+    canActivate: [PermissionGuard, PlanFeatureGuard],
     data: {
       title: 'Create Pledge',
       permission: 'finance.record',
       roles: FINANCE_MANAGE_ROLES,
+      planFeature: 'pledges',
     },
   },
   {
     path: 'pledges/:id',
     component: PledgeDetails,
-    canActivate: [PermissionGuard],
+    canActivate: [PermissionGuard, PlanFeatureGuard],
     data: {
       title: 'Pledge Details',
       permission: 'finance.view',
       roles: FINANCE_VIEW_ROLES,
+      planFeature: 'pledges',
     },
   },
   {
@@ -155,12 +159,8 @@ const routes: Routes = [
   {
     path: 'expenses',
     component: CategoryExpenses,
-    canActivate: [PermissionGuard],
-    data: {
-      title: 'Category Expenses',
-      permission: 'finance.view',
-      roles: FINANCE_VIEW_ROLES,
-    },
+    canActivate: [PermissionGuard, PlanFeatureGuard],
+    data: { title: 'Category Expenses', permission: 'finance.view', roles: FINANCE_VIEW_ROLES, planFeature: 'expenses' },
 
   },
 

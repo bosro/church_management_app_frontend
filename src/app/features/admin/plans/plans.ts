@@ -1,4 +1,3 @@
-
 // src/app/features/admin/plans/plans.ts
 import { Component, OnInit } from '@angular/core';
 import { SubscriptionService, SubscriptionPlan } from '../../../core/services/subscription.service';
@@ -53,6 +52,12 @@ export class Plans implements OnInit {
     sort_order: 0,
     price_monthly_usd: null as number | null,
     price_yearly_usd: null as number | null,
+    // finance tiers (finance_tiers.sql)
+    can_track_expenses: true,
+    can_send_giving_receipts: true,
+    can_use_pledges: true,
+    max_giving_categories: null as number | null,
+    history_months: null as number | null,
   };
 
   constructor(
@@ -148,6 +153,8 @@ get yearlyWarning(): string {
       tagline: '', sort_order: this.plans.length,
       price_monthly_usd: null as number | null,
       price_yearly_usd: null as number | null,
+      can_track_expenses: true, can_send_giving_receipts: true, can_use_pledges: true,
+      max_giving_categories: null as number | null, history_months: null as number | null,
     };
     this.showCreateModal = true;
     this.errorMessage = '';
@@ -248,7 +255,3 @@ get yearlyWarning(): string {
     return '$' + (Number(amount) || 0).toFixed(2).replace(/\.00$/, '');
   }
 }
-
-
-
-

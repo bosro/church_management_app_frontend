@@ -146,14 +146,16 @@
             <!-- SMS confirmation to the member -->
             <label class="sms-option" *ngIf="canOfferSms" [class.disabled]="!selectedMemberHasPhone">
               <input type="checkbox" [checked]="sendSms && selectedMemberHasPhone"
-                [disabled]="!selectedMemberHasPhone || loading"
-                (change)="sendSms = $any($event.target).checked" />
+                [disabled]="!selectedMemberHasPhone || loading" (change)="sendSms = $any($event.target).checked" />
               <span>
                 <strong><i class="ri-message-2-line"></i> Send SMS confirmation</strong>
                 <small *ngIf="selectedMemberHasPhone">to {{ selectedMember?.phone_primary }}</small>
                 <small *ngIf="!selectedMemberHasPhone">No phone number on file for this member</small>
               </span>
             </label>
+
+            <small *ngIf="paymentSms.receiptsLocked" style="color:#6b7280">🔒 SMS receipts are on paid plans. <a
+                routerLink="/main/settings" [queryParams]="{tab:'subscription'}">See plans</a></small>
 
             <div class="form-actions">
               <button type="button" class="btn-secondary" (click)="cancel()" [disabled]="loading">Cancel</button>
