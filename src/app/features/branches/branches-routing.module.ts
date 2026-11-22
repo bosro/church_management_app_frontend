@@ -18,12 +18,19 @@ import { CreateBranch } from './components/create-branch/create-branch';
 import { BranchDetail } from './components/branch-detail/branch-detail';
 import { EditBranch } from './components/edit-branch/edit-branch';
 import { BranchesList } from './components/branches-list/branches-list/branches-list';
+import { BranchCompare } from './branch_features_ng/components/branch-compare/branch-compare';
+import { BranchRemittance } from './branch_features_ng/components/branch-remittance/branch-remittance';
+import { BranchReports } from './branch_features_ng/components/branch-reports/branch-reports';
+import { BranchTransfers } from './branch_features_ng/components/branch-transfers/branch-transfers';
+
 
 // Branches is an admin-level feature — only super_admin and church_admin
 // can access it by default. Other roles can be granted branches.view via
 // the permissions system if needed.
 const BRANCHES_VIEW_ROLES = ['super_admin', 'church_admin'];
 const BRANCHES_MANAGE_ROLES = ['super_admin', 'church_admin'];
+// Branch pastors/staff may open their monthly report page
+const BRANCH_REPORT_ROLES = ['super_admin', 'church_admin', 'pastor', 'senior_pastor', 'associate_pastor'];
 
 const routes: Routes = [
   {
@@ -47,6 +54,31 @@ const routes: Routes = [
       permission: 'branches.manage',
       roles: BRANCHES_MANAGE_ROLES,
     },
+  },
+  // ── Branch tools (fixed paths MUST stay above ':id') ──
+  {
+    path: 'compare',
+    component: BranchCompare,
+    canActivate: [PermissionGuard],
+    data: { title: 'Branch Comparison', breadcrumb: 'Comparison', permission: 'branches.view', roles: BRANCHES_VIEW_ROLES },
+  },
+  {
+    path: 'remittance',
+    component: BranchRemittance,
+    canActivate: [PermissionGuard],
+    data: { title: 'Branch Remittance', breadcrumb: 'Remittance', permission: 'branches.manage', roles: BRANCHES_MANAGE_ROLES },
+  },
+  {
+    path: 'transfers',
+    component: BranchTransfers,
+    canActivate: [PermissionGuard],
+    data: { title: 'Member Transfers', breadcrumb: 'Transfers', permission: 'branches.view', roles: BRANCH_REPORT_ROLES },
+  },
+  {
+    path: 'reports',
+    component: BranchReports,
+    canActivate: [PermissionGuard],
+    data: { title: 'Branch Reports', breadcrumb: 'Reports', roles: BRANCH_REPORT_ROLES },
   },
   // IMPORTANT: 'create' must come before ':id' so Angular doesn't
   // match the string 'create' as a branch ID param.

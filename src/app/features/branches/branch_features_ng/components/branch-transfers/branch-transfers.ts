@@ -1,0 +1,65 @@
+// src/app/features/branches/components/branch-transfers/branch-transfers.ts   (STANDALONE)
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { BranchOpsService, MemberTransfer } from '../../services/branch-ops.service';
+import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
+
+@Component({
+  selector: 'app-branch-transfers',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  styles: [BRANCH_OPS_CSS],
+  template: `
+  <div class="bo">
+    <h1>Member transfers</h1>
+    <p class="sub">Every move between branches, with who did it and why. To transfer someone, open their branch and use the Transfer button on their row.</p>
+    <div class="bo-tabs">
+      <a routerLink="/main/branches">All branches</a>
+      <a routerLink="/main/branches/compare">Comparison</a>
+      <a routerLink="/main/branches/remittance">Remittance</a>
+      <a routerLink="/main/branches/reports">Pastor reports</a>
+      <a routerLink="/main/branches/transfers" class="on">Transfers</a>
+    </div>
+    <div class="bo-bar"><input type="search" [(ngModel)]="q" placeholder="Search member or branch…" style="min-width:240px"></div>
+    <div class="err" *ngIf="error">{{ error }}</div>
+    <div class="bo-card">
+      <div class="empty" *ngIf="loading">Loading…</div>
+      <div class="empty" *ngIf="!loading && !filtered.length">No transfers yet.</div>
+      <table *ngIf="filtered.length">
+        <thead><tr><th>Date</th><th>Member</th><th>From</th><th>To</th><th>Reason</th><th>By</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let t of filtered">
+            <td>{{ t.transferred_at | date:'MMM d, y, h:mm a' }}</td>
+            <td><b>{{ t.member_name }}</b></td>
+            <td>{{ t.from_branch_name || 'Headquarters' }}</td>
+            <td>{{ t.to_branch_name || 'Headquarters' }}</td>
+            <td>{{ t.reason || '—' }}</td>
+            <td>{{ t.transferred_by_name || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`,
+})
+export class BranchTransfers implements OnInit {
+  rows: MemberTransfer[] = [];
+  q = '';
+  loading = false;
+  error = '';
+  constructor(private ops: BranchOpsService) {}
+
+  async ngOnInit(): Promise<void> {
+    this.loading = true;
+    try { this.rows = await this.ops.listTransfers(); }
+    catch (e: any) { this.error = e?.message || 'Could not load transfers'; }
+    this.loading = false;
+  }
+
+  get filtered(): MemberTransfer[] {
+    const q = this.q.trim().toLowerCase();
+    if (!q) return this.rows;
+    return this.rows.filter((t) => [t.member_name, t.from_branch_name, t.to_branch_name, t.reason].some((x) => (x || '').toLowerCase().includes(q)));
+  }
+}

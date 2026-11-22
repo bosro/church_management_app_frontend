@@ -30,6 +30,8 @@
         (closed)="onFirstLoginUpgradeClosed()">
       </app-upgrade-modal>
 
+       <!-- <app-plan-limits-card></app-plan-limits-card> -->
+
       <div *ngIf="!loading && !hasError" class="dashboard-grid" [class.admin-layout]="canViewQuickActions"
         [class.member-layout]="!canViewQuickActions">
 

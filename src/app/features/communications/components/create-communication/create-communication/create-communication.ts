@@ -31,6 +31,7 @@ import {
   BulkTarget,
 } from '../../../../members/services/bulk-membership.service';
 import { MessageTemplatesService, SavedTemplate } from '../../../services/message-template.service';
+import { BranchOpsService, SimpleBranch } from '../../../../branches/branch_features_ng/services/branch-ops.service';
 
 interface MessageTemplate {
   name: string;
@@ -93,37 +94,39 @@ export class CreateCommunication implements OnInit, OnDestroy {
   sending = false;
 
   communicationTypes: { value: CommunicationType; label: string }[] = [
-    { value: 'sms',   label: 'SMS Only' },
+    { value: 'sms', label: 'SMS Only' },
     { value: 'email', label: 'Email Only' },
-    { value: 'both',  label: 'SMS & Email' },
+    { value: 'both', label: 'SMS & Email' },
   ];
 
   targetAudiences: { value: TargetAudience; label: string; icon: string; description: string }[] = [
-    { value: 'all',     label: 'All Members',    icon: 'ri-group-line',       description: 'Active and inactive members' },
-    { value: 'members', label: 'Active Members', icon: 'ri-user-check-line',  description: 'Active members only' },
-    { value: 'member',  label: 'Single Member',  icon: 'ri-user-line',        description: 'Send to one specific member' },
-    { value: 'custom',  label: 'Custom List',    icon: 'ri-list-check',       description: 'Search and select multiple members' },
+    { value: 'all', label: 'All Members', icon: 'ri-group-line', description: 'Active and inactive members' },
+    { value: 'members', label: 'Active Members', icon: 'ri-user-check-line', description: 'Active members only' },
+    { value: 'member', label: 'Single Member', icon: 'ri-user-line', description: 'Send to one specific member' },
+    { value: 'custom', label: 'Custom List', icon: 'ri-list-check', description: 'Search and select multiple members' },
   ];
 
   messageTemplates: MessageTemplate[] = [
-    { name: 'Service Reminder',       message: 'Dear {name}, this is a reminder about our service on {date} at {time}. We look forward to seeing you!' },
-    { name: 'Event Announcement',     message: 'Exciting news! Join us for {event_name} on {date}. Register now to secure your spot.' },
-    { name: 'Birthday Wishes',        message: 'Happy Birthday {name}! May God bless you abundantly on this special day and always.' },
-    { name: 'Offering Thank You',     message: 'Thank you {name} for your generous offering of {amount}. Your support makes a difference!' },
-    { name: 'Weekly Newsletter',      message: 'This week at church: {event_name}. Join us as we grow together in faith. See you there!' },
-    { name: 'Prayer Request Response',message: 'Dear {name}, we are praying for you. Remember that God is with you always.' },
+    { name: 'Service Reminder', message: 'Dear {name}, this is a reminder about our service on {date} at {time}. We look forward to seeing you!' },
+    { name: 'Event Announcement', message: 'Exciting news! Join us for {event_name} on {date}. Register now to secure your spot.' },
+    { name: 'Birthday Wishes', message: 'Happy Birthday {name}! May God bless you abundantly on this special day and always.' },
+    { name: 'Offering Thank You', message: 'Thank you {name} for your generous offering of {amount}. Your support makes a difference!' },
+    { name: 'Weekly Newsletter', message: 'This week at church: {event_name}. Join us as we grow together in faith. See you there!' },
+    { name: 'Prayer Request Response', message: 'Dear {name}, we are praying for you. Remember that God is with you always.' },
   ];
 
-    savedTemplates: SavedTemplate[] = [];
+  savedTemplates: SavedTemplate[] = [];
   templateName = '';
   savingTemplate = false;
   templateMsg = '';
-  
+
   canManageCommunications = false;
   sendingAs = '';
   /** The church's approved sender IDs; the message can use any of them */
   senderOptions: string[] = [];
   selectedSender = '';
+
+  branchOptions: SimpleBranch[] = []; selectedBranchId = '';
 
   constructor(
     private fb: FormBuilder,
@@ -136,7 +139,8 @@ export class CreateCommunication implements OnInit, OnDestroy {
     private authService: AuthService,
     private senderIdService: SenderIdService,
     private templatesService: MessageTemplatesService,
-  ) {}
+    private branchOps: BranchOpsService
+  ) { }
 
   ngOnInit(): void {
     this.senderIdService.getMyInfo().then((i) => {
@@ -144,7 +148,7 @@ export class CreateCommunication implements OnInit, OnDestroy {
       this.senderOptions = (i?.sender_ids || []).map((x) => x.sender_id);
       // default choice = the church's default ID (or the first one)
       this.selectedSender = i?.current_sender_id || this.senderOptions[0] || '';
-    }).catch(() => {});
+    }).catch(() => { });
     this.checkPermissions();
     this.initForm();
     this.setupMemberSearch();
@@ -152,6 +156,9 @@ export class CreateCommunication implements OnInit, OnDestroy {
     this.loadSavedGroups();
     this.loadImportTargets();
     this.loadSavedTemplates()
+    if (this.authService.isChurchAdmin() && !this.authService.getBranchId()) {
+      this.branchOps.branches().then((b: any) => (this.branchOptions = b.filter((x: any) => x.is_active !== false))).catch(() => { });
+    }
   }
 
   ngOnDestroy(): void {
@@ -452,11 +459,11 @@ export class CreateCommunication implements OnInit, OnDestroy {
 
   private initForm(): void {
     this.communicationForm = this.fb.group({
-      title:              ['', [Validators.required, Validators.minLength(3), Validators.maxLength(200)]],
-      message:            ['', [Validators.required, Validators.minLength(10), Validators.maxLength(5000)]],
+      title: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(200)]],
+      message: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(5000)]],
       communication_type: ['sms' as CommunicationType, [Validators.required]],
-      target_audience:    ['all' as TargetAudience, [Validators.required]],
-      scheduled_at:       [''],
+      target_audience: ['all' as TargetAudience, [Validators.required]],
+      scheduled_at: [''],
     });
 
     // Clear member/custom state when audience changes
@@ -472,7 +479,7 @@ export class CreateCommunication implements OnInit, OnDestroy {
     this.communicationForm.patchValue({ title: template.name, message: template.message });
   }
 
-    async loadSavedTemplates(): Promise<void> {
+  async loadSavedTemplates(): Promise<void> {
     try { this.savedTemplates = await this.templatesService.list(); } catch { this.savedTemplates = []; }
   }
 
@@ -563,18 +570,19 @@ export class CreateCommunication implements OnInit, OnDestroy {
     this.successMessage = '';
 
     const communicationData = {
-      title:              this.communicationForm.value.title.trim(),
-      message:            this.communicationForm.value.message.trim(),
+      title: this.communicationForm.value.title.trim(),
+      message: this.communicationForm.value.message.trim(),
       communication_type: this.communicationForm.value.communication_type,
-      target_audience:    this.communicationForm.value.target_audience,
-      scheduled_at:       this.communicationForm.value.scheduled_at || undefined,
-      target_member_id:   this.selectedMember?.id || null,
+      target_audience: this.communicationForm.value.target_audience,
+      scheduled_at: this.communicationForm.value.scheduled_at || undefined,
+      target_member_id: this.selectedMember?.id || null,
       // Only sent when the church has more than one sender ID to choose from
-      sender_id:          this.senderOptions.length > 1 ? this.selectedSender || null : null,
+      sender_id: this.senderOptions.length > 1 ? this.selectedSender || null : null,
       // Pass custom member IDs array for custom list sends
-      custom_member_ids:  this.isCustomTarget
+      custom_member_ids: this.isCustomTarget
         ? this.customSelectedMembers.map(m => m.id)
         : null,
+      branch_id: this.selectedBranchId || null,
     };
 
     this.communicationsService

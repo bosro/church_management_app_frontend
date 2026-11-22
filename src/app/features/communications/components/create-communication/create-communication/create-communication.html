@@ -100,6 +100,14 @@
                     </select>
                   </div>
 
+
+                  <div class="form-group" *ngIf="branchOptions.length">
+                    <label>Limit to a branch (optional)</label>
+                    <select class="form-control" [(ngModel)]="selectedBranchId" [ngModelOptions]="{standalone: true}">
+                      <option value="">All branches</option>
+                      <option *ngFor="let b of branchOptions" [value]="b.id">{{ b.name }}</option>
+                    </select>
+                  </div>
                   <!-- Audience -->
                   <div class="form-group">
                     <label for="target_audience">Send To *</label>

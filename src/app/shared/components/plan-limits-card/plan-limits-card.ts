@@ -1,4 +1,3 @@
-
 // src/app/shared/components/plan-limits-card/plan-limits-card.ts  (NEW, standalone)
 // Shows a church (mainly Free ones) what its plan includes, how much it has used, what is locked,
 // and what the next plan unlocks. Use:  <app-plan-limits-card></app-plan-limits-card>
@@ -101,6 +100,9 @@ export class PlanLimitsCard implements OnInit, OnDestroy {
     const cur = Number(p.price_monthly) || 0;
     this.next = this.plans.filter((x) => Number(x.price_monthly) > cur)
       .sort((a, b) => Number(a.price_monthly) - Number(b.price_monthly))[0] || null;
-    this.show = this.bars.length > 0 || this.locked.length > 0;   // nothing to say on a fully unlimited plan
+    // Only for the entry-level plans (Free, Starter). Paid plans such as Growth / Premium never see this card.
+    const tier = String(s.tier || p.id || '').toLowerCase();
+    const entryLevel = tier === 'free' || tier === 'starter';
+    this.show = entryLevel && (this.bars.length > 0 || this.locked.length > 0);
   }
 }

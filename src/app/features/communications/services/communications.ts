@@ -42,7 +42,7 @@ export class CommunicationsService {
     private supabase: SupabaseService,
     private authService: AuthService,
     private toast: ToastService,
-  ) {}
+  ) { }
 
   // ==================== PERMISSIONS ====================
 
@@ -118,7 +118,7 @@ export class CommunicationsService {
   }
 
   // UPDATED: accepts optional target_member_id
-createCommunication(communicationData: {
+  createCommunication(communicationData: {
     title: string;
     message: string;
     communication_type: CommunicationType;
@@ -126,7 +126,10 @@ createCommunication(communicationData: {
     scheduled_at?: string;
     target_member_id?: string | null;
     custom_member_ids?: string[] | null;   // ← NEW
-    sender_id?: string | null;             // SMS sender ID chosen for this message
+    /** HQ staff can aim a message at ONE branch (branch staff are always limited to their own) */
+    branch_id?: string | null;
+    sender_id?: string | null;    
+             // SMS sender ID chosen for this message
   }): Observable<Communication> {
     const churchId = this.authService.getChurchId();
     const userId = this.authService.getUserId();
@@ -135,7 +138,7 @@ createCommunication(communicationData: {
     return from(
       this.supabase.insert<Communication>('communications', {
         church_id: churchId,
-        branch_id: branchId || null,
+        branch_id: branchId || communicationData.branch_id || null,
         title: communicationData.title.trim(),
         message: communicationData.message.trim(),
         communication_type: communicationData.communication_type,
@@ -258,7 +261,7 @@ createCommunication(communicationData: {
           if (!fnData?.success) {
             if (fnData?.code === 'STILL_SENDING') throw new Error(fnData.error);
             // Plan blocks (feature not in plan / SMS allowance used up) keep the message as a draft
-            const planBlocked = ['FEATURE_LOCKED', 'SMS_LIMIT_REACHED', 'SMS_BLOCKED', 'SMS_CAP_REACHED'].includes(fnData?.code);
+            const planBlocked = ['FEATURE_LOCKED', 'SMS_LIMIT_REACHED', 'SMS_BLOCKED', 'SMS_CAP_REACHED', 'BRANCH_SMS_LIMIT'].includes(fnData?.code);
             await this.supabase.client
               .from('communications')
               .update({ status: planBlocked ? 'draft' : 'failed' })

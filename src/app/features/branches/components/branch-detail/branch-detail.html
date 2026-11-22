@@ -106,7 +106,8 @@
                 </select>
                 <button type="button" (click)="addStaff()" [disabled]="!staffToAddId || staffBusy">Add</button>
               </div>
-              <p class="branch-staff-error" *ngIf="staffError"><i class="ri-error-warning-line"></i> {{ staffError }}</p>
+              <p class="branch-staff-error" *ngIf="staffError"><i class="ri-error-warning-line"></i> {{ staffError }}
+              </p>
             </div>
 
             <div class="info-grid">
@@ -357,6 +358,8 @@
                         title="Remove member from branch">
                         <i class="ri-delete-bin-line"></i>
                       </button>
+                      <button class="remove-btn" (click)="openTransfer(branchMember)"
+                        title="Transfer to another branch"><i class="ri-arrow-left-right-line"></i></button>
                     </td>
                   </tr>
                 </tbody>
@@ -516,16 +519,10 @@
 
         <!-- Has results -->
         <ng-container *ngIf="availablePastors.length > 0">
-          <div
-            *ngFor="let pastor of availablePastors"
-            class="modal-member-item"
-            (click)="assignPastor(pastor.id, false)"
-          >
+          <div *ngFor="let pastor of availablePastors" class="modal-member-item"
+            (click)="assignPastor(pastor.id, false)">
             <div class="member-photo-small">
-              <img
-                [src]="pastor.avatar_url || 'assets/images/default-avatar.png'"
-                [alt]="pastor.full_name"
-              />
+              <img [src]="pastor.avatar_url || 'assets/images/default-avatar.png'" [alt]="pastor.full_name" />
             </div>
             <div class="member-details">
               <h4>{{ pastor.full_name }}</h4>
@@ -559,3 +556,6 @@
     </div>
   </div>
 </div>
+
+<app-member-transfer *ngIf="transferTarget" [member]="transferTarget"
+  (closed)="transferTarget = null" (done)="onTransferred()"></app-member-transfer>

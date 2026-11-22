@@ -67,6 +67,9 @@ export class BranchDetail implements OnInit, OnDestroy {
 
   loadingPastors = false;
 
+  transferTarget: { id: string; first_name: string; last_name: string; branch_id: string | null } | null = null;
+
+
   constructor(
     private branchesService: BranchesService,
     private membersService: MemberService,
@@ -74,7 +77,7 @@ export class BranchDetail implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     public permissionService: PermissionService,
     private authService: AuthService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.checkPermissions();
@@ -399,8 +402,8 @@ export class BranchDetail implements OnInit, OnDestroy {
     this.filteredMembers = this.allMembers.filter((member) => {
       const matchesSearch = this.searchTerm
         ? `${member.first_name} ${member.last_name} ${member.email || ''}`
-            .toLowerCase()
-            .includes(this.searchTerm.toLowerCase())
+          .toLowerCase()
+          .includes(this.searchTerm.toLowerCase())
         : true;
       const notAssigned = !assignedMemberIds.includes(member.id);
       return matchesSearch && notAssigned;
@@ -534,5 +537,19 @@ export class BranchDetail implements OnInit, OnDestroy {
 
   private scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+  openTransfer(bm: any): void {
+    this.transferTarget = {
+      id: bm.member_id,
+      first_name: bm.member?.first_name || '',
+      last_name: bm.member?.last_name || '',
+      branch_id: this.branchId || null,
+    };
+  }
+  onTransferred(): void {
+    // reload this branch's member list – call whatever method your page already uses to load members
+    this.loadBranchMembers?.();
   }
 }
