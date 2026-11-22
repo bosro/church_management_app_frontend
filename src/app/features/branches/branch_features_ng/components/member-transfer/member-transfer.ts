@@ -5,9 +5,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { BranchOpsService, SimpleBranch } from '../../services/branch-ops.service';
-import { CommunicationsService } from '../../../communications/services/communications';
-import { PermissionService } from '../../../../core/services/permission.service';
+
 import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
+import { CommunicationsService } from '../../../../communications/services/communications';
+import { PermissionService } from '../../../../../core/services/permission.service';
 
 export interface TransferableMember { id: string; first_name: string; last_name: string; branch_id?: string | null; }
 

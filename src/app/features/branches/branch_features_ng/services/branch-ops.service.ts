@@ -1,8 +1,9 @@
 // src/app/features/branches/services/branch-ops.service.ts
 // Talks to the functions/tables created by branch_features.sql
 import { Injectable } from '@angular/core';
-import { SupabaseService } from '../../../core/services/supabase';
-import { AuthService } from '../../../core/services/auth';
+import { AuthService } from '../../../../core/services/auth';
+import { SupabaseService } from '../../../../core/services/supabase';
+
 
 export interface BranchCompareRow {
   branch_id: string; branch_name: string; city: string | null; pastor_name: string | null; is_active: boolean;
