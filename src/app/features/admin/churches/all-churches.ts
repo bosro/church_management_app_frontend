@@ -39,7 +39,7 @@ interface ChurchDetails {
           <tr *ngFor="let r of rows" (click)="open(r)" tabindex="0" (keydown.enter)="open(r)">
             <td data-label="Church"><strong>{{ r.name }}</strong><span class="new" *ngIf="isNew(r)">New</span></td>
             <td data-label="Joined">{{ r.signup_at ? (r.signup_at | date:'d MMM y, h:mm a') : '—' }}</td>
-            <td data-label="Admin">{{ r.admin_name || '—' }}<div class="muted">{{ r.admin_email }}</div></td>
+            <td data-label="Admin"><span class="cell">{{ r.admin_name || '—' }}<span class="muted em">{{ r.admin_email }}</span></span></td>
             <td data-label="Phone">{{ r.admin_phone || '—' }}</td>
             <td data-label="Members" class="n">{{ r.members }}</td>
             <td data-label="Branches" class="n">{{ r.branches }}</td>
@@ -104,7 +104,7 @@ interface ChurchDetails {
     .list th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:10px 14px}
     .list td{padding:12px 14px;border-top:1px solid #f1f5f9;font-size:14px;vertical-align:top}
     .list tbody tr{cursor:pointer} .list tbody tr:hover,.list tbody tr:focus{background:#faf5ff;outline:none}
-    .n{text-align:right}
+    .n{text-align:right} .em{display:block;overflow-wrap:anywhere}
     .new{margin-left:8px;background:#d1fae5;color:#065f46;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
     .more{text-align:center;margin:14px 0}
     .b{background:#5b2bb5;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
@@ -131,6 +131,9 @@ interface ChurchDetails {
       .list tbody tr{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px 14px;margin-bottom:10px}
       .list td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
       .list td:before{content:attr(data-label);color:#6b7280;font-size:12px;font-weight:600;text-align:left;flex:0 0 32%}
+      .list td .cell{min-width:0;flex:1 1 auto;display:block;text-align:right;overflow-wrap:anywhere;word-break:break-word}
+      .list td .em{display:block}
+      .list td{min-width:0}
       .list td[data-label="Church"]{font-size:16px;text-align:left;display:block;padding-bottom:6px} .list td[data-label="Church"]:before{display:none}
     }
   `],

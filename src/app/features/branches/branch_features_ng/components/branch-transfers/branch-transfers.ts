@@ -5,13 +5,15 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { BranchOpsService, MemberTransfer } from '../../services/branch-ops.service';
 import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
+import { PageShellComponent } from '../../../../../shared/page-shell/page-shell';
 
 @Component({
   selector: 'app-branch-transfers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, PageShellComponent],
   styles: [BRANCH_OPS_CSS],
   template: `
+  <app-page-shell>
   <div class="bo">
     <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>Member transfers</h1>
@@ -42,7 +44,8 @@ import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
         </tbody>
       </table>
     </div>
-  </div>`,
+  </div></app-page-shell>
+  `,
 })
 export class BranchTransfers implements OnInit {
   rows: MemberTransfer[] = [];

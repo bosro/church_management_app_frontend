@@ -8,12 +8,14 @@ import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { WebSermon, WebSermonsService, youtubeId, youtubeThumb } from './web-sermons.service';
+import { PageShellComponent } from '../../shared/page-shell/page-shell';
 
 @Component({
   selector: 'app-web-sermon-manager',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PageShellComponent],
   template: `
+  <app-page-shell>
   <div class="sm">
     <button type="button" class="back" (click)="goBack()"><span aria-hidden="true">←</span> Back</button>
     <div class="top">
@@ -87,6 +89,7 @@ import { WebSermon, WebSermonsService, youtubeId, youtubeThumb } from './web-ser
       </div>
     </div>
   </div>
+  </app-page-shell>
   `,
   styles: [`
     .sm{padding:20px;max-width:1100px;margin:0 auto;box-sizing:border-box}

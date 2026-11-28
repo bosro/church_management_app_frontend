@@ -9,17 +9,17 @@ import { FormsModule } from '@angular/forms';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
+import { PageShellComponent } from '../../../shared/page-shell/page-shell';
 import { PrayerCategory, MyPrayerRequest, InboxPrayerRequest, PrayerStatus, PrayerService } from '../prayer.service';
-
-
 
 const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'];
 
 @Component({
   selector: 'app-prayer-requests',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PageShellComponent],
   template: `
+  <app-page-shell>
   <div class="pr">
     <button type="button" class="back" (click)="goBack()"><span aria-hidden="true">←</span> Back</button>
     <h1>Prayer requests</h1>
@@ -107,6 +107,7 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
       </div>
     </ng-template>
   </div>
+  </app-page-shell>
   `,
   styles: [`
     .pr{padding:20px;max-width:820px;margin:0 auto;box-sizing:border-box;width:100%}

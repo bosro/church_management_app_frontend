@@ -32,6 +32,7 @@ const routes: Routes = [
       { path: 'churches', loadComponent: () => import('./churches/all-churches').then(m => m.AllChurchesComponent) },
       { path: 'plans',            component: Plans               },
       { path: 'finance',          component: Finance   }, 
+      { path: 'visitors', loadComponent: () => import('./visitors/visitors').then(m => m.VisitorsComponent) },
       { path: 'sms-settings', component: SmsSettings },
       { path: 'sender-id-requests', component: SenderIdRequestsPage },
       { path: 'sms-credits', component: SmsCredits },

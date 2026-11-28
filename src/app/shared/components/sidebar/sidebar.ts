@@ -86,6 +86,7 @@ export class Sidebar implements OnInit {
           active: false,
           roles: ['super_admin'],
         },
+        { icon: 'ri-eye-line', label: 'Visitors', route: '/main/admin/visitors', active: false, roles: ['super_admin'] },
         {
           icon: 'ri-router-line',
           label: 'SMS Settings',

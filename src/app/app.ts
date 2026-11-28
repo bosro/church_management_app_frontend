@@ -12,6 +12,7 @@ import { SettingsService } from './features/settings/services';
 import { PwaInstallService } from './core/services/pwa-install.service';
 import { PlanGate } from './core/plan-gate';
 import { SeoService } from './core/services/seo.service';
+import { VisitorTrackerService } from './core/services/visitor-tracker.service';
 
 @Component({
   selector: 'app-root',
@@ -60,6 +61,7 @@ export class App implements OnInit {
     // immediately, which is when the beforeinstallprompt listener is registered.
     // This is the earliest safe point in Angular's lifecycle.
     public pwaInstall: PwaInstallService,
+    private visitorTracker: VisitorTrackerService
   ) {
     this.authService.setSubscriptionService(this.subscriptionService);
     this.clearStuckLocks();
@@ -127,6 +129,7 @@ export class App implements OnInit {
       this.showInstallBanner =
         canInstall && !this.pwaInstall.wasDismissedThisSession;
     });
+    this.visitorTracker.start();
   }
 
   // ── PWA Install actions ─────────────────────────────────

@@ -5,15 +5,17 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { BranchOpsService, BranchCompareRow } from '../../services/branch-ops.service';
 import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
+import { PageShellComponent } from '../../../../../shared/page-shell/page-shell';
 
 type SortKey = 'branch_name' | 'members' | 'new_members' | 'giving_total' | 'participation' | 'avg_attendance';
 
 @Component({
   selector: 'app-branch-compare',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, PageShellComponent],
   styles: [BRANCH_OPS_CSS],
   template: `
+  <app-page-shell>
   <div class="bo">
     <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>Branch comparison</h1>
@@ -89,7 +91,8 @@ type SortKey = 'branch_name' | 'members' | 'new_members' | 'giving_total' | 'par
       </table>
     </div>
     <p class="muted" style="margin-top:10px">Growth arrows compare new members with the previous period of the same length. Set SMS limits and remittance rates under <a routerLink="/main/branches/remittance">Remittance</a>.</p>
-  </div>`,
+  </div></app-page-shell>
+  `,
 })
 export class BranchCompare implements OnInit {
   rows: BranchCompareRow[] = [];

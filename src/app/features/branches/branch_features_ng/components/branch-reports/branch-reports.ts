@@ -5,15 +5,18 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { BranchOpsService, BranchReport, ReportOverviewRow } from '../../services/branch-ops.service';
-import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
 import { AuthService } from '../../../../../core/services/auth';
+import { PageShellComponent } from '../../../../../shared/page-shell/page-shell';
+import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
+
 
 @Component({
   selector: 'app-branch-reports',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, PageShellComponent],
   styles: [BRANCH_OPS_CSS],
   template: `
+  <app-page-shell>
   <div class="bo">
     <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>{{ isHq ? 'Branch pastor reports' : 'My monthly report' }}</h1>
@@ -80,7 +83,8 @@ import { AuthService } from '../../../../../core/services/auth';
           <tr *ngIf="!history.length"><td colspan="5" class="empty">No reports yet.</td></tr>
         </tbody></table></div>
     </ng-container>
-  </div>`,
+  </div></app-page-shell>
+  `,
 })
 export class BranchReports implements OnInit {
   isHq = false;
@@ -139,7 +143,7 @@ export class BranchReports implements OnInit {
 
   async copyReminder(): Promise<void> {
     const names = this.missing.map((r) => `${r.branch_name}${r.pastor_name ? ' (' + r.pastor_name + ')' : ''}`).join(', ');
-    const text = `Reminder: please submit your monthly branch report for ${this.ym} in Churchmann (Branches → Pastor reports). Still missing: ${names}.`;
+    const text = `Reminder: please submit your monthly branch report for ${this.ym} in Churchman (Branches → Pastor reports). Still missing: ${names}.`;
     try { await navigator.clipboard.writeText(text); this.ok = 'Reminder copied — paste it into WhatsApp or a message.'; }
     catch { this.ok = text; }
     setTimeout(() => (this.ok = ''), 6000);

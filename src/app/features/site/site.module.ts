@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '../../core/guards/auth-guard';
+
+import { PageShellComponent } from '../../shared/page-shell/page-shell';
 import { ChurchSite } from './church-site/church-site';
 import { SiteEditor } from './site-editor/site-editor';
-
 
 const routes: Routes = [
   { path: 'website-builder', component: SiteEditor, canActivate: [AuthGuard] },
@@ -16,6 +17,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [ChurchSite, SiteEditor],
-  imports: [CommonModule, FormsModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, FormsModule, PageShellComponent, RouterModule.forChild(routes)],
 })
 export class SiteModule {}
