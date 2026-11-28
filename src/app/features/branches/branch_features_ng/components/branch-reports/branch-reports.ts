@@ -139,7 +139,7 @@ export class BranchReports implements OnInit {
 
   async copyReminder(): Promise<void> {
     const names = this.missing.map((r) => `${r.branch_name}${r.pastor_name ? ' (' + r.pastor_name + ')' : ''}`).join(', ');
-    const text = `Reminder: please submit your monthly branch report for ${this.ym} in Churchman (Branches → Pastor reports). Still missing: ${names}.`;
+    const text = `Reminder: please submit your monthly branch report for ${this.ym} in Churchmann (Branches → Pastor reports). Still missing: ${names}.`;
     try { await navigator.clipboard.writeText(text); this.ok = 'Reminder copied — paste it into WhatsApp or a message.'; }
     catch { this.ok = text; }
     setTimeout(() => (this.ok = ''), 6000);

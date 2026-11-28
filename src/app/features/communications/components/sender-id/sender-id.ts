@@ -76,7 +76,7 @@ export class SenderIdPage implements OnInit {
 
   /** What the phone preview shows while typing */
   get previewName(): string {
-    return this.normalized || this.info?.effective_sender_id || 'CHURCHMAN';
+    return this.normalized || this.info?.effective_sender_id || 'CHURCHMANN';
   }
 
   async submit(): Promise<void> {

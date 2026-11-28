@@ -66,7 +66,7 @@ export class SmsSettings implements OnInit, OnDestroy {
   private initForm(): void {
     this.settingsForm = this.fb.group({
       provider: ['giantsms', Validators.required],
-      defaultSenderId: ['CHURCHMAN', [
+      defaultSenderId: ['CHURCHMANN', [
         Validators.required,
         Validators.minLength(2),
         Validators.maxLength(11),

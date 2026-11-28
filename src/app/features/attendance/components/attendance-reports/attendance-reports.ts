@@ -323,7 +323,7 @@ export class AttendanceReports implements OnInit, OnDestroy {
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(16);
     doc.setFont('helvetica', 'bold');
-    doc.text('Churchman', 14, 14);
+    doc.text('Churchmann', 14, 14);
 
     doc.setFontSize(11);
     doc.setFont('helvetica', 'normal');

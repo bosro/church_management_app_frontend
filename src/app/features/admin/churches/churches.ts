@@ -42,7 +42,7 @@ export class Churches implements OnInit {
   };
 
   // Platform default sender ID — shown as placeholder hint in edit modal
-  defaultSenderId = 'CHURCHMAN';
+  defaultSenderId = 'CHURCHMANN';
 
   // Subscription modal
   showSubscriptionModal = false;

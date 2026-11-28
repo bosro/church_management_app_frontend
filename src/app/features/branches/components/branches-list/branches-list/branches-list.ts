@@ -372,7 +372,7 @@ export class BranchesList implements OnInit, OnDestroy {
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(16);
     doc.setFont('helvetica', 'bold');
-    doc.text('Churchman', 14, 14);
+    doc.text('Churchmann', 14, 14);
     doc.setFontSize(11);
     doc.setFont('helvetica', 'normal');
     doc.text('Branches Report', pageWidth / 2, 14, { align: 'center' });
@@ -466,7 +466,7 @@ export class BranchesList implements OnInit, OnDestroy {
         doc.setTextColor(156, 163, 175);
         doc.setFont('helvetica', 'normal');
         doc.text(
-          `Page ${data.pageNumber} of ${pageCount}  •  Churchman Church Management`,
+          `Page ${data.pageNumber} of ${pageCount}  •  Churchmann Church Management`,
           pageWidth / 2,
           doc.internal.pageSize.getHeight() - 6,
           { align: 'center' },

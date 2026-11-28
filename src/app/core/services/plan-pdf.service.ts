@@ -85,7 +85,7 @@ export class PlanPdfService {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(20);
-    doc.text('Churchman', 14, 15);
+    doc.text('Churchmann', 14, 15);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.text('Church Management Platform', 14, 22);
@@ -208,7 +208,7 @@ export class PlanPdfService {
     );
 
     this.footer(doc);
-    doc.save(`Churchman-${plan.name.replace(/\s+/g, '-')}-plan.pdf`);
+    doc.save(`Churchmann-${plan.name.replace(/\s+/g, '-')}-plan.pdf`);
   }
 
   /** All active tiers side by side */
@@ -217,7 +217,7 @@ export class PlanPdfService {
     this.footerNote = this.noteFor(plans);
     const sorted = [...plans].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.price_monthly - b.price_monthly);
     const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
-    const y = this.header(doc, 'Plans & Pricing', 'Choose the Churchman plan that fits your church');
+    const y = this.header(doc, 'Plans & Pricing', 'Choose the Churchmann plan that fits your church');
 
     const head = [['', ...sorted.map((p) => p.name)]];
     const row = (label: string, f: (p: SubscriptionPlan) => string) => [label, ...sorted.map(f)];
@@ -258,6 +258,6 @@ export class PlanPdfService {
     });
 
     this.footer(doc);
-    doc.save('Churchman-plans-and-pricing.pdf');
+    doc.save('Churchmann-plans-and-pricing.pdf');
   }
 }

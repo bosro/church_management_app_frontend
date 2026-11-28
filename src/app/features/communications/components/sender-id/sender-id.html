@@ -34,7 +34,7 @@
                 This is the platform’s default sender. Every church without its own sender ID uses it.
               </p>
               <p class="muted" *ngIf="usingOwn">
-                This is your church’s own sender ID. It is used for all SMS you send from Churchman.
+                This is your church’s own sender ID. It is used for all SMS you send from Churchmann.
               </p>
               <button class="link-btn" *ngIf="usingOwn && info?.can_request" (click)="useDefault()" [disabled]="working">
                 Switch back to “{{ info?.default_sender_id }}”

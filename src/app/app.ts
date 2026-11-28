@@ -37,7 +37,7 @@ import { SeoService } from './core/services/seo.service';
   ],
 })
 export class App implements OnInit {
-  title = 'Churchman.';
+  title = 'Churchmann';
   gatePrompt: { feature: string; message: string } | null = null;
   showLayout = true;
   authInitialized = false;

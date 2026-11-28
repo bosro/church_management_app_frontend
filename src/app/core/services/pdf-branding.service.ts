@@ -95,7 +95,7 @@ export class PdfBrandingService {
       const address = [data.address, data.city].filter(Boolean).join(', ');
 
       const branding: PdfBranding = {
-        name: data.name?.trim() || 'Churchman',
+        name: data.name?.trim() || 'Churchmann',
         logoBase64: null,
         logoMimeType: 'image/png',
         address,

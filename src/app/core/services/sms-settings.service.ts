@@ -39,7 +39,7 @@ export class SmsSettingsService {
         (data || []).forEach((s: any) => (map[s.key] = s.value));
         return {
           provider: (map['sms_provider'] ?? 'giantsms') as SmsProvider,
-          defaultSenderId: map['sms_default_sender_id'] ?? 'CHURCHMAN',
+          defaultSenderId: map['sms_default_sender_id'] ?? 'CHURCHMANN',
         };
       }),
       catchError((err) => throwError(() => err)),
