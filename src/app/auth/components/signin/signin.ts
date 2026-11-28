@@ -21,7 +21,7 @@ export class Signin implements OnInit {
   testimonials = [
     {
       quote:
-        'Churchman transformed how we track attendance and giving — a true blessing!',
+        'Churchmann transformed how we track attendance and giving — a true blessing!',
       author: 'Grace Chapel, Accra',
     },
     {

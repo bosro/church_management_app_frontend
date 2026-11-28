@@ -13,6 +13,7 @@ import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
   styles: [BRANCH_OPS_CSS],
   template: `
   <div class="bo">
+    <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>Branch remittance to HQ</h1>
     <p class="sub">Each branch sends a set percentage of its giving to headquarters. Pick the month, see what is due, and record what has been sent.</p>
     <div class="bo-tabs">
@@ -33,33 +34,33 @@ import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
     <div class="bo-card">
       <div class="empty" *ngIf="loading">Loading…</div>
       <div class="empty" *ngIf="!loading && !rows.length && !error">No active branches.</div>
-      <table *ngIf="!loading && rows.length">
+      <table class="stack" *ngIf="!loading && rows.length">
         <thead><tr>
           <th>Branch</th><th class="num">Rate</th><th class="num">Giving counted</th>
           <th class="num">Due to HQ</th><th class="num">Remitted</th><th class="num">Balance</th><th>Status</th><th></th>
         </tr></thead>
         <tbody>
           <tr *ngFor="let r of rows">
-            <td><b>{{ r.branch_name }}</b><div class="muted">{{ r.basis === 'tithes' ? 'Tithes only' : 'All giving' }}</div></td>
-            <td class="num">{{ r.percent }}%</td>
-            <td class="num">GHS {{ r.base_amount | number:'1.2-2' }}</td>
-            <td class="num">GHS {{ r.amount_due | number:'1.2-2' }}</td>
-            <td class="num">GHS {{ r.amount_paid | number:'1.2-2' }}
+            <td data-label="Branch"><b>{{ r.branch_name }}</b><div class="muted">{{ r.basis === 'tithes' ? 'Tithes only' : 'All giving' }}</div></td>
+            <td data-label="Rate" class="num">{{ r.percent }}%</td>
+            <td data-label="Giving counted" class="num">GHS {{ r.base_amount | number:'1.2-2' }}</td>
+            <td data-label="Due to HQ" class="num">GHS {{ r.amount_due | number:'1.2-2' }}</td>
+            <td data-label="Remitted" class="num">GHS {{ r.amount_paid | number:'1.2-2' }}
               <div class="muted" *ngIf="r.reference">Ref {{ r.reference }}</div></td>
-            <td class="num"><b [class.down]="r.balance > 0">GHS {{ r.balance | number:'1.2-2' }}</b></td>
-            <td><span class="chip" [ngClass]="chip(r.status)">{{ label(r.status) }}</span></td>
-            <td style="white-space:nowrap">
+            <td data-label="Balance" class="num"><b [class.down]="r.balance > 0">GHS {{ r.balance | number:'1.2-2' }}</b></td>
+            <td data-label="Status"><span class="chip" [ngClass]="chip(r.status)">{{ label(r.status) }}</span></td>
+            <td data-label="Actions" style="white-space:nowrap">
               <button class="bo-btn sm" *ngIf="r.balance > 0" (click)="openPay(r)">Record payment</button>
               <button class="bo-btn sm sec" (click)="openSettings(r)">Settings</button>
             </td>
           </tr>
         </tbody>
         <tfoot><tr>
-          <td>Total</td><td></td>
-          <td class="num">GHS {{ sum('base_amount') | number:'1.2-2' }}</td>
-          <td class="num">GHS {{ sum('amount_due') | number:'1.2-2' }}</td>
-          <td class="num">GHS {{ sum('amount_paid') | number:'1.2-2' }}</td>
-          <td class="num">GHS {{ sum('balance') | number:'1.2-2' }}</td><td></td><td></td>
+          <td data-label="Branch">Total</td><td data-label="Rate"></td>
+          <td data-label="Giving counted" class="num">GHS {{ sum('base_amount') | number:'1.2-2' }}</td>
+          <td data-label="Due to HQ" class="num">GHS {{ sum('amount_due') | number:'1.2-2' }}</td>
+          <td data-label="Remitted" class="num">GHS {{ sum('amount_paid') | number:'1.2-2' }}</td>
+          <td data-label="Balance" class="num">GHS {{ sum('balance') | number:'1.2-2' }}</td><td data-label="Status"></td><td data-label="Actions"></td>
         </tr></tfoot>
       </table>
     </div>

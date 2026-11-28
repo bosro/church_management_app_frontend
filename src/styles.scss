@@ -188,3 +188,39 @@ img, video, canvas, svg, input, select, textarea, button {
 }
 
 
+
+
+div:has(> a[href^="/main/branches/"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+div:has(> a[href^="/main/branches/"]) > a,
+div:has(> a[href^="/main/branches/"]) > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;                 /* fixes the icon overlapping "Add Branch" */
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+div:has(> a[href^="/main/branches/"]) > a {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+}
+@media (max-width: 700px) {
+  div:has(> a[href^="/main/branches/"]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  div:has(> a[href^="/main/branches/"]) > * { min-width: 0; }
+}

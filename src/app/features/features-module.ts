@@ -215,7 +215,7 @@ const routes: Routes = [
         loadChildren: () => import('./cms/cms-module').then((m) => m.CmsModule),
       },
 
-      // Sermons — role OR permission
+            // Sermons (your own sermons feature) — role OR permission
       {
         path: 'sermons',
         canActivate: [PermissionGuard],
@@ -234,6 +234,15 @@ const routes: Routes = [
           import('./sermons/sermons-module').then((m) => m.SermonsModule),
       },
 
+      // Website sermons (church website page)
+      {
+        path: 'website-sermons',
+        canActivate: [PermissionGuard],
+        data: { roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'] },
+        loadComponent: () =>
+          import('./web-sermons/web-sermon-manager').then((m) => m.WebSermonManagerComponent),
+      },
+
       // My Giving — members only
       {
         path: 'my-giving',
@@ -243,6 +252,17 @@ const routes: Routes = [
           import('./my-giving/my-giving-module').then((m) => m.MyGivingModule),
       },
 
+      // Prayer requests: members send, pastors/admins reply
+      {
+        path: 'prayer',
+        canActivate: [PermissionGuard],
+        data: {
+          roles: ['member', 'church_admin', 'pastor', 'senior_pastor', 'associate_pastor',
+            'worship_leader', 'group_leader', 'ministry_leader', 'cell_leader']
+        },
+        loadChildren: () =>
+          import('./prayer/prayer.module').then((m) => m.PrayerModule),
+      },
       // Settings — role OR permission
       {
         path: 'settings',
@@ -342,4 +362,4 @@ const routes: Routes = [
   declarations: [Features],
   imports: [CommonModule, RouterModule.forChild(routes), ReactiveFormsModule],
 })
-export class FeaturesModule {}
+export class FeaturesModule { }

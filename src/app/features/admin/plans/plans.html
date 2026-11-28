@@ -302,6 +302,30 @@
           placeholder="For small churches getting organised" />
       </div>
 
+      <h4 class="section-label">Website pricing card</h4>
+      <div class="form-group">
+        <label>Features shown on the website (one per line)</label>
+        <textarea class="form-control" rows="6" [(ngModel)]="marketingText"
+          placeholder="All Free features&#10;Voting &amp; nominations&#10;Bulk SMS &amp; email"></textarea>
+        <small>Leave empty to build the list automatically from the toggles and limits below. Changes appear on churchmann.org within a few minutes.</small>
+      </div>
+      <div class="feature-toggles-modal">
+        <label class="toggle-row">
+          <span>Show this plan on the website</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="planForm.show_on_website" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>Highlight as “Most popular”</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="planForm.is_popular" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+
       <h4 class="section-label">Feature Access</h4>
       <div class="feature-toggles-modal">
         <label class="toggle-row">

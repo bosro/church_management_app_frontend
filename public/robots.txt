@@ -1,11 +1,22 @@
+# web.churchmann.org  (the Churchmann app)
 User-agent: *
-Allow: /
 
-# Block auth pages from indexing
-Disallow: /auth/
+# Public pages that SHOULD appear in Google
+Allow: /$
+Allow: /auth/signin
+Allow: /auth/signup
+
+# Private or useless-to-search areas
 Disallow: /main/
+Disallow: /public/
+Disallow: /auth/forgot-password
+Disallow: /auth/reset-password
+Disallow: /auth/accept-invite
+Disallow: /auth/email-confirmed
+Disallow: /account-paused
+Disallow: /unauthorized
+Disallow: /website-builder
 
-# Allow landing/marketing pages
-Allow: /
+# Everything else (published church websites such as /gracechapel) may be indexed.
 
 Sitemap: https://web.churchmann.org/sitemap.xml

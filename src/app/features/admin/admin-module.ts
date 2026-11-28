@@ -29,7 +29,7 @@ const routes: Routes = [
       { path: 'dashboard',        component: SuperAdminDashboard },
       { path: 'signup-requests',  component: SignupRequests      },
       { path: 'users',            component: Users               },
-      { path: 'churches',         component: Churches            },
+      { path: 'churches', loadComponent: () => import('./churches/all-churches').then(m => m.AllChurchesComponent) },
       { path: 'plans',            component: Plans               },
       { path: 'finance',          component: Finance   }, 
       { path: 'sms-settings', component: SmsSettings },

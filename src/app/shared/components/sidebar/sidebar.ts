@@ -131,6 +131,14 @@ export class Sidebar implements OnInit {
       roles: ['member'],
     },
     {
+      icon: 'ri-heart-pulse-line',
+      label: 'Prayer Requests',
+      route: '/main/prayer/requests',
+      active: false,
+      roles: ['member', 'church_admin', 'pastor', 'senior_pastor', 'associate_pastor',
+        'worship_leader', 'group_leader', 'ministry_leader', 'cell_leader'],
+    },
+    {
       icon: 'ri-group-line',
       label: 'Members',
       route: '/main/members',
@@ -144,6 +152,23 @@ export class Sidebar implements OnInit {
       ], // ← add cell_leader
       permission: 'members.view',
       excludeRoles: ['super_admin', 'member'],
+    },
+    {
+      icon: 'ri-slideshow-line',
+      label: 'Sermons',
+      route: '/main/sermons',
+      active: false,
+      roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor', 'worship_leader'],
+      permission: 'sermons.view',
+      excludeRoles: ['super_admin'],
+    },
+    {
+      icon: 'ri-global-line',
+      label: 'Website sermons',
+      route: '/main/website-sermons',
+      active: false,
+      roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'],
+      excludeRoles: ['super_admin'],
     },
     {
       icon: 'ri-calendar-check-line',

@@ -809,7 +809,7 @@ export class MemberService {
             doc.setTextColor(156, 163, 175);
             doc.setFont('helvetica', 'normal');
             doc.text(
-              `Page ${data.pageNumber} of ${pageCount}  •  Churchman Church Management`,
+              `Page ${data.pageNumber} of ${pageCount}  •  Churchmann Church Management`,
               pageWidth / 2,
               doc.internal.pageSize.getHeight() - 6,
               { align: 'center' },

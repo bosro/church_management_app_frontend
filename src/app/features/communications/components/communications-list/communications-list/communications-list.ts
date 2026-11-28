@@ -37,6 +37,8 @@ export class CommunicationsList implements OnInit, OnDestroy {
   canSendCommunications = false;
 
   
+reportFor: string | null = null;
+toggleReport(id: string, e: MouseEvent): void { e.stopPropagation(); this.reportFor = this.reportFor === id ? null : id; }
 
   constructor(
     private communicationsService: CommunicationsService,

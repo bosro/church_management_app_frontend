@@ -15,6 +15,7 @@ import { AuthService } from '../../../../../core/services/auth';
   styles: [BRANCH_OPS_CSS],
   template: `
   <div class="bo">
+    <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>{{ isHq ? 'Branch pastor reports' : 'My monthly report' }}</h1>
     <p class="sub">{{ isHq ? 'See which branches have sent their monthly report.' : 'Tell headquarters how the month went. You can edit it until you are happy with it.' }}</p>
     <div class="bo-tabs" *ngIf="isHq">

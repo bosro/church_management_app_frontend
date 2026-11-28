@@ -124,6 +124,8 @@
               <p class="comm-message">{{ comm.message }}</p>
             </div>
 
+
+
             <div class="card-actions">
               <button *ngIf="comm.status === 'draft' &&
                (permissionService.isAdmin || permissionService.communications.send)" class="btn-action btn-send"
@@ -137,12 +139,19 @@
                 <i class="ri-restart-line"></i>
                 {{ comm.status === 'failed' ? 'Retry unsent' : 'Resume' }}
               </button>
+              <button *ngIf="comm.status === 'sent' || comm.status === 'sending' || comm.status === 'failed'"
+                class="btn-action" (click)="toggleReport(comm.id, $event)">
+                <i class="ri-file-list-3-line"></i> Delivery
+              </button>
               <button class="btn-action btn-delete" (click)="deleteCommunication(comm.id, $event)"
                 *ngIf="permissionService.isAdmin || permissionService.communications.bulk">
                 <i class="ri-delete-bin-line"></i>
                 Delete
               </button>
             </div>
+            <app-delivery-report *ngIf="reportFor === comm.id" [comm]="comm"
+              (finished)="loadCommunications()"></app-delivery-report>
+
           </div>
 
           <!-- Empty State -->
@@ -157,6 +166,8 @@
             </button>
           </div>
         </div>
+
+
 
         <!-- Pagination -->
         <div class="pagination" *ngIf="totalPages > 1 && !loading">

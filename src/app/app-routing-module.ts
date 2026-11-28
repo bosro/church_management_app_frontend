@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: 'account-paused', component: AccountPaused },
 
   // Church websites: /website-builder and /<church-slug>  (keep AFTER all fixed routes above)
-  { path: '', loadChildren: () => import('./features/site/site-module').then((m) => m.SiteModule) },
+  { path: '', loadChildren: () => import('./features/site/site.module').then((m) => m.SiteModule) },
 
   { path: '**', redirectTo: 'main' },
 ];

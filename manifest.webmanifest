@@ -1,7 +1,7 @@
 {
-  "name": "Churchman. — Church Management",
-  "short_name": "Churchman.",
-  "description": "Church management software built for churches worldwide. Manage your church's members, events, and finances with ease.  Join the Churchman. community today and experience the future of church management.",
+  "name": "Churchmann. — Church Management",
+  "short_name": "Churchmann",
+  "description": "Church management software built for churches worldwide. Manage your church's members, events, and finances with ease.  Join the Churchmann. community today and experience the future of church management.",
   "theme_color": "#5B21B6",
   "background_color": "#ffffff",
   "display": "standalone",
@@ -69,14 +69,14 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Churchman Dashboard"
+      "label": "Churchmann Dashboard"
     },
     {
       "src": "assets/images/screenshot-mobile.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Churchman Mobile"
+      "label": "Churchmann Mobile"
     }
   ]
 }

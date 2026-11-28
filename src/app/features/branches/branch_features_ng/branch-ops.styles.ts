@@ -39,5 +39,38 @@ export const BRANCH_OPS_CSS = `
   .bo-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
   .bo-form label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#374151}
   .bo-form input{width:100%;box-sizing:border-box}
-  @media (max-width:640px){.bo{padding:12px}.bo th,.bo td{padding:8px}}
+  @media (max-width:640px){.bo{padding:12px}}
+
+  .bo-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid #d1d5db;color:#374151;font-size:13px;font-weight:600;text-decoration:none}
+  .bo-back:hover{background:#f3f4f6}
+  .bo h1{word-break:break-word}
+  .bo-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:700px){
+    .bo-tabs{flex-wrap:nowrap;padding-bottom:6px;margin-right:-12px;padding-right:12px}
+    .bo-tabs a{flex:0 0 auto;white-space:nowrap}
+    .bo-bar{align-items:stretch}.bo-bar>*{flex:1 1 100%;min-width:0}
+    .bo-bar select,.bo-bar input,.bo-bar .bo-btn{width:100%;box-sizing:border-box}
+    /* iOS month/date pickers have a wide built-in minimum: let them shrink to the screen */
+    .bo-bar label{display:block;min-width:0;max-width:100%}
+    .bo-bar input[type=month],.bo-bar input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;height:44px;text-align:left}
+    .bo-card{overflow:visible;background:transparent;border:0}
+    /* tables turn into one card per row on phones */
+    .bo table.stack,.bo table.stack tbody,.bo table.stack tfoot,.bo table.stack tr,.bo table.stack td{display:block;width:100%;box-sizing:border-box}
+    .bo table.stack thead,.bo table.stack td:empty{display:none}
+    .bo table.stack tbody tr{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+    .bo table.stack tfoot tr{background:#faf5ff;border:1px solid #e9d5ff;border-radius:14px;padding:12px 14px}
+    .bo table.stack td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:right}
+    .bo table.stack td:before{content:attr(data-label);flex:0 0 38%;text-align:left;font-size:12px;font-weight:600;color:#6b7280}
+    .bo table.stack td[data-label=""]{display:block;text-align:left}
+    .bo table.stack td[data-label=""]:before,.bo table.stack td[data-label="#"]{display:none}
+    .bo table.stack td.num,.bo table.stack td{white-space:normal}
+    .bo table.stack td[data-label="Branch"],.bo table.stack td[data-label="Member"]{display:block;text-align:left;font-size:16px;padding-bottom:8px}
+    .bo table.stack td[data-label="Branch"]:before,.bo table.stack td[data-label="Member"]:before{display:none}
+    .bo table.stack td .muted{text-align:right}
+    .bo table.stack td[data-label="Branch"] .muted{text-align:left}
+    .bo table.stack td[data-label="Actions"]{justify-content:flex-start;flex-wrap:wrap;padding-top:10px}
+    .bo-modal .box{max-width:100%;padding:16px}
+    .bo-grid{grid-template-columns:1fr}
+  }
+  @media (min-width:701px) and (max-width:1000px){.bo{padding:16px}.bo th,.bo td{padding:9px 8px;font-size:13px}}
 `;

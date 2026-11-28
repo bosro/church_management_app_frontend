@@ -857,3 +857,17 @@
   }
 }
 
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.header-actions > a,
+.header-actions > button { white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .header-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .header-actions > a,
+  .header-actions > button { justify-content: center; min-width: 0; }
+}

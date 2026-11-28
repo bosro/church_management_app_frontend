@@ -75,7 +75,7 @@ export class PdfBrandingService {
 
   private async fetchChurchBranding(): Promise<PdfBranding> {
     const fallback: PdfBranding = {
-      name: 'Churchman',
+      name: 'Churchmann',
       logoBase64: null,
       logoMimeType: 'image/png',
     };

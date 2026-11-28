@@ -34,6 +34,24 @@ export interface SendProgress {
   done: boolean;
 }
 
+export interface DeliveryFailure {
+  member_id: string | null;
+  name: string;
+  channel: 'sms' | 'email';
+  contact: string | null;
+  error: string | null;
+  at: string | null;
+}
+
+export interface DeliveryReport {
+  total: number;
+  /** recipients with no attempt yet (e.g. the connection dropped before their turn) */
+  unsent: number;
+  sms: { sent: number; failed: number };
+  email: { sent: number; failed: number };
+  failures: DeliveryFailure[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -42,7 +60,7 @@ export class CommunicationsService {
     private supabase: SupabaseService,
     private authService: AuthService,
     private toast: ToastService,
-  ) { }
+  ) {}
 
   // ==================== PERMISSIONS ====================
 
@@ -118,7 +136,7 @@ export class CommunicationsService {
   }
 
   // UPDATED: accepts optional target_member_id
-  createCommunication(communicationData: {
+createCommunication(communicationData: {
     title: string;
     message: string;
     communication_type: CommunicationType;
@@ -128,8 +146,7 @@ export class CommunicationsService {
     custom_member_ids?: string[] | null;   // ← NEW
     /** HQ staff can aim a message at ONE branch (branch staff are always limited to their own) */
     branch_id?: string | null;
-    sender_id?: string | null;    
-             // SMS sender ID chosen for this message
+    sender_id?: string | null;             // SMS sender ID chosen for this message
   }): Observable<Communication> {
     const churchId = this.authService.getChurchId();
     const userId = this.authService.getUserId();
@@ -236,7 +253,7 @@ export class CommunicationsService {
           .single();
 
         if (fetchErr || !communication) throw new Error('Communication not found or access denied');
-        if (communication.status === 'sent') throw new Error('Communication already sent');
+        if (communication.status === 'sent' && !resume) throw new Error('Communication already sent');
 
         // The server sends for up to ~100s at a time, then asks us to call again ("partial").
         // People who already received the message are skipped, so repeating a call is safe.
@@ -458,6 +475,15 @@ export class CommunicationsService {
     const percent = total > 0 ? Math.round((processed / total) * 100) : isDone ? 100 : 0;
 
     return { total, processed, sent, failed, percent, done: isDone };
+  }
+
+  // ==================== DELIVERY REPORT ====================
+
+  /** Who got the message, who did not (with the reason) and who was never tried. */
+  async getDelivery(communicationId: string): Promise<DeliveryReport> {
+    const { data, error } = await this.supabase.client.rpc('get_communication_delivery', { p_comm: communicationId });
+    if (error) throw new Error(error.message);
+    return data as DeliveryReport;
   }
 
   // ==================== SMS LOGS ====================

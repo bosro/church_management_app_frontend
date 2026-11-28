@@ -8,6 +8,7 @@ import { EmailLogs } from './components/email-logs/email-logs/email-logs';
 import { SenderIdPage } from './components/sender-id/sender-id';
 import { SmsLogs } from './components/sms-logs/sms-logs/sms-logs';
 import { CommunicationsList } from './components/communications-list/communications-list/communications-list';
+import { DeliveryReportComponent } from './components/delivery-report/delivery-report';
 
 @NgModule({
   declarations: [CommunicationsList, CreateCommunication, SmsLogs, EmailLogs, SenderIdPage],
@@ -17,6 +18,7 @@ import { CommunicationsList } from './components/communications-list/communicati
     FormsModule,
     SharedModule,
     CommunicationsRoutingModule,
+    DeliveryReportComponent
   ],
 })
 export class CommunicationsModule {}

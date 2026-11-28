@@ -15,6 +15,7 @@ type SortKey = 'branch_name' | 'members' | 'new_members' | 'giving_total' | 'par
   styles: [BRANCH_OPS_CSS],
   template: `
   <div class="bo">
+    <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>Branch comparison</h1>
     <p class="sub">How every branch is doing, side by side.</p>
     <div class="bo-tabs">
@@ -45,7 +46,7 @@ type SortKey = 'branch_name' | 'members' | 'new_members' | 'giving_total' | 'par
     <div class="bo-card">
       <div class="empty" *ngIf="loading">Loading…</div>
       <div class="empty" *ngIf="!loading && !rows.length && !error">No branches yet.</div>
-      <table *ngIf="!loading && rows.length">
+      <table class="stack" *ngIf="!loading && rows.length">
         <thead><tr>
           <th>#</th>
           <th class="sortable" (click)="sortBy('branch_name')">Branch</th>
@@ -58,32 +59,32 @@ type SortKey = 'branch_name' | 'members' | 'new_members' | 'giving_total' | 'par
         </tr></thead>
         <tbody>
           <tr *ngFor="let r of sorted; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td><a [routerLink]="['/main/branches', r.branch_id]"><b>{{ r.branch_name }}</b></a>
+            <td data-label="#">{{ i + 1 }}</td>
+            <td data-label="Branch"><a [routerLink]="['/main/branches', r.branch_id]"><b>{{ r.branch_name }}</b></a>
               <span class="chip grey" *ngIf="!r.is_active" style="margin-left:6px">inactive</span>
               <div class="muted">{{ r.pastor_name || 'No pastor' }}<span *ngIf="r.city"> · {{ r.city }}</span></div></td>
-            <td class="num">{{ r.members }}</td>
-            <td class="num">{{ r.new_members }}
+            <td data-label="Members" class="num">{{ r.members }}</td>
+            <td data-label="New members" class="num">{{ r.new_members }}
               <div class="muted" [class.up]="r.new_members > r.prev_new_members" [class.down]="r.new_members < r.prev_new_members">
                 {{ delta(r.new_members, r.prev_new_members) }}</div></td>
-            <td class="num">GHS {{ r.giving_total | number:'1.0-0' }}
+            <td data-label="Giving" class="num">GHS {{ r.giving_total | number:'1.0-0' }}
               <div class="muted">{{ r.giving_count }} payments</div></td>
-            <td class="num">{{ r.givers }}
+            <td data-label="Givers" class="num">{{ r.givers }}
               <div class="muted">{{ participation(r) | number:'1.0-0' }}% of members</div></td>
-            <td class="num">{{ r.avg_attendance | number:'1.0-0' }}
+            <td data-label="Avg attendance" class="num">{{ r.avg_attendance | number:'1.0-0' }}
               <div class="muted">{{ r.services }} service{{ r.services === 1 ? '' : 's' }}</div></td>
-            <td class="num">{{ r.sms_used }}<span *ngIf="r.sms_limit !== null"> / {{ r.sms_limit }}</span>
+            <td data-label="SMS used" class="num">{{ r.sms_used }}<span *ngIf="r.sms_limit !== null"> / {{ r.sms_limit }}</span>
               <div class="muted" *ngIf="r.sms_limit === null">no limit</div></td>
           </tr>
         </tbody>
         <tfoot><tr>
-          <td></td><td>Total</td>
-          <td class="num">{{ total('members') }}</td>
-          <td class="num">{{ total('new_members') }}</td>
-          <td class="num">GHS {{ total('giving_total') | number:'1.0-0' }}</td>
-          <td class="num">{{ total('givers') }}</td>
-          <td class="num">{{ total('attendance_total') }} <span class="muted">total</span></td>
-          <td class="num">{{ total('sms_used') }}</td>
+          <td data-label="#"></td><td data-label="Branch">Total</td>
+          <td data-label="Members" class="num">{{ total('members') }}</td>
+          <td data-label="New members" class="num">{{ total('new_members') }}</td>
+          <td data-label="Giving" class="num">GHS {{ total('giving_total') | number:'1.0-0' }}</td>
+          <td data-label="Givers" class="num">{{ total('givers') }}</td>
+          <td data-label="Avg attendance" class="num">{{ total('attendance_total') }} <span class="muted">total</span></td>
+          <td data-label="SMS used" class="num">{{ total('sms_used') }}</td>
         </tr></tfoot>
       </table>
     </div>

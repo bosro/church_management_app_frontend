@@ -58,7 +58,14 @@ export class Plans implements OnInit {
     can_use_pledges: true,
     max_giving_categories: null as number | null,
     history_months: null as number | null,
+    // shown on the public website pricing (public_plans.sql)
+    marketing_features: null as string[] | null,
+    is_popular: false,
+    show_on_website: true,
   };
+
+  /** one website bullet per line; turned into marketing_features on save */
+  marketingText = '';
 
   constructor(
     private subscriptionService: SubscriptionService,
@@ -114,11 +121,17 @@ export class Plans implements OnInit {
 
   /** Warn when the yearly price is not a sensible multiple of the monthly price */
 get yearlyWarning(): string {
-  const m = Number(this.planForm.price_monthly) || 0;
-  const y = Number(this.planForm.price_yearly) || 0;
+  // Prices are typed in dollars; the cedi boxes are filled in by the server, so compare dollars when they exist.
+  const usdM = Number(this.planForm.price_monthly_usd) || 0;
+  const usdY = Number(this.planForm.price_yearly_usd) || 0;
+  const useUsd = usdM > 0 && usdY > 0;
+  const m = useUsd ? usdM : Number(this.planForm.price_monthly) || 0;
+  const y = useUsd ? usdY : Number(this.planForm.price_yearly) || 0;
   if (m <= 0 || y <= 0) return '';
-  if (y < m * 6) return `Yearly price (${y}) is less than 6 months of the monthly price (${m * 6}). Customers would save over 50% — did you mean about ${Math.round(m * 10)}?`;
-  if (y > m * 12) return `Yearly price (${y}) is more than 12 months at the monthly price (${m * 12}). Yearly should normally be cheaper.`;
+  const sym = useUsd ? '$' : 'GH\u20B5';
+  const f = (n: number) => sym + (Math.round(n * 100) / 100).toLocaleString('en-US');
+  if (y < m * 6) return `Yearly price (${f(y)}) is less than 6 months of the monthly price (${f(m * 6)}). Customers would save over 50% — did you mean about ${f(Math.round(m * 10))}?`;
+  if (y > m * 12) return `Yearly price (${f(y)}) is more than 12 months at the monthly price (${f(m * 12)}). Yearly should normally be cheaper.`;
   return '';
 }
 
@@ -155,7 +168,9 @@ get yearlyWarning(): string {
       price_yearly_usd: null as number | null,
       can_track_expenses: true, can_send_giving_receipts: true, can_use_pledges: true,
       max_giving_categories: null as number | null, history_months: null as number | null,
+      marketing_features: null as string[] | null, is_popular: false, show_on_website: true,
     };
+    this.marketingText = '';
     this.showCreateModal = true;
     this.errorMessage = '';
   }
@@ -163,6 +178,7 @@ get yearlyWarning(): string {
   openEditModal(plan: SubscriptionPlan): void {
     this.selectedPlan = plan;
     this.planForm = { ...plan } as any;
+    this.marketingText = ((plan as any).marketing_features || []).join('\n');
     this.showEditModal = true;
     this.errorMessage = '';
   }
@@ -178,6 +194,7 @@ get yearlyWarning(): string {
       this.errorMessage = 'Plan ID and Name are required';
       return;
     }
+    this.planForm.marketing_features = this.parseMarketing();
     this.processing = true;
     from(
       this.supabase.client
@@ -198,6 +215,7 @@ get yearlyWarning(): string {
 
   updatePlan(): void {
     if (!this.selectedPlan) return;
+    this.planForm.marketing_features = this.parseMarketing();
     this.processing = true;
     from(
       this.supabase.client
@@ -232,6 +250,11 @@ get yearlyWarning(): string {
         setTimeout(() => (this.successMessage = ''), 3000);
       },
     });
+  }
+
+  private parseMarketing(): string[] | null {
+    const lines = this.marketingText.split('\n').map((l) => l.trim()).filter(Boolean);
+    return lines.length ? lines : null;
   }
 
   formatCurrency(amount: number): string {

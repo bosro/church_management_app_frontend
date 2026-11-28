@@ -13,6 +13,7 @@ import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
   styles: [BRANCH_OPS_CSS],
   template: `
   <div class="bo">
+    <a class="bo-back" routerLink="/main/branches"><span aria-hidden="true">&larr;</span> Back to branches</a>
     <h1>Member transfers</h1>
     <p class="sub">Every move between branches, with who did it and why. To transfer someone, open their branch and use the Transfer button on their row.</p>
     <div class="bo-tabs">
@@ -27,16 +28,16 @@ import { BRANCH_OPS_CSS } from '../../branch-ops.styles';
     <div class="bo-card">
       <div class="empty" *ngIf="loading">Loading…</div>
       <div class="empty" *ngIf="!loading && !filtered.length">No transfers yet.</div>
-      <table *ngIf="filtered.length">
+      <table class="stack" *ngIf="filtered.length">
         <thead><tr><th>Date</th><th>Member</th><th>From</th><th>To</th><th>Reason</th><th>By</th></tr></thead>
         <tbody>
           <tr *ngFor="let t of filtered">
-            <td>{{ t.transferred_at | date:'MMM d, y, h:mm a' }}</td>
-            <td><b>{{ t.member_name }}</b></td>
-            <td>{{ t.from_branch_name || 'Headquarters' }}</td>
-            <td>{{ t.to_branch_name || 'Headquarters' }}</td>
-            <td>{{ t.reason || '—' }}</td>
-            <td>{{ t.transferred_by_name || '—' }}</td>
+            <td data-label="Date">{{ t.transferred_at | date:'MMM d, y, h:mm a' }}</td>
+            <td data-label="Member"><b>{{ t.member_name }}</b></td>
+            <td data-label="From">{{ t.from_branch_name || 'Headquarters' }}</td>
+            <td data-label="To">{{ t.to_branch_name || 'Headquarters' }}</td>
+            <td data-label="Reason">{{ t.reason || '—' }}</td>
+            <td data-label="By">{{ t.transferred_by_name || '—' }}</td>
           </tr>
         </tbody>
       </table>

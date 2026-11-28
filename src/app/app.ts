@@ -11,6 +11,7 @@ import { filter, take } from 'rxjs/operators';
 import { SettingsService } from './features/settings/services';
 import { PwaInstallService } from './core/services/pwa-install.service';
 import { PlanGate } from './core/plan-gate';
+import { SeoService } from './core/services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -54,6 +55,7 @@ export class App implements OnInit {
     private updates: SwUpdate,
     private ngZone: NgZone,
     private settingsService: SettingsService,
+    private seo: SeoService,
     // ✅ Inject here — constructor injection triggers the service constructor
     // immediately, which is when the beforeinstallprompt listener is registered.
     // This is the earliest safe point in Angular's lifecycle.
