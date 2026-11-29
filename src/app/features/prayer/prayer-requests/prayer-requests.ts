@@ -1,7 +1,8 @@
 // src/app/features/prayer/prayer-requests.ts
 // STANDALONE page used by both sides:
 //   members  -> send a private request + see replies
-//   pastors / church admins -> inbox, mark "praying" / "answered", reply
+//   pastors / church admins -> inbox, mark "praying" / "answered", reply, and a public link so people who have not
+//                              signed up (visitors, friends) can send a request too. Admins do not write requests here.
 // Route it with loadComponent (see INSTALL.md). Do NOT put it in any module's `declarations`.
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,8 @@ import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
 import { PageShellComponent } from '../../../shared/page-shell/page-shell';
-import { PrayerCategory, MyPrayerRequest, InboxPrayerRequest, PrayerStatus, PrayerService } from '../prayer.service';
+import { PrayerLink, PrayerCategory, MyPrayerRequest, InboxPrayerRequest, PrayerStatus, PrayerService } from '../prayer.service';
+
 
 const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'];
 
@@ -24,15 +26,26 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
     <button type="button" class="back" (click)="goBack()"><span aria-hidden="true">←</span> Back</button>
     <h1>Prayer requests</h1>
 
-    <!-- pastors / admins can also send their own request -->
-    <div class="tabs seg" *ngIf="isStaff">
-      <button type="button" [class.on]="view === 'inbox'" (click)="setView('inbox')">Inbox</button>
-      <button type="button" [class.on]="view === 'mine'" (click)="setView('mine')">Send my own request</button>
-    </div>
-
     <!-- ═════════ PASTOR / ADMIN INBOX ═════════ -->
-    <ng-container *ngIf="isStaff && view === 'inbox'; else memberView">
-      <p class="sub">Private requests from your members. Only pastors and church admins can see these.</p>
+    <ng-container *ngIf="isStaff; else memberView">
+      <p class="sub">Private requests from your members and from people who used your prayer link. Only pastors and church admins can see these.</p>
+
+      <div class="card linkbox">
+        <div class="row"><strong>Prayer link for people who have not signed up</strong>
+          <span class="chip" [ngClass]="link?.enabled ? 'answered' : 'archived'" *ngIf="link">{{ link.enabled ? 'On' : 'Off' }}</span></div>
+        <p class="muted2">Send this link by WhatsApp, SMS or put it on your church website. Anyone can open it and send a request, with or without a name. You will see it below.</p>
+        <div class="muted" *ngIf="linkLoading">Getting your link…</div>
+        <code class="url" *ngIf="link">{{ linkUrl }}</code>
+        <div class="actions" *ngIf="link">
+          <button type="button" class="b" (click)="copy(linkUrl)">Copy link</button>
+          <button type="button" class="b sec" (click)="copy(linkMessage)">Copy WhatsApp message</button>
+          <a class="b sec as-a" [href]="linkUrl" target="_blank" rel="noopener">Preview</a>
+          <button type="button" class="b sec" (click)="toggleLink()">{{ link.enabled ? 'Turn off' : 'Turn on' }}</button>
+          <button type="button" class="b sec" (click)="newLink()">Make a new link</button>
+        </div>
+        <div class="ok" *ngIf="copied">Copied. Paste it into WhatsApp or SMS.</div>
+        <div class="err" *ngIf="linkError">{{ linkError }}</div>
+      </div>
       <div class="tabs">
         <button *ngFor="let t of tabs" type="button" [class.on]="filter === t.key" (click)="setFilter(t.key)">{{ t.label }}</button>
       </div>
@@ -42,12 +55,14 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
 
       <div class="card" *ngFor="let r of inbox">
         <div class="row">
-          <strong>{{ r.is_anonymous ? 'Anonymous member' : (r.requester_name || 'A member') }}</strong>
+          <strong>{{ r.is_anonymous ? (r.source === 'link' ? 'Anonymous visitor' : 'Anonymous member') : (r.requester_name || (r.source === 'link' ? 'A visitor' : 'A member')) }}</strong>
+          <span class="chip visitor" *ngIf="r.source === 'link'">From your link</span>
           <span class="chip" [ngClass]="r.status">{{ label(r.status) }}</span>
           <span class="chip cat">{{ r.category }}</span>
           <span class="muted">{{ r.created_at | date:'mediumDate' }}</span>
         </div>
         <p class="body">{{ r.request }}</p>
+        <p class="muted contact" *ngIf="r.source === 'link' && r.requester_phone">📞 <a [href]="'tel:' + r.requester_phone">{{ r.requester_phone }}</a> · <a [href]="wa(r.requester_phone)" target="_blank" rel="noopener">WhatsApp</a> (visitors cannot read replies here, so call or message them)</p>
         <p class="reply" *ngIf="r.pastor_response"><b>Your reply:</b> {{ r.pastor_response }}</p>
 
         <div class="actions" *ngIf="replyFor !== r.id">
@@ -131,6 +146,12 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
     .chip{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f4f6;color:#4b5563}
     .chip.open{background:#fef3c7;color:#92400e}.chip.praying{background:#dbeafe;color:#1e40af}
     .chip.answered{background:#d1fae5;color:#065f46}.chip.archived{background:#f3f4f6;color:#6b7280}
+    .chip.visitor{background:#ede9fe;color:#5b21b6}
+    .linkbox{background:#faf5ff;border-color:#ddd6fe}
+    .muted2{color:#6b7280;font-size:13px;margin:6px 0 8px}
+    .url{display:block;font-size:12.5px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;word-break:break-all;margin:6px 0}
+    .as-a{text-decoration:none;display:inline-block}
+    .contact a{color:#5b2bb5;font-weight:600;text-decoration:none}
     .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
     .b{background:#5b2bb5;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px}
     .b.sec{background:#fff;color:#374151;border:1px solid #d1d5db}
@@ -142,7 +163,7 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
 })
 export class PrayerRequestsComponent implements OnInit {
   isStaff = false;
-  view: 'inbox' | 'mine' = 'inbox';
+  link: PrayerLink | null = null; linkLoading = false; linkError = ''; copied = false;
   loading = false; saving = false; error = ''; ok = '';
 
   // member
@@ -168,6 +189,7 @@ export class PrayerRequestsComponent implements OnInit {
   ngOnInit(): void {
     this.isStaff = STAFF_ROLES.includes(String(this.auth.getUserRole() ?? ''));
     this.reload();
+    if (this.isStaff) this.loadLink();
   }
 
   goBack(): void {
@@ -176,7 +198,31 @@ export class PrayerRequestsComponent implements OnInit {
     else this.router.navigate(['/main/dashboard']);
   }
 
-  setView(v: 'inbox' | 'mine'): void { this.view = v; this.error = ''; this.ok = ''; this.reload(); }
+  // ── public link (people who have not signed up) ──
+  get linkUrl(): string { return this.link ? `${window.location.origin}/public/prayer/${this.link.code}` : ''; }
+  get linkMessage(): string { return `Do you have a prayer need? Send it to our pastors privately here: ${this.linkUrl}`; }
+  async loadLink(): Promise<void> {
+    this.linkLoading = true; this.linkError = '';
+    try { this.link = await this.prayer.getLink(); } catch (e: any) { this.linkError = e?.message || 'Could not get the link. Run prayer_public.sql in Supabase first.'; }
+    this.linkLoading = false;
+  }
+  async toggleLink(): Promise<void> {
+    if (!this.link) return; this.linkError = '';
+    try { this.link = await this.prayer.setLink(!this.link.enabled); } catch (e: any) { this.linkError = e?.message || 'Could not change the link.'; }
+  }
+  async newLink(): Promise<void> {
+    if (!confirm('Make a new link? The old link will stop working, so anyone holding it will need the new one.')) return;
+    try { this.link = await this.prayer.setLink(null, true); } catch (e: any) { this.linkError = e?.message || 'Could not make a new link.'; }
+  }
+  async copy(text: string): Promise<void> {
+    try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    this.copied = true; setTimeout(() => (this.copied = false), 2500);
+  }
+  wa(phone: string): string {
+    let n = String(phone).replace(/[^\d+]/g, '').replace(/^\+/, '');
+    if (n.startsWith('0')) n = '233' + n.slice(1);
+    return 'https://wa.me/' + n;
+  }
 
   label(s: PrayerStatus): string {
     return ({ open: 'New', praying: 'Praying', answered: 'Answered', archived: 'Archived' } as Record<PrayerStatus, string>)[s];
@@ -185,7 +231,7 @@ export class PrayerRequestsComponent implements OnInit {
   async reload(): Promise<void> {
     this.loading = true; this.error = '';
     try {
-      if (this.isStaff && this.view === 'inbox') this.inbox = await this.prayer.inbox(this.filter);
+      if (this.isStaff) this.inbox = await this.prayer.inbox(this.filter);
       else this.mine = await this.prayer.myRequests();
     } catch (e: any) { this.error = e?.message || 'Could not load.'; }
     this.loading = false;

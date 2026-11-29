@@ -9,10 +9,6 @@
   </div>
   <p *ngIf="loading">Loading…</p>
 
-  <div style="display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem">
-    <span style="flex:1;min-width:200px;font-size:.9rem">Add sermon thumbnails with YouTube links. They appear on your website with a “View all sermons” page.</span>
-    <a routerLink="/main/website-sermons" style="background:#5b2bb5;color:#fff;text-decoration:none;font-weight:600;padding:.5rem 1.1rem;border-radius:999px;white-space:nowrap">Manage sermons &rarr;</a>
-  </div>
   <div *ngIf="!loading && !allowed" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:1rem">
     <b>Premium feature.</b> Your plan doesn’t include a church website. Upgrade to build and publish yours at
     <code>{{ base }}/{{ slug }}</code>. You can still fill in the details below, but you can’t publish.
@@ -63,6 +59,10 @@
         <details style="margin-top:.75rem"><summary style="cursor:pointer;font-size:.85rem;color:#4f46e5">Or add a photo from a web address</summary>
           <div style="display:flex;gap:.5rem;margin-top:.4rem"><input style="flex:1;min-width:0" [(ngModel)]="newUrl" placeholder="https://…/photo.jpg"><button type="button" class="s" (click)="addGalleryUrl()">Add</button></div>
         </details>
+      </fieldset>
+
+      <fieldset id="sermons"><legend>Sermons</legend>
+        <app-web-sermon-manager [embedded]="true"></app-web-sermon-manager>
       </fieldset>
 
       <fieldset><legend>About</legend>

@@ -42,6 +42,8 @@
     <p class="foot" *ngIf="requiresPin">Forgot the PIN? Ask the church admin.</p>
   </div>
 
+  <app-member-payment-history *ngIf="member" [memberId]="member.id" [currency]="boot?.currency || 'GHS'"></app-member-payment-history>
+  
   <!-- ══ ENTRY ══ -->
   <ng-container *ngIf="screen === 'ready' && boot">
 

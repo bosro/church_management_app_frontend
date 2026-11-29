@@ -1,9 +1,8 @@
 // src/app/features/web-sermons/web-sermon-manager.ts
-// STANDALONE admin page: add / edit / delete sermons shown on the church website.
-// Route (inside the /main features module, next to other staff pages):
-//   { path: 'website-sermons', canActivate: [PermissionGuard], data: { roles: ['church_admin','pastor','senior_pastor','associate_pastor'] },
-//     loadComponent: () => import('./web-sermons/web-sermon-manager').then(m => m.WebSermonManagerComponent) }
-import { Component, OnInit } from '@angular/core';
+// STANDALONE: add / edit / delete sermons shown on the church website.
+// It now lives INSIDE the website editor:  <app-web-sermon-manager [embedded]="true"></app-web-sermon-manager>
+// (no separate sidebar button). Without [embedded] it still works as a full page, so an old /main/website-sermons link keeps working.
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -15,11 +14,14 @@ import { PageShellComponent } from '../../shared/page-shell/page-shell';
   standalone: true,
   imports: [CommonModule, FormsModule, PageShellComponent],
   template: `
-  <app-page-shell>
-  <div class="sm">
-    <button type="button" class="back" (click)="goBack()"><span aria-hidden="true">←</span> Back</button>
+  <app-page-shell *ngIf="!embedded"><ng-container *ngTemplateOutlet="body"></ng-container></app-page-shell>
+  <ng-container *ngIf="embedded"><ng-container *ngTemplateOutlet="body"></ng-container></ng-container>
+
+  <ng-template #body>
+  <div class="sm" [class.emb]="embedded">
+    <button type="button" class="back" *ngIf="!embedded" (click)="goBack()"><span aria-hidden="true">←</span> Back</button>
     <div class="top">
-      <div><h1>Sermons</h1><p class="sub">Add a thumbnail and the YouTube link. Your church website shows the newest sermons and a “View all” page.</p></div>
+      <div><h1 *ngIf="!embedded">Sermons</h1><p class="sub">Add a thumbnail and the YouTube link. Your church website shows the newest sermons and a “View all” page. Sermons save by themselves; you do not need to press the website's Save button.</p></div>
       <button type="button" class="b" (click)="startNew()">+ Add sermon</button>
     </div>
 
@@ -89,10 +91,11 @@ import { PageShellComponent } from '../../shared/page-shell/page-shell';
       </div>
     </div>
   </div>
-  </app-page-shell>
+  </ng-template>
   `,
   styles: [`
     .sm{padding:20px;max-width:1100px;margin:0 auto;box-sizing:border-box}
+    .sm.emb{padding:0;max-width:none}
     .back{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #d1d5db;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px}
     .top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
     h1{margin:0 0 4px;font-size:22px} .sub{margin:0;color:#6b7280;font-size:14px;max-width:560px}
@@ -120,6 +123,8 @@ import { PageShellComponent } from '../../shared/page-shell/page-shell';
   `],
 })
 export class WebSermonManagerComponent implements OnInit {
+  /** true when shown inside the website editor (no page frame, no back button) */
+  @Input() embedded = false;
   list: WebSermon[] = []; loading = true; error = '';
   editing = false; editId: string | null = null; saving = false; busy = false; ytId: string | null = null;
   f = this.blank();

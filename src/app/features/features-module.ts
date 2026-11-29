@@ -95,7 +95,7 @@ const routes: Routes = [
         loadChildren: () =>
           import('./finance/finance-module').then((m) => m.FinanceModule),
       },
-
+      { path: 'tutorials', loadComponent: () => import('./tutorials/tutorials').then(m => m.TutorialsComponent) },
       // Forms — role OR permission
       {
         path: 'forms',
@@ -215,7 +215,7 @@ const routes: Routes = [
         loadChildren: () => import('./cms/cms-module').then((m) => m.CmsModule),
       },
 
-            // Sermons (your own sermons feature) — role OR permission
+      // Sermons (your own sermons feature) — role OR permission
       {
         path: 'sermons',
         canActivate: [PermissionGuard],
@@ -263,6 +263,7 @@ const routes: Routes = [
         loadChildren: () =>
           import('./prayer/prayer.module').then((m) => m.PrayerModule),
       },
+      { path: 'support', loadComponent: () => import('./support/support').then(m => m.SupportComponent) },
       // Settings — role OR permission
       {
         path: 'settings',

@@ -7,6 +7,7 @@ import { BirthdayList } from './components/birthday-list/birthday-list';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../../shared/shared-module';
 import { DashboardRoutingModule } from './dashboard-routing.module';
+import { TutorialsStripComponent } from '../tutorials/tutorials-strip';
 
 
 
@@ -21,7 +22,8 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
-    DashboardRoutingModule
+    DashboardRoutingModule,
+    TutorialsStripComponent
   
   ]
 })

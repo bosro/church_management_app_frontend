@@ -13,7 +13,9 @@ export interface MyPrayerRequest {
 export interface InboxPrayerRequest {
   id: string; requester_name: string | null; category: PrayerCategory; request: string; is_anonymous: boolean;
   status: PrayerStatus; pastor_response: string | null; responded_at: string | null; created_at: string; branch_id: string | null;
+  source?: 'member' | 'link'; requester_phone?: string | null;
 }
+export interface PrayerLink { code: string; enabled: boolean; }
 
 @Injectable({ providedIn: 'root' })
 export class PrayerService {
@@ -46,6 +48,18 @@ export class PrayerService {
     const r = await this.rpc<{ success: boolean; message?: string }>('respond_prayer_request',
       { p_id: id, p_status: status, p_response: response });
     if (!r?.success) throw new Error(r?.message || 'Could not save.');
+  }
+
+  /** The church's public prayer link (created the first time). Staff only. */
+  async getLink(): Promise<PrayerLink> {
+    const r = await this.rpc<{ success: boolean; message?: string; code?: string; enabled?: boolean }>('get_prayer_link');
+    if (!r?.success || !r.code) throw new Error(r?.message || 'Could not get the link.');
+    return { code: r.code, enabled: !!r.enabled };
+  }
+  async setLink(enabled: boolean | null, replace = false): Promise<PrayerLink> {
+    const r = await this.rpc<{ success: boolean; message?: string; code?: string; enabled?: boolean }>('set_prayer_link', { p_enabled: enabled, p_replace: replace });
+    if (!r?.success || !r.code) throw new Error(r?.message || 'Could not change the link.');
+    return { code: r.code, enabled: !!r.enabled };
   }
 
   openCount(): Promise<number> { return this.rpc<number>('get_prayer_open_count'); }

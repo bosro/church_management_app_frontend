@@ -33,6 +33,8 @@ const routes: Routes = [
       { path: 'plans',            component: Plans               },
       { path: 'finance',          component: Finance   }, 
       { path: 'visitors', loadComponent: () => import('./visitors/visitors').then(m => m.VisitorsComponent) },
+      { path: 'support', loadComponent: () => import('./support-inbox/support-inbox').then(m => m.SupportInboxComponent) },
+      { path: 'tutorials', loadComponent: () => import('./tutorials/tutorials-admin').then(m => m.TutorialsAdminComponent) },
       { path: 'sms-settings', component: SmsSettings },
       { path: 'sender-id-requests', component: SenderIdRequestsPage },
       { path: 'sms-credits', component: SmsCredits },

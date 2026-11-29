@@ -87,6 +87,7 @@ export class Sidebar implements OnInit {
           roles: ['super_admin'],
         },
         { icon: 'ri-eye-line', label: 'Visitors', route: '/main/admin/visitors', active: false, roles: ['super_admin'] },
+        { icon: 'ri-chat-3-line', label: 'Support Inbox', route: '/main/admin/support', active: false, roles: ['super_admin'] },
         {
           icon: 'ri-router-line',
           label: 'SMS Settings',
@@ -94,6 +95,7 @@ export class Sidebar implements OnInit {
           active: false,
           roles: ['super_admin'],
         },
+        { icon: 'ri-play-circle-line', label: 'Tutorials', route: '/main/admin/tutorials', active: false, roles: ['super_admin'] },
         {
           icon: 'ri-price-tag-3-line',
           label: 'Sender ID Requests',
@@ -163,14 +165,15 @@ export class Sidebar implements OnInit {
       permission: 'sermons.view',
       excludeRoles: ['super_admin'],
     },
-    {
-      icon: 'ri-global-line',
-      label: 'Website sermons',
-      route: '/main/website-sermons',
-      active: false,
-      roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'],
-      excludeRoles: ['super_admin'],
-    },
+    // {
+    //   icon: 'ri-global-line',
+    //   label: 'Website sermons',
+    //   route: '/main/website-sermons',
+    //   active: false,
+    //   roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'],
+    //   excludeRoles: ['super_admin'],
+    // },
+    { icon: 'ri-play-circle-line', label: 'Tutorials', route: '/main/tutorials', active: false, excludeRoles: ['super_admin'] },
     {
       icon: 'ri-calendar-check-line',
       label: 'Attendance',
@@ -312,6 +315,7 @@ export class Sidebar implements OnInit {
       permission: 'users.permissions',
       excludeRoles: ['super_admin'],
     },
+    { icon: 'ri-customer-service-2-line', label: 'Help & Support', route: '/main/support', active: false },
     {
       icon: 'ri-bar-chart-line',
       label: 'Reports',

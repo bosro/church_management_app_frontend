@@ -5,6 +5,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '../../core/guards/auth-guard';
 
 import { PageShellComponent } from '../../shared/page-shell/page-shell';
+import { WebSermonManagerComponent } from '../web-sermons/web-sermon-manager';
 import { ChurchSite } from './church-site/church-site';
 import { SiteEditor } from './site-editor/site-editor';
 
@@ -17,6 +18,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [ChurchSite, SiteEditor],
-  imports: [CommonModule, FormsModule, PageShellComponent, RouterModule.forChild(routes)],
+  imports: [CommonModule, FormsModule, PageShellComponent, WebSermonManagerComponent, RouterModule.forChild(routes)],
 })
 export class SiteModule {}

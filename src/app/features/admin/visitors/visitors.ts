@@ -14,7 +14,7 @@ interface Summary { visitors: number; page_views: number; from_links: number; si
 interface Visitor { visitor_id: string; first_seen: string; last_seen: string; views: number; signup_clicks: number; device?: string; browser?: string; os?: string;
   country?: string; referrer?: string; last_page?: string; campaign?: string; campaign_code?: string; church?: string; signed_in: boolean; }
 interface Campaign { id: string; code: string; label: string; contact?: string; note?: string; archived: boolean; created_at: string; views: number; visitors: number;
-  last_visit?: string; signed_up: boolean; signup_clicks: number; }
+  last_visit?: string; signed_up: boolean; signup_clicks: number; is_general?: boolean; churches_signed_in?: number; }
 interface Ev { created_at: string; ev: string; site: string; path?: string; title?: string; referrer?: string; }
 
 const SITE = 'https://churchmann.org';
@@ -56,18 +56,19 @@ const APP = 'https://web.churchmann.org';
     <!-- campaign links -->
     <div class="card">
       <div class="row"><h2>Campaign links</h2><button type="button" class="b" (click)="openForm()">+ New link</button></div>
-      <p class="muted">Make one link per church you call or message. When anyone opens it, you will see that church here. Send the link in WhatsApp or SMS.</p>
+      <p class="muted">The purple link is for everyone: put it in every broadcast and you will see how many people open it. Make a separate link for a church you call or message one by one, to see when THAT church visits.</p>
       <div class="empty" *ngIf="!campaigns.length">No links yet. Press “New link”.</div>
-      <div class="camp" *ngFor="let c of campaigns" [class.arch]="c.archived">
+      <div class="camp" *ngFor="let c of campaigns" [class.arch]="c.archived" [class.gen]="c.is_general">
         <div class="ctop">
-          <div><b>{{ c.label }}</b> <span class="chip ok" *ngIf="c.signed_up">Signed up</span> <span class="chip warn" *ngIf="!c.signed_up && c.visitors">Visited, not signed up</span> <span class="chip" *ngIf="!c.visitors">No visit yet</span>
-            <div class="muted">{{ c.contact || 'no contact saved' }}<span *ngIf="c.note"> · {{ c.note }}</span></div></div>
+          <div><b>{{ c.label }}</b> <span class="chip gen" *ngIf="c.is_general">Use for broadcasts</span> <span class="chip ok" *ngIf="c.signed_up">Signed up</span> <span class="chip warn" *ngIf="!c.signed_up && c.visitors">Visited, not signed up</span> <span class="chip" *ngIf="!c.visitors">No visit yet</span>
+            <div class="muted" *ngIf="!c.is_general">{{ c.contact || 'no contact saved' }}<span *ngIf="c.note"> · {{ c.note }}</span></div><div class="muted" *ngIf="c.is_general">One link for everyone you message. {{ c.churches_signed_in || 0 }} church(es) signed in after using it.</div></div>
           <div class="nums"><b>{{ c.visitors }}</b> people · <b>{{ c.views }}</b> views<div class="muted" *ngIf="c.last_visit">last: {{ c.last_visit | date:'d MMM, h:mm a' }}</div></div>
         </div>
         <div class="links">
           <button type="button" class="b sec" (click)="copy(siteLink(c))">Copy website link</button>
           <button type="button" class="b sec" (click)="copy(appLink(c))">Copy sign-up link</button>
           <button type="button" class="b sec" (click)="copy(message(c))">Copy WhatsApp message</button>
+          <button type="button" class="b sec" *ngIf="c.is_general" (click)="copy(smsMessage(c))">Copy SMS text</button>
           <button type="button" class="b sec" (click)="editCamp(c)">Edit</button>
         </div>
         <code class="url">{{ siteLink(c) }}</code>
@@ -114,7 +115,7 @@ const APP = 'https://web.churchmann.org';
       <input [(ngModel)]="form.contact" maxlength="40" placeholder="0244…">
       <label>Note (optional)</label>
       <input [(ngModel)]="form.note" maxlength="160" placeholder="e.g. called Friday, wants a demo">
-      <label class="check" *ngIf="form.id"><input type="checkbox" [(ngModel)]="form.archived"> Archive this link</label>
+      <label class="check" *ngIf="form.id && !isGeneral(form.id)"><input type="checkbox" [(ngModel)]="form.archived"> Archive this link</label>
       <div class="err" *ngIf="formError">{{ formError }}</div>
       <div class="actions"><button type="button" class="b sec" (click)="form = null">Cancel</button>
         <button type="button" class="b" [disabled]="saving || form.label.trim().length < 2" (click)="saveCamp()">{{ saving ? 'Saving…' : 'Save' }}</button></div>
@@ -138,7 +139,7 @@ const APP = 'https://web.churchmann.org';
     .n{color:#6b7280;white-space:nowrap}
     .b{background:#5b2bb5;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:13.5px}
     .b.sec{background:#fff;color:#374151;border:1px solid #d1d5db} .b:disabled{opacity:.5;cursor:not-allowed}
-    .camp,.vis{border-top:1px solid #f3f4f6;padding:12px 0} .vis{cursor:pointer} .camp.arch{opacity:.55}
+    .camp,.vis{border-top:1px solid #f3f4f6;padding:12px 0} .vis{cursor:pointer} .camp.arch{opacity:.55} .camp.gen{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;margin-bottom:8px} .chip.gen{background:#ede9fe;color:#5b21b6}
     .ctop,.vtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap} .nums{text-align:right;color:#374151}
     .links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px} .url{display:block;font-size:12px;color:#6b7280;word-break:break-all}
     .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#4b5563;margin-left:6px}
@@ -199,6 +200,8 @@ export class VisitorsComponent implements OnInit {
     this.form = null; await this.loadCampaigns();
   }
 
+  isGeneral(id: string): boolean { return !!this.campaigns.find(x => x.id === id && x.is_general); }
+  smsMessage(c: Campaign): string { return `Churchmann: church management for members, tithes and SMS. Start free: ${this.siteLink(c)}`; }
   siteLink(c: Campaign): string { return `${SITE}/?ref=${c.code}`; }
   appLink(c: Campaign): string { return `${APP}/auth/signup?ref=${c.code}`; }
   message(c: Campaign): string { return `Good day. Here is Churchmann, church management software for members, tithes and SMS. You can look around and start free here: ${this.siteLink(c)}`; }

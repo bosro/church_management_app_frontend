@@ -16,6 +16,7 @@ import {
   TreasurerBootstrap,
   TreasurerPublicService,
 } from './treasurer-public.service';
+import { MemberPaymentHistory } from './member-payment-history';
 
 type Screen = 'loading' | 'off' | 'pin' | 'ready' | 'error';
 type Who = 'member' | 'visitor' | 'anonymous';
@@ -26,7 +27,7 @@ const NAME_KEY = 'churchman_treasurer_name';
 @Component({
   selector: 'app-treasurer-entry',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MemberPaymentHistory],
   templateUrl: './treasurer-entry.html',
   styleUrl: './treasurer-entry.scss',
 })

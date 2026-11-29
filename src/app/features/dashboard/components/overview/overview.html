@@ -52,6 +52,8 @@
               trendText="Compared to last month" trendUp="true"></app-stats-card>
           </div>
 
+          <app-tutorials-strip></app-tutorials-strip>
+          
           <!-- Revenue Chart - Only show if user has permission -->
           <app-revenue-chart *ngIf="canViewRevenue" [chartData]="revenueData"></app-revenue-chart>
 

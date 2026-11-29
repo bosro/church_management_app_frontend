@@ -145,4 +145,6 @@ export class TreasurerPublicService {
     this.clearSession();
     if (token) { try { await this.supabase.client.rpc('treasurer_end_session', { p_token: token }); } catch { /* ignore */ } }
   }
+
+  memberHistory(memberId: string): Promise<any> { return this.call('treasurer_member_history', { p_member_id: memberId }); }
 }
