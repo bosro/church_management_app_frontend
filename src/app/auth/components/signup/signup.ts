@@ -35,11 +35,12 @@ export class Signup implements OnInit {
   loadingChurches = false;
 
   churchSizeOptions = [
-    { value: '1-50', label: '1-50 members' },
-    { value: '51-200', label: '51-200 members' },
-    { value: '201-500', label: '201-500 members' },
-    { value: '501-1000', label: '501-1000 members' },
-    { value: '1000+', label: '1000+ members' },
+    { value: '1-50', label: '1 - 50 members (Free plan)' },
+    { value: '51-300', label: '51 - 300 members (Starter plan)' },
+    { value: '301-1000', label: '301 - 1,000 members (Growth plan)' },
+    { value: '1001-3000', label: '1,001 - 3,000 members (Large plan)' },
+    { value: '3001-10000', label: '3,001 - 10,000 members (Network plan)' },
+    { value: '10000+', label: 'More than 10,000 members (Enterprise)' },
   ];
 
   positionOptions = [

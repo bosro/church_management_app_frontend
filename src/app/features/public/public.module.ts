@@ -37,6 +37,7 @@ const routes: Routes = [
     path: 'link-checkin/:token',
     component: LinkCheckin,
   },
+  { path: 'prayer/:code', loadComponent: () => import('./public-prayer/public-prayer').then(m => m.PublicPrayerComponent) },
   {
     path: 'register/:token',
     component: MemberRegistration,

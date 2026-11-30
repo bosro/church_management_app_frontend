@@ -7,6 +7,7 @@ import { SermonsList } from './components/sermons-list/sermons-list';
 import { CreateSermon } from './components/create-sermon/create-sermon';
 import { EditSermon } from './components/edit-sermon/edit-sermon';
 import { SermonDetail } from './components/sermon-detail/sermon-detail';
+import { SermonFilesComponent } from './components/sermon-files/sermon-files';
 
 @NgModule({
   declarations: [SermonsList, CreateSermon, EditSermon, SermonDetail],
@@ -16,6 +17,7 @@ import { SermonDetail } from './components/sermon-detail/sermon-detail';
     FormsModule,
     SharedModule,
     SermonsRoutingModule,
+    SermonFilesComponent
   ],
 })
 export class SermonsModule {}
