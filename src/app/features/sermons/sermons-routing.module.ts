@@ -51,6 +51,12 @@ const routes: Routes = [
       roles: SERMONS_MANAGE_ROLES,
     },
   },
+    {
+    path: 'series',
+    loadComponent: () => import('./components/sermon-series/sermon-series').then(m => m.SermonSeriesComponent),
+    canActivate: [PermissionGuard],
+    data: { title: 'Sermon Series', permission: 'sermons.view', roles: SERMONS_VIEW_ROLES },
+  },
   {
     path: ':id',
     component: SermonDetail,

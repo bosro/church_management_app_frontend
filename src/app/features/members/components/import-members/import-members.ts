@@ -49,12 +49,14 @@ export class ImportMembers implements OnInit, OnDestroy {
 
   canImport = false;
 
+  fixTouched = false;
+
   constructor(
     private memberService: MemberService,
     private authService: AuthService,
     private router: Router,
     public permissionService: PermissionService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.checkPermissions();
@@ -162,6 +164,18 @@ export class ImportMembers implements OnInit, OnDestroy {
     this.uploadProgress = 0;
     this.showUpgradeModal = false;
     this.upgradeModalTrigger = '';
+    this.fixTouched = false;
+  }
+
+
+  onRowSaved(rowNo: number): void {
+    if (!this.importResults) return;
+    this.fixTouched = true;
+    this.importResults.errors = this.importResults.errors.filter((e) => !e.message.startsWith(`Row ${rowNo}:`));
+    this.importResults.success++;
+    this.importResults.failed = Math.max(0, this.importResults.failed - 1);
+    this.successMessage = `Successfully imported ${this.importResults.success} member${this.importResults.success > 1 ? 's' : ''}!`;
+    if (!this.importResults.failed) this.errorMessage = '';
   }
 
   uploadFile(): void {

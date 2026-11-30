@@ -72,6 +72,9 @@ export class FinanceOverview implements OnInit, OnDestroy {
     { icon: 'ri-home-heart-line', bg: '#EFF6FF', color: '#3B82F6' },
   ];
 
+
+  showRecent = false;
+  
   constructor(
     private financeService: FinanceService,
     private router: Router,

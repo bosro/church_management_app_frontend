@@ -144,6 +144,7 @@
                     placeholder="https://example.com/sermon-audio.mp3"
                   />
                   <p class="help-text">URL to the sermon audio file (MP3)</p>
+                  <app-media-upload kind="audio" (uploaded)="sermonForm.patchValue({ audio_url: $event })"></app-media-upload>
                 </div>
 
                 <div class="form-group">
@@ -166,6 +167,7 @@
                     placeholder="https://example.com/sermon-notes.pdf"
                   />
                   <p class="help-text">PDF or document link for sermon notes</p>
+                  <app-media-upload kind="notes" (uploaded)="sermonForm.patchValue({ notes_url: $event })"></app-media-upload>
                 </div>
 
                 <div class="form-group">
@@ -177,6 +179,7 @@
                     placeholder="https://example.com/thumbnail.jpg"
                   />
                   <p class="help-text">Image to display for this sermon</p>
+                  <app-media-upload kind="image" (uploaded)="sermonForm.patchValue({ thumbnail_url: $event })"></app-media-upload>
                 </div>
               </div>
 
@@ -237,11 +240,11 @@
               </div>
             </form>
           </div>
+
+          <!-- Attached files (slides, PDFs, Word, etc.) -->
+          <app-sermon-files [sermonId]="sermonId" [canManage]="canManageSermons"></app-sermon-files>
         </div>
       </div>
     </div>
   </div>
 </div>
-
-
-

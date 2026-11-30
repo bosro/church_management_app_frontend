@@ -11,6 +11,7 @@ import { EditMember } from './components/edit-member/edit-member';
 import { RegistrationLinks } from './components/registration-links/registration-links';
 import { QrCodeComponent } from 'ng-qrcode';
 import { GhanaCardUpload } from './components/ghana-card-upload/ghana-card-upload';
+import { ImportFixRowsComponent } from './components/import-members/import-fix-rows';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { GhanaCardUpload } from './components/ghana-card-upload/ghana-card-uploa
     SharedModule,
     MembersRoutingModule,
     QrCodeComponent,
+    ImportFixRowsComponent
   ],
 })
 export class MembersModule {}

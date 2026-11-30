@@ -64,6 +64,9 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
         <p class="body">{{ r.request }}</p>
         <p class="muted contact" *ngIf="r.source === 'link' && r.requester_phone">📞 <a [href]="'tel:' + r.requester_phone">{{ r.requester_phone }}</a> · <a [href]="wa(r.requester_phone)" target="_blank" rel="noopener">WhatsApp</a> (visitors cannot read replies here, so call or message them)</p>
         <p class="reply" *ngIf="r.pastor_response"><b>Your reply:</b> {{ r.pastor_response }}</p>
+        <p class="muted contact" *ngIf="r.source === 'link' && r.requester_phone && r.pastor_response">Send your reply to them:
+          <a [href]="wa(r.requester_phone, r.pastor_response)" target="_blank" rel="noopener">WhatsApp</a> ·
+          <a [href]="sms(r.requester_phone, r.pastor_response)">Text message</a></p>
 
         <div class="actions" *ngIf="replyFor !== r.id">
           <button type="button" class="b sec" *ngIf="r.status === 'open'" (click)="setStatus(r, 'praying')">We are praying</button>
@@ -218,10 +221,16 @@ export class PrayerRequestsComponent implements OnInit {
     try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     this.copied = true; setTimeout(() => (this.copied = false), 2500);
   }
-  wa(phone: string): string {
+  wa(phone: string, text?: string): string {
     let n = String(phone).replace(/[^\d+]/g, '').replace(/^\+/, '');
     if (n.startsWith('0')) n = '233' + n.slice(1);
-    return 'https://wa.me/' + n;
+    return 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  /** Opens the phone's own messaging app with the reply filled in (uses the pastor's own airtime, not church SMS credits). */
+  sms(phone: string, text: string): string {
+    let n = String(phone).replace(/[^\d+]/g, '');
+    if (n.startsWith('0')) n = '+233' + n.slice(1); else if (!n.startsWith('+')) n = '+' + n;
+    return 'sms:' + n + '?&body=' + encodeURIComponent(text);
   }
 
   label(s: PrayerStatus): string {

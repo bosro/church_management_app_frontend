@@ -938,7 +938,8 @@ export class MemberService {
       try {
         const row: Record<string, string> = {};
         Object.entries(dataRows[i]).forEach(([key, val]) => {
-          const normalized = key.trim().toLowerCase();
+          // ignore "*" and "(YYYY-MM-DD)" in column titles, so the downloaded template's headings are recognised
+          const normalized = key.replace(/\(.*?\)/g, '').replace(/\*/g, '').trim().toLowerCase();
           const canonical = headerAliases[normalized] || normalized;
           row[canonical] = String(val ?? '').trim();
         });
@@ -1168,6 +1169,7 @@ export class MemberService {
 
     const headers = this.parseCSVLine(lines[0]).map((h) =>
       h
+        .replace(/\(.*?\)/g, '') // "Date of Birth (YYYY-MM-DD)" -> "Date of Birth"
         .trim()
         .toLowerCase()
         .replace(/\s+/g, '_')

@@ -172,7 +172,7 @@
                     </span>
                     <span class="error-action other" *ngIf="error.type === 'other'">
                       <i class="ri-tools-line"></i>
-                      Fix this row in your CSV file and re-import
+                      Fix it in the box below
                     </span>
                   </div>
                 </div>
@@ -182,6 +182,12 @@
                 Duplicate entries can be safely ignored. Fix other errors in your CSV and import again
               </p>
             </div>
+
+
+            <app-import-fix-rows *ngIf="selectedFile && importResults && (importResults.errors.length || fixTouched)"
+              [file]="selectedFile" [errors]="importResults.errors"
+              (rowSaved)="onRowSaved($event)"></app-import-fix-rows>
+
 
             <!-- Success Message -->
             <div *ngIf="importResults.success > 0 && importResults.failed === 0" class="success-details">

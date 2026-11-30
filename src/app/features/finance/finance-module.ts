@@ -20,6 +20,7 @@ import { TreasurerAccess } from './components/treasurer-access/treasurer-access'
 import { WelfareDetail } from './components/welfare-detail/welfare-detail';
 import { WelfareList } from './components/welfare-list/welfare-list';
 import { PlanLimitsCard } from '../../shared/components/plan-limits-card/plan-limits-card';
+import { RecentPaymentsComponent } from './components/recent-payments/recent-payments';
 
 
 
@@ -48,7 +49,8 @@ import { PlanLimitsCard } from '../../shared/components/plan-limits-card/plan-li
     SharedModule,
     QrCodeComponent,
     FinanceRoutingModule,
-    PlanLimitsCard
+    PlanLimitsCard,
+    RecentPaymentsComponent
   ],
   exports: [
     FinanceRevenueChart

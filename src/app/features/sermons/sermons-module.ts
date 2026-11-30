@@ -8,6 +8,7 @@ import { CreateSermon } from './components/create-sermon/create-sermon';
 import { EditSermon } from './components/edit-sermon/edit-sermon';
 import { SermonDetail } from './components/sermon-detail/sermon-detail';
 import { SermonFilesComponent } from './components/sermon-files/sermon-files';
+import { MediaUploadComponent } from './components/media-upload/media-upload';
 
 @NgModule({
   declarations: [SermonsList, CreateSermon, EditSermon, SermonDetail],
@@ -17,7 +18,8 @@ import { SermonFilesComponent } from './components/sermon-files/sermon-files';
     FormsModule,
     SharedModule,
     SermonsRoutingModule,
-    SermonFilesComponent
+    SermonFilesComponent,
+    MediaUploadComponent
   ],
 })
 export class SermonsModule {}
