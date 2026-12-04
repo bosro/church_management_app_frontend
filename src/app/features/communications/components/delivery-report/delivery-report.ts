@@ -41,17 +41,19 @@ import { Communication } from '../../../../models/communication.model';
         </button>
         <p *ngIf="!canRetry && !loading" class="dr-muted">Everyone with a phone number / email has received it.</p>
 
-        <table *ngIf="report.failures.length" class="dr-table">
+        <div class="dr-scroll" *ngIf="report.failures.length">
+        <table class="dr-table">
           <thead><tr><th>Name</th><th>Via</th><th>Contact</th><th>Reason</th></tr></thead>
           <tbody>
             <tr *ngFor="let f of report.failures">
-              <td>{{ f.name || '—' }}</td>
-              <td>{{ f.channel === 'sms' ? 'SMS' : 'Email' }}</td>
-              <td>{{ f.contact || '—' }}</td>
-              <td>{{ f.error || 'Unknown' }}</td>
+              <td data-label="Name" class="c-name">{{ f.name || '—' }}</td>
+              <td data-label="Via">{{ f.channel === 'sms' ? 'SMS' : 'Email' }}</td>
+              <td data-label="Contact"><span class="c-contact">{{ f.contact || '—' }}</span></td>
+              <td data-label="Reason">{{ reason(f) }}</td>
             </tr>
           </tbody>
         </table>
+        </div>
       </ng-container>
     </div>
   `,
@@ -65,9 +67,20 @@ import { Communication } from '../../../../models/communication.model';
     .dr-err { color: #b91c1c; }
     .dr-retry { background: #4f46e5; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
     .dr-retry[disabled] { opacity: .6; cursor: default; }
-    .dr-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .dr { min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .dr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+    .dr-table { width: 100%; border-collapse: collapse; }
+    .c-contact { white-space: nowrap; }
     .dr-table th, .dr-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; }
     .dr-table th { color: #6b7280; font-weight: 600; }
+    @media (max-width: 640px) {
+      .dr-table thead { display: none; }
+      .dr-table, .dr-table tbody, .dr-table tr, .dr-table td { display: block; width: 100%; box-sizing: border-box; }
+      .dr-table tr { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+      .dr-table td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+      .dr-table td.c-name { font-weight: 600; font-size: 14px; }
+      .dr-table td[data-label]:not(.c-name)::before { content: attr(data-label) ': '; font-weight: 600; color: #6b7280; }
+    }
   `],
 })
 export class DeliveryReportComponent implements OnChanges {
@@ -93,6 +106,17 @@ export class DeliveryReportComponent implements OnChanges {
     try { this.report = await this.communicationsService.getDelivery(this.comm.id); }
     catch (e: any) { this.error = e?.message || 'Could not load the delivery report.'; }
     this.loading = false;
+  }
+
+  /** Friendly reason. Ghana landlines (03x xxx xxxx) can never receive SMS, so say that plainly. */
+  reason(f: any): string {
+    if (f?.channel === 'sms' && this.isLandline(f.contact)) return "Landline number: it can't receive SMS. Add a mobile number (02x / 05x).";
+    return f?.error || 'Unknown';
+  }
+  private isLandline(contact: string | null | undefined): boolean {
+    const digits = String(contact || '').replace(/\D/g, '');
+    const national = digits.startsWith('233') ? '0' + digits.slice(3) : digits;
+    return /^03\d{8}$/.test(national);
   }
 
   retry(): void {

@@ -25,17 +25,22 @@ export class ChurchSite implements OnInit, OnDestroy {
   credits = SAMPLE_CREDITS;
   site: any = null;
   c: any = {};
+  menuOpen = false;
+  activeLeader: any = null;
+  private dots: Record<string, number> = {};
+  dotList = [0, 1, 2, 3];
+  private fontsLink: HTMLLinkElement | null = null;
   private robotsMeta: HTMLMetaElement | null = null;
   private ldScript: HTMLScriptElement | null = null;
 
   constructor(private route: ActivatedRoute, private supabase: SupabaseService, private seo: SeoService,
-              private router: Router, private location: Location, private sermonsSvc: WebSermonsService) {}
+    private router: Router, private location: Location, private sermonsSvc: WebSermonsService) { }
 
   /** play the silent teaser while the pointer is over the card (or on touch) */
   teaser(ev: Event, play: boolean): void {
     const v = (ev.currentTarget as HTMLElement).querySelector('video');
     if (!v) return;
-    if (play) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
+    if (play) { v.currentTime = 0; v.play().catch(() => { }); } else { v.pause(); }
   }
 
   /** Back to the editor inside the app (same tab) so the sign-in is kept. Falls back to the editor if opened directly. */
@@ -45,6 +50,15 @@ export class ChurchSite implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
+    // fonts used by the website design (the page still works if they cannot load)
+    if (!document.getElementById('cs-fonts')) {
+      this.fontsLink = document.createElement('link');
+      this.fontsLink.id = 'cs-fonts';
+      this.fontsLink.rel = 'stylesheet';
+      this.fontsLink.href = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Oswald:wght@500;600&family=Space+Mono&display=swap';
+      document.head.appendChild(this.fontsLink);
+    }
+    document.documentElement.style.scrollBehavior = 'smooth';
     const slug = (this.route.snapshot.paramMap.get('slug') || '').toLowerCase();
     this.slug = slug;
 
@@ -70,7 +84,7 @@ export class ChurchSite implements OnInit, OnDestroy {
     this.c = data.content || {};
     this.applySeo(slug);
     // latest sermons (failure here must never break the page)
-    this.sermonsSvc.publicList(slug, 3, 0).then((r) => { if (r) { this.sermons = r.items; this.sermonTotal = r.total; } }).catch(() => {});
+    this.sermonsSvc.publicList(slug, 3, 0).then((r) => { if (r) { this.sermons = r.items; this.sermonTotal = r.total; } }).catch(() => { });
   }
 
   /** Google-friendly title, description, share image and structured data for a published church website. */
@@ -97,7 +111,47 @@ export class ChurchSite implements OnInit, OnDestroy {
     document.head.appendChild(this.ldScript);
   }
 
-  ngOnDestroy() { this.robotsMeta?.remove(); this.ldScript?.remove(); }
+  ngOnDestroy() {
+    this.robotsMeta?.remove(); this.ldScript?.remove(); this.fontsLink?.remove();
+    document.documentElement.style.scrollBehavior = '';
+  }
+
+  // ---------- design helpers ----------
+  /** photos of the church: the gallery first, then the banner */
+  get gallery(): string[] { return (this.c.gallery || []).filter((g: string) => !!g); }
+  get firstService(): any { return this.c.services?.length ? this.c.services[0] : null; }
+  imgBg(u: string): string { return `url("${String(u || '').replace(/"/g, '%22')}") center/cover`; }
+
+  /** banner: the church photo under a wash of its brand colour (or a plain brand gradient) */
+  get heroBg(): string {
+    if (!this.c.hero_image) return `linear-gradient(160deg, color-mix(in srgb, ${this.color} 92%, #000), #0b0b14)`;
+    return `linear-gradient(180deg, color-mix(in srgb, ${this.color} 40%, transparent), color-mix(in srgb, ${this.color} 82%, transparent)), ${this.imgBg(this.c.hero_image)}, ${this.color}`;
+  }
+  get aboutBg(): string {
+    const photo = this.gallery[1] || this.gallery[0] || this.c.hero_image;
+    if (!photo) return `linear-gradient(160deg, color-mix(in srgb, ${this.color} 70%, #000), #0b0b14)`;
+    return `linear-gradient(rgba(0,0,0,.52), rgba(0,0,0,.52)), ${this.imgBg(photo)}, #111`;
+  }
+  /** picture beside the leaders list: the leader you point at, else a church photo */
+  get leaderPhoto(): string | null {
+    const p = this.activeLeader?.photo || this.gallery[2] || this.gallery[0] || this.c.hero_image;
+    return p ? this.imgBg(p) : null;
+  }
+  /** a service card: a church photo when there is one, otherwise a shade of the brand colour */
+  cardBg(i: number): string {
+    const g = this.gallery;
+    if (g.length) return this.imgBg(g[i % g.length]);
+    const a = [88, 70, 55, 78][i % 4], b = [32, 20, 45, 26][i % 4];
+    return `linear-gradient(160deg, color-mix(in srgb, ${this.color} ${a}%, #fff), color-mix(in srgb, ${this.color} ${b}%, #000))`;
+  }
+  sermonBg(s: any): string { return s?.thumbnail_url ? this.imgBg(s.thumbnail_url) : this.cardBg(0); }
+
+  slide(el: HTMLElement, dir: number): void { el.scrollBy({ left: dir * Math.max(240, el.clientWidth * 0.8) }); }
+  onScroll(el: HTMLElement, key: string): void {
+    const max = el.scrollWidth - el.clientWidth;
+    this.dots[key] = max > 0 ? Math.round((el.scrollLeft / max) * 3) : 0;
+  }
+  dot(key: string): number { return this.dots[key] ?? 0; }
 
   get color(): string { return this.c.color || '#4f46e5'; }
   initials(name: string): string {

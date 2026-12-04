@@ -9,12 +9,18 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SupabaseService } from '../../../core/services/supabase';
 
-interface Summary { visitors: number; page_views: number; from_links: number; signup_clicks: number; signed_in: number;
-  top_pages: { path: string; views: number; visitors: number }[]; sources: { source: string; visitors: number }[]; by_day: { day: string; visitors: number }[]; }
-interface Visitor { visitor_id: string; first_seen: string; last_seen: string; views: number; signup_clicks: number; device?: string; browser?: string; os?: string;
-  country?: string; referrer?: string; last_page?: string; campaign?: string; campaign_code?: string; church?: string; signed_in: boolean; }
-interface Campaign { id: string; code: string; label: string; contact?: string; note?: string; archived: boolean; created_at: string; views: number; visitors: number;
-  last_visit?: string; signed_up: boolean; signup_clicks: number; is_general?: boolean; churches_signed_in?: number; }
+interface Summary {
+  visitors: number; page_views: number; from_links: number; signup_clicks: number; signed_in: number;
+  top_pages: { path: string; views: number; visitors: number }[]; sources: { source: string; visitors: number }[]; by_day: { day: string; visitors: number }[];
+}
+interface Visitor {
+  visitor_id: string; first_seen: string; last_seen: string; views: number; signup_clicks: number; device?: string; browser?: string; os?: string;
+  country?: string; referrer?: string; last_page?: string; campaign?: string; campaign_code?: string; church?: string; signed_in: boolean;
+}
+interface Campaign {
+  id: string; code: string; label: string; contact?: string; note?: string; archived: boolean; created_at: string; views: number; visitors: number;
+  last_visit?: string; signed_up: boolean; signup_clicks: number; is_general?: boolean; churches_signed_in?: number;
+}
 interface Ev { created_at: string; ev: string; site: string; path?: string; title?: string; referrer?: string; }
 
 const SITE = 'https://churchmann.org';
@@ -45,11 +51,11 @@ const APP = 'https://web.churchmann.org';
     <div class="cols" *ngIf="sum">
       <div class="card"><h2>Top pages</h2>
         <div class="empty" *ngIf="!sum.top_pages.length">No visits yet.</div>
-        <div class="line" *ngFor="let p of sum.top_pages"><span class="path">{{ p.path }}</span><span class="n">{{ p.views }} views · {{ p.visitors }} people</span></div>
+        <div class="line" *ngFor="let p of sum.top_pages"><span class="path">{{ p.path }}</span><span class="n">{{ plural(p.views, 'view', 'views') }} · {{ plural(p.visitors, 'person', 'people') }}</span></div>
       </div>
       <div class="card"><h2>Where they came from</h2>
         <div class="empty" *ngIf="!sum.sources.length">No visits yet.</div>
-        <div class="line" *ngFor="let s of sum.sources"><span>{{ s.source }}</span><span class="n">{{ s.visitors }}</span></div>
+        <div class="line" *ngFor="let s of sum.sources"><span class="src">{{ s.source }}</span><span class="n">{{ s.visitors }}</span></div>
       </div>
     </div>
 
@@ -123,20 +129,20 @@ const APP = 'https://web.churchmann.org';
   </div>
   `,
   styles: [`
-    .vz{padding:20px;max-width:1100px;margin:0 auto;box-sizing:border-box;font-size:14px;color:#1f2937}
+    .vz{padding:20px;max-width:1100px;margin:0 auto;box-sizing:border-box;font-size:14px;color:#1f2937;min-width:0;overflow-wrap:break-word}
     .top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
     h1{margin:0 0 4px;font-size:22px} h2{margin:0 0 8px;font-size:16px} .sub,.muted{color:#6b7280;font-size:13px;margin:0}
     .seg{display:inline-flex;background:#f3f4f6;border-radius:999px;padding:3px}
     .seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer;color:#4b5563}
     .seg button.on{background:#5b2bb5;color:#fff}
-    .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
     .stat{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px} .stat small{display:block;color:#6b7280;font-size:12px}
     .stat b{font-size:24px;display:block;margin-top:2px} .stat.hi{border-color:#c4b5fd;background:#f5f3ff}
-    .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:14px} .cols .card{margin-bottom:0}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:14px;min-width:0} .cols .card{margin-bottom:0}
     .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
     .line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #f3f4f6} .path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
-    .n{color:#6b7280;white-space:nowrap}
+    .n{color:#6b7280;white-space:nowrap;flex:0 0 auto} .line .path,.line .src{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
     .b{background:#5b2bb5;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:13.5px}
     .b.sec{background:#fff;color:#374151;border:1px solid #d1d5db} .b:disabled{opacity:.5;cursor:not-allowed}
     .camp,.vis{border-top:1px solid #f3f4f6;padding:12px 0} .vis{cursor:pointer} .camp.arch{opacity:.55} .camp.gen{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;margin-bottom:8px} .chip.gen{background:#ede9fe;color:#5b21b6}
@@ -152,7 +158,8 @@ const APP = 'https://web.churchmann.org';
     .modal{position:fixed;z-index:901;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow-y:auto;background:#fff;border-radius:16px;padding:18px;box-sizing:border-box}
     .modal label:not(.check){display:block;font-size:13px;font-weight:600;margin:12px 0 4px} .modal input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:8px;padding:9px 10px;font:inherit}
     .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-    @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.nums{text-align:left}.vz{padding:14px}}
+    @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.nums{text-align:left}.vz{padding:14px}}
+    @media(max-width:520px){.line{flex-direction:column;gap:2px}.t{min-width:0;width:100%}.seg button{padding:7px 11px}}
   `],
 })
 export class VisitorsComponent implements OnInit {
@@ -161,7 +168,7 @@ export class VisitorsComponent implements OnInit {
   loading = false; error = ''; onlyLinks = false; open: string | null = null; timeline: Ev[] = []; copied = false;
   form: { id: string | null; label: string; contact: string; note: string; archived: boolean } | null = null; formError = ''; saving = false;
 
-  constructor(private supabase: SupabaseService) {}
+  constructor(private supabase: SupabaseService) { }
   ngOnInit(): void { this.reload(); }
 
   setDays(d: number): void { this.days = d; this.reload(); }
@@ -209,6 +216,7 @@ export class VisitorsComponent implements OnInit {
     try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     this.copied = true; setTimeout(() => (this.copied = false), 2500);
   }
+  plural(n: number, one: string, many: string): string { return n + ' ' + (n === 1 ? one : many); }
   host(u: string): string { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } }
   evLabel(e: string): string { return ({ view: 'Viewed', click_signup: 'Clicked Sign up', click_signin: 'Clicked Sign in', signin: 'Signed in' } as any)[e] || e; }
 }
