@@ -13,7 +13,7 @@
     .cs a{color:inherit;text-decoration:none}
     .cs button{font-family:inherit;cursor:pointer;border:0}
     .cs h1,.cs h2,.cs h3,.cs p,.cs ul{margin:0;padding:0}
-    .cs section[id]{scroll-margin-top:56px}
+    .cs section[id],.cs footer[id]{scroll-margin-top:56px}
     .cs .pill{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#000;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .15s,background .15s}
     .cs .pill:hover{background:#e9e9e9}.cs .pill:active{transform:scale(.97)}
     .cs .pill.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.85)}
@@ -200,15 +200,15 @@
 
   <!-- NAV -->
   <div class="bar"><header class="nav">
-    <a class="brand" href="#top"><img *ngIf="site.logo_url" [src]="site.logo_url" alt=""><span>{{ site.church_name }}</span></a>
+    <a class="brand" href="#top" (click)="go('top', $event)"><img *ngIf="site.logo_url" [src]="site.logo_url" alt=""><span>{{ site.church_name }}</span></a>
     <nav class="menu" [class.open]="menuOpen" (click)="menuOpen = false">
-      <a href="#about" *ngIf="c.about || c.mission">About</a>
-      <a href="#times" *ngIf="c.services?.length">Services</a>
-      <a href="#sermons" *ngIf="sermons.length">Sermons</a>
-      <a href="#leaders" *ngIf="c.leaders?.length">Leaders</a>
-      <a href="#gallery" *ngIf="gallery.length">Gallery</a>
-      <a href="#news" *ngIf="c.announcements?.length">News</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" (click)="go('about', $event)" *ngIf="c.about || c.mission">About</a>
+      <a href="#times" (click)="go('times', $event)" *ngIf="c.services?.length">Services</a>
+      <a href="#sermons" (click)="go('sermons', $event)" *ngIf="sermons.length">Sermons</a>
+      <a href="#leaders" (click)="go('leaders', $event)" *ngIf="c.leaders?.length">Leaders</a>
+      <a href="#gallery" (click)="go('gallery', $event)" *ngIf="gallery.length">Gallery</a>
+      <a href="#news" (click)="go('news', $event)" *ngIf="c.announcements?.length">News</a>
+      <a href="#contact" (click)="go('contact', $event)">Contact</a>
     </nav>
     <div class="right">
       <a class="pill" *ngIf="c.give_url" [href]="c.give_url" target="_blank" rel="noopener">Give online</a>
@@ -356,7 +356,7 @@
       </div>
       <div class="fbottom">
         <span>© {{ site.church_name }} · Powered by <a href="https://churchmann.org">Churchmann</a></span>
-        <nav><a href="#top">Top</a><a href="#times" *ngIf="c.services?.length">Services</a><a href="#sermons" *ngIf="sermons.length">Sermons</a><a href="#news" *ngIf="c.announcements?.length">News</a></nav>
+        <nav><a href="#top" (click)="go('top', $event)">Top</a><a href="#times" (click)="go('times', $event)" *ngIf="c.services?.length">Services</a><a href="#sermons" (click)="go('sermons', $event)" *ngIf="sermons.length">Sermons</a><a href="#news" (click)="go('news', $event)" *ngIf="c.announcements?.length">News</a></nav>
         <div class="credits" *ngIf="isSample">{{ credits }}</div>
       </div>
     </div>

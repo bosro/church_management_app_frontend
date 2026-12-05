@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { SeoService } from '../../../core/services/seo.service';
-import { SupabaseService } from '../../../core/services/supabase';
-import { WebSermon, WebSermonsService } from '../../web-sermons/web-sermons.service';
-import { SAMPLE_CREDITS, SAMPLE_SITE, SAMPLE_SERMONS } from '../sample-site';
-
+import { SupabaseService } from '../../core/services/supabase';
+import { SeoService } from '../../core/services/seo.service';
+import { SAMPLE_SITE, SAMPLE_CREDITS, SAMPLE_SERMONS } from './sample-site';
+import { WebSermonsService, WebSermon } from '../web-sermons/web-sermons.service';
 
 /** Address that shows the built-in example website (reserved, so no church can claim it). */
 export const SAMPLE_SLUG = 'sample-church';
@@ -34,13 +33,13 @@ export class ChurchSite implements OnInit, OnDestroy {
   private ldScript: HTMLScriptElement | null = null;
 
   constructor(private route: ActivatedRoute, private supabase: SupabaseService, private seo: SeoService,
-    private router: Router, private location: Location, private sermonsSvc: WebSermonsService) { }
+              private router: Router, private location: Location, private sermonsSvc: WebSermonsService) {}
 
   /** play the silent teaser while the pointer is over the card (or on touch) */
   teaser(ev: Event, play: boolean): void {
     const v = (ev.currentTarget as HTMLElement).querySelector('video');
     if (!v) return;
-    if (play) { v.currentTime = 0; v.play().catch(() => { }); } else { v.pause(); }
+    if (play) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
   }
 
   /** Back to the editor inside the app (same tab) so the sign-in is kept. Falls back to the editor if opened directly. */
@@ -84,7 +83,7 @@ export class ChurchSite implements OnInit, OnDestroy {
     this.c = data.content || {};
     this.applySeo(slug);
     // latest sermons (failure here must never break the page)
-    this.sermonsSvc.publicList(slug, 3, 0).then((r) => { if (r) { this.sermons = r.items; this.sermonTotal = r.total; } }).catch(() => { });
+    this.sermonsSvc.publicList(slug, 3, 0).then((r) => { if (r) { this.sermons = r.items; this.sermonTotal = r.total; } }).catch(() => {});
   }
 
   /** Google-friendly title, description, share image and structured data for a published church website. */
@@ -145,6 +144,16 @@ export class ChurchSite implements OnInit, OnDestroy {
     return `linear-gradient(160deg, color-mix(in srgb, ${this.color} ${a}%, #fff), color-mix(in srgb, ${this.color} ${b}%, #000))`;
   }
   sermonBg(s: any): string { return s?.thumbnail_url ? this.imgBg(s.thumbnail_url) : this.cardBg(0); }
+
+  /**
+   * Menu / footer links. The app has <base href="/">, so a plain href="#about" would send the browser to
+   * the home page instead of scrolling. We scroll to the section ourselves.
+   */
+  go(id: string, ev: Event): void {
+    ev.preventDefault();
+    this.menuOpen = false;
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   slide(el: HTMLElement, dir: number): void { el.scrollBy({ left: dir * Math.max(240, el.clientWidth * 0.8) }); }
   onScroll(el: HTMLElement, key: string): void {
