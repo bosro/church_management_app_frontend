@@ -1,10 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { SupabaseService } from '../../core/services/supabase';
-import { SeoService } from '../../core/services/seo.service';
-import { SAMPLE_SITE, SAMPLE_CREDITS, SAMPLE_SERMONS } from './sample-site';
-import { WebSermonsService, WebSermon } from '../web-sermons/web-sermons.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { SupabaseService } from '../../../core/services/supabase';
+import { WebSermon, WebSermonsService } from '../../web-sermons/web-sermons.service';
+import { SAMPLE_CREDITS, SAMPLE_SITE, SAMPLE_SERMONS } from '../sample-site';
+
 
 /** Address that shows the built-in example website (reserved, so no church can claim it). */
 export const SAMPLE_SLUG = 'sample-church';

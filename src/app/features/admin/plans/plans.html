@@ -155,6 +155,10 @@
             <i [class]="plan.can_use_pledges !== false ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
             Pledges
           </div>
+          <div class="feature-item" [class.enabled]="plan.plan_features?.includes('mobile_app')">
+            <i [class]="plan.plan_features?.includes('mobile_app') ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'"></i>
+            Mobile app
+          </div>
           <div class="feature-item enabled">
             <i class="ri-price-tag-3-line"></i> {{ plan.max_giving_categories == null ? 'Unlimited' : plan.max_giving_categories }} giving categories
           </div>
