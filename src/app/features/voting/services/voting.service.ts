@@ -9,6 +9,16 @@ import {
   VotingCategoryFormData, NomineeFormData
 } from '../../../models/voting.model';
 
+/** Roles that run the vote and therefore cannot take part in it. */
+export const NON_VOTING_ROLES = ['super_admin', 'church_admin', 'pastor'];
+
+export interface VotingOverview {
+  totalVotes: number;
+  uniqueVoters: number | null;      // null when the database does not let this role see every vote
+  eligibleVoters: number | null;    // null when it cannot be counted
+  votesByDay: { day: string; votes: number }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class VotingService {
   constructor(
@@ -206,6 +216,11 @@ export class VotingService {
   castVote(categoryId: string, nomineeId: string): Observable<void> {
     return from(
       (async () => {
+        // Admins and pastors run the vote, so they may not take part in it
+        if (NON_VOTING_ROLES.includes(this.authService.getCurrentUserRole())) {
+          throw new Error('Administrators cannot vote. You can follow the results instead.');
+        }
+
         // Check vote limit
         const { count } = await this.supabase.client
           .from('voting_votes')
@@ -268,6 +283,53 @@ export class VotingService {
       }),
       catchError(err => throwError(() => err))
     );
+  }
+
+  /**
+   * Admin tracking: total votes, how many different people voted, how many people
+   * could vote, and votes per day. Never throws: missing pieces come back as null.
+   */
+  getVotingOverview(categoryId: string, nomineeVoteSum: number): Observable<VotingOverview> {
+    return from(
+      (async (): Promise<VotingOverview> => {
+        const overview: VotingOverview = {
+          totalVotes: nomineeVoteSum, uniqueVoters: null, eligibleVoters: null, votesByDay: [],
+        };
+
+        const votesRes = await this.supabase.client
+          .from('voting_votes')
+          .select('voter_id, created_at')
+          .eq('category_id', categoryId)
+          .limit(50000);
+
+        // If the database only returns our own rows (none, for an admin) the list is
+        // incomplete, so we keep the nominee totals and skip the per-person numbers.
+        const rows = votesRes.data || [];
+        if (!votesRes.error && rows.length > 0 && rows.length >= nomineeVoteSum) {
+          overview.totalVotes = rows.length;
+          overview.uniqueVoters = new Set(rows.map(r => r.voter_id)).size;
+          const byDay = new Map<string, number>();
+          for (const r of rows) {
+            const d = (r.created_at || '').slice(0, 10);
+            if (d) byDay.set(d, (byDay.get(d) || 0) + 1);
+          }
+          overview.votesByDay = [...byDay.entries()]
+            .sort((a, b) => a[0].localeCompare(b[0]))
+            .map(([day, votes]) => ({ day, votes }));
+        } else if (!votesRes.error && rows.length === 0 && nomineeVoteSum === 0) {
+          overview.uniqueVoters = 0;
+        }
+
+        const eligibleRes = await this.supabase.client
+          .from('profiles')
+          .select('id', { count: 'exact', head: true })
+          .eq('church_id', this.churchId)
+          .not('role', 'in', `(${NON_VOTING_ROLES.join(',')})`);
+        if (!eligibleRes.error && eligibleRes.count != null) overview.eligibleVoters = eligibleRes.count;
+
+        return overview;
+      })()
+    ).pipe(catchError(err => throwError(() => err)));
   }
 
   // ── HELPERS ───────────────────────────────────────────

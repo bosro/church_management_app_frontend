@@ -423,6 +423,18 @@ export class AuthService {
           throw new Error('User creation failed');
         }
 
+        // ⛔ DUPLICATE GUARD
+        // When the email is already registered (confirmed or not), Supabase does NOT
+        // return an error: it returns a fake user with an empty `identities` list and
+        // re-sends the confirmation email. Continuing here would create a brand-new
+        // church + signup request for a user that does not exist, once per retry.
+        if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          throw new Error(
+            'This email is already registered. If you have not confirmed it yet, we have sent the confirmation email again. ' +
+            'Otherwise, please sign in or use "Recover password".',
+          );
+        }
+
         // Small delay to let the handle_new_user trigger finish writing to profiles
         await new Promise((resolve) => setTimeout(resolve, 1000));
 
@@ -481,6 +493,16 @@ export class AuthService {
         return throwError(() => new Error(errorMessage));
       }),
     );
+  }
+
+  /** Sends the sign-up confirmation email again (used when sign-in says "Email not confirmed"). */
+  async resendConfirmationEmail(email: string): Promise<void> {
+    const { error } = await this.supabase.client.auth.resend({
+      type: 'signup',
+      email: email.trim(),
+      options: { emailRedirectTo: `${window.location.origin}/auth/email-confirmed` },
+    });
+    if (error) throw new Error(error.message || 'Could not resend the confirmation email');
   }
 
   private mapPositionToRole(position: string): UserRole {

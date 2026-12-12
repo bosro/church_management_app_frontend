@@ -29,6 +29,15 @@
       <span>{{ errorMessage }}</span>
     </div>
 
+    <!-- Email not confirmed: let the user ask for a fresh link -->
+    <div *ngIf="needsConfirmation" class="resend-box">
+      <button type="button" class="btn-resend" (click)="resendConfirmation()" [disabled]="resendingConfirmation">
+        <i class="ri-mail-send-line"></i>
+        {{ resendingConfirmation ? 'Sending...' : 'Resend confirmation email' }}
+      </button>
+      <p *ngIf="resendMessage" class="resend-message">{{ resendMessage }}</p>
+    </div>
+
     <form [formGroup]="signinForm" (ngSubmit)="onSubmit()" class="signin-form">
       <!-- Email -->
       <div class="form-group">

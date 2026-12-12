@@ -16,6 +16,9 @@ export class Signin implements OnInit {
   errorMessage = '';
   returnUrl = '';
   rememberMe = false;
+  needsConfirmation = false;
+  resendingConfirmation = false;
+  resendMessage = '';
   showPassword = false;
 
   testimonials = [
@@ -123,10 +126,28 @@ export class Signin implements OnInit {
       },
       error: (error) => {
         this.loading = false;
-        this.errorMessage =
-          error.message || 'Invalid email or password. Please try again.';
+        this.resendMessage = '';
+        this.needsConfirmation = /not confirmed/i.test(error?.message || '');
+        this.errorMessage = this.needsConfirmation
+          ? 'Your email address has not been confirmed yet. Open the confirmation email we sent you and click the link, or request a new one below.'
+          : error.message || 'Invalid email or password. Please try again.';
       },
     });
+  }
+
+  async resendConfirmation(): Promise<void> {
+    const email = (this.signinForm.value.email || '').trim();
+    if (!email || this.resendingConfirmation) return;
+    this.resendingConfirmation = true;
+    this.resendMessage = '';
+    try {
+      await this.authService.resendConfirmationEmail(email);
+      this.resendMessage = `A new confirmation email has been sent to ${email}. Please check your inbox and spam folder.`;
+    } catch (e: any) {
+      this.resendMessage = e?.message || 'Could not resend the email. Please try again in a minute.';
+    } finally {
+      this.resendingConfirmation = false;
+    }
   }
 
   signInWithGoogle(): void {

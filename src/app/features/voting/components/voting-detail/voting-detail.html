@@ -29,11 +29,13 @@
               <div class="hero-dates">
                 <div class="hero-date">
                   <i class="ri-calendar-line"></i>
-                  <span>Voting: {{ formatDate(category.voting_start_at) }} – {{ formatDate(category.voting_end_at) }}</span>
+                  <span>Voting: {{ formatDate(category.voting_start_at) }} – {{ formatDate(category.voting_end_at)
+                    }}</span>
                 </div>
                 <div class="hero-date" *ngIf="category.nominations_start_at">
                   <i class="ri-user-add-line"></i>
-                  <span>Nominations: {{ formatDate(category.nominations_start_at) }} – {{ formatDate(category.nominations_end_at || '') }}</span>
+                  <span>Nominations: {{ formatDate(category.nominations_start_at) }} – {{
+                    formatDate(category.nominations_end_at || '') }}</span>
                 </div>
               </div>
             </div>
@@ -80,7 +82,8 @@
 
           <div *ngIf="isVotingOpen && votesRemaining > 0" class="info-banner info-purple">
             <i class="ri-information-line"></i>
-            <span>You have <strong>{{ votesRemaining }}</strong> vote{{ votesRemaining !== 1 ? 's' : '' }} remaining. Click a nominee card to cast your vote.</span>
+            <span>You have <strong>{{ votesRemaining }}</strong> vote{{ votesRemaining !== 1 ? 's' : '' }} remaining.
+              Click a nominee card to cast your vote.</span>
           </div>
           <div *ngIf="isVotingOpen && votesRemaining === 0" class="info-banner info-green">
             <i class="ri-checkbox-circle-line"></i>
@@ -104,13 +107,8 @@
           </div>
 
           <div *ngIf="!loadingNominees" class="nominees-grid">
-            <div
-              *ngFor="let nominee of nominees; let i = index"
-              class="nominee-card"
-              [class.voted]="nominee.has_voted"
-              [class.voting-open]="isVotingOpen"
-              (click)="isVotingOpen ? castVote(nominee) : null"
-            >
+            <div *ngFor="let nominee of nominees; let i = index" class="nominee-card" [class.voted]="nominee.has_voted"
+              [class.voting-open]="isVotingOpen" (click)="isVotingOpen ? castVote(nominee) : null">
               <div class="rank-badge" *ngIf="category.status === 'closed' || category.show_results">#{{ i + 1 }}</div>
               <div class="voted-check" *ngIf="nominee.has_voted"><i class="ri-check-line"></i></div>
 
@@ -139,7 +137,8 @@
               <div class="vote-action" *ngIf="isVotingOpen">
                 <div *ngIf="voting[nominee.id]" class="vote-loading"><i class="ri-loader-4-line spin"></i></div>
                 <div *ngIf="!voting[nominee.id]">
-                  <span *ngIf="nominee.has_voted" class="voted-label"><i class="ri-check-double-line"></i> Voted — click to remove</span>
+                  <span *ngIf="nominee.has_voted" class="voted-label"><i class="ri-check-double-line"></i> Voted — click
+                    to remove</span>
                   <span *ngIf="!nominee.has_voted" class="vote-label"><i class="ri-thumb-up-line"></i> Vote</span>
                 </div>
               </div>
@@ -162,7 +161,8 @@
               <div class="explainer-icon"><i class="ri-time-line"></i></div>
               <div>
                 <strong>Pending</strong>
-                <p>Nominations submitted by members that haven't been reviewed yet. Approve them to make them visible on the voting ballot.</p>
+                <p>Nominations submitted by members that haven't been reviewed yet. Approve them to make them visible on
+                  the voting ballot.</p>
               </div>
             </div>
             <div class="explainer-box explainer-approved">
@@ -275,14 +275,8 @@
         <label>Search Church Members</label>
         <div class="member-search-box">
           <i class="ri-search-line search-icon"></i>
-          <input
-            type="text"
-            [(ngModel)]="memberSearchTerm"
-            (ngModelChange)="onMemberSearch($event)"
-            placeholder="Type a name to search..."
-            class="member-search-input"
-            autocomplete="off"
-          />
+          <input type="text" [(ngModel)]="memberSearchTerm" (ngModelChange)="onMemberSearch($event)"
+            placeholder="Type a name to search..." class="member-search-input" autocomplete="off" />
           <div *ngIf="searchingMembers" class="search-spinner">
             <i class="ri-loader-4-line spin"></i>
           </div>
@@ -300,11 +294,7 @@
 
         <!-- Results -->
         <div class="member-results" *ngIf="memberSearchResults.length > 0">
-          <div
-            *ngFor="let member of memberSearchResults"
-            class="member-result-item"
-            (click)="selectMember(member)"
-          >
+          <div *ngFor="let member of memberSearchResults" class="member-result-item" (click)="selectMember(member)">
             <div class="result-photo">
               <img *ngIf="member.photo_url" [src]="member.photo_url" [alt]="getMemberFullName(member)" />
               <div *ngIf="!member.photo_url" class="result-placeholder">
@@ -320,7 +310,8 @@
         </div>
 
         <!-- No results -->
-        <div class="no-results" *ngIf="!searchingMembers && memberSearchTerm.length >= 2 && memberSearchResults.length === 0">
+        <div class="no-results"
+          *ngIf="!searchingMembers && memberSearchTerm.length >= 2 && memberSearchResults.length === 0">
           <i class="ri-user-search-line"></i>
           <p>No members found for "{{ memberSearchTerm }}"</p>
         </div>
@@ -330,7 +321,8 @@
       <div *ngIf="selectedMember">
         <div class="selected-member-card">
           <div class="selected-photo">
-            <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url" [alt]="getMemberFullName(selectedMember)" />
+            <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url"
+              [alt]="getMemberFullName(selectedMember)" />
             <div *ngIf="!selectedMember.photo_url" class="selected-placeholder">
               {{ selectedMember.first_name.charAt(0) }}{{ selectedMember.last_name.charAt(0) }}
             </div>
@@ -346,12 +338,9 @@
 
         <div class="form-group" style="margin-top: 1.25rem;">
           <label>Why are you nominating them? <span class="optional-label">Optional</span></label>
-          <textarea
-            [(ngModel)]="nominationNote"
-            placeholder="e.g., Always the first to volunteer, dedicated to the youth ministry..."
-            class="form-input"
-            rows="3"
-          ></textarea>
+          <textarea [(ngModel)]="nominationNote"
+            placeholder="e.g., Always the first to volunteer, dedicated to the youth ministry..." class="form-input"
+            rows="3"></textarea>
         </div>
 
         <div class="modal-info-box">
@@ -363,11 +352,7 @@
 
     <div class="modal-footer">
       <button class="btn-secondary" (click)="closeNominateModal()">Cancel</button>
-      <button
-        class="btn-primary"
-        (click)="submitNomination()"
-        [disabled]="!selectedMember || submittingNomination"
-      >
+      <button class="btn-primary" (click)="submitNomination()" [disabled]="!selectedMember || submittingNomination">
         <span *ngIf="!submittingNomination">
           <i class="ri-send-plane-line"></i> Submit Nomination
         </span>
@@ -391,7 +376,8 @@
     <p>
       You are about to remove <strong>{{ nomineeToDelete?.nominee_name }}</strong> from the nominees list.
       <span *ngIf="(nomineeToDelete?.vote_count || 0) > 0" class="warning-note">
-        This nominee has {{ nomineeToDelete?.vote_count }} vote{{ nomineeToDelete?.vote_count !== 1 ? 's' : '' }} which will also be removed.
+        This nominee has {{ nomineeToDelete?.vote_count }} vote{{ nomineeToDelete?.vote_count !== 1 ? 's' : '' }} which
+        will also be removed.
       </span>
     </p>
     <div class="confirm-actions">

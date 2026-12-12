@@ -450,3 +450,34 @@
 }
 
 
+
+
+// Resend confirmation email (flat, borders only)
+.resend-box {
+  margin: -0.25rem 0 1rem;
+
+  .btn-resend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 1rem;
+    background: #ffffff;
+    color: #5b21b6;
+    border: 1px solid #5b21b6;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: #f5f3ff; }
+    &:disabled { opacity: 0.6; cursor: default; }
+  }
+
+  .resend-message {
+    margin: 0.625rem 0 0;
+    font-size: 0.8125rem;
+    color: #4b5563;
+    line-height: 1.5;
+  }
+}

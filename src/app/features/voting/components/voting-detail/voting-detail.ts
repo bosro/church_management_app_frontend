@@ -1,9 +1,9 @@
 // src/app/features/voting/components/voting-detail/voting-detail.ts
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Subject } from 'rxjs';
+import { Subject, interval } from 'rxjs';
 import { takeUntil, debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { VotingService } from '../../services/voting.service';
+import { VotingService, VotingOverview } from '../../services/voting.service';
 import { VotingCategory, VotingNominee } from '../../../../models/voting.model';
 import { PermissionService } from '../../../../core/services/permission.service';
 import { MemberService } from '../../../members/services/member.service';
@@ -32,7 +32,14 @@ export class VotingDetail implements OnInit, OnDestroy {
 
   userVoteCount = 0;
   canManage = false;
-  activeTab: 'vote' | 'manage' = 'vote';
+  /** Admins/pastors run the vote, so they only observe it. */
+  canVote = true;
+  activeTab: 'vote' | 'manage' | 'results' = 'vote';
+
+  // ── Admin tracking ─────────────────────────────────
+  overview: VotingOverview | null = null;
+  loadingOverview = false;
+  lastRefreshed: Date | null = null;
 
   // ── Nominate Modal ─────────────────────────────────
   showNominateModal = false;
@@ -60,11 +67,20 @@ export class VotingDetail implements OnInit, OnDestroy {
     this.canManage =
       this.permissionService.isAdmin ||
       this.permissionService.hasRole(['church_admin', 'pastor']);
+    // canManage = super_admin, church_admin, pastor: the people who run the vote
+    this.canVote = !this.canManage;
     this.categoryId = this.route.snapshot.paramMap.get('id') || '';
     if (this.categoryId) {
       this.loadCategory();
       this.loadNominees();
-      if (this.canManage) this.loadAllNominees();
+      if (this.canManage) {
+        this.activeTab = 'results';
+        this.loadAllNominees();
+        // keep the numbers fresh while people are voting
+        interval(30000)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe(() => { if (this.isVotingOpen && !document.hidden) this.refreshResults(); });
+      }
     }
 
     // Debounced member search
@@ -108,9 +124,25 @@ export class VotingDetail implements OnInit, OnDestroy {
     this.votingService.getAllNominees(this.categoryId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (nominees) => { this.allNominees = nominees; },
+        next: (nominees) => { this.allNominees = nominees; this.loadOverview(); },
         error: () => {},
       });
+  }
+
+  private loadOverview(): void {
+    if (!this.canManage) return;
+    this.loadingOverview = true;
+    this.votingService.getVotingOverview(this.categoryId, this.allVoteSum)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (o) => { this.overview = o; this.loadingOverview = false; this.lastRefreshed = new Date(); },
+        error: () => { this.loadingOverview = false; },
+      });
+  }
+
+  refreshResults(): void {
+    this.loadNominees();
+    this.loadAllNominees();
   }
 
   // ── Nominate Modal: Member Search ──────────────────
@@ -205,7 +237,7 @@ export class VotingDetail implements OnInit, OnDestroy {
   // ── Voting ─────────────────────────────────────────
 
   castVote(nominee: VotingNominee): void {
-    if (!this.isVotingOpen) return;
+    if (!this.isVotingOpen || !this.canVote) return;
     if (nominee.has_voted) { this.removeVote(nominee); return; }
 
     if (this.userVoteCount >= this.maxVotes) {
@@ -297,6 +329,72 @@ export class VotingDetail implements OnInit, OnDestroy {
           this.deletingNominee = false;
         },
       });
+  }
+
+  // ── Admin tracking getters ─────────────────────────
+
+  /** Sum of every nominee's vote_count (approved nominees only can hold votes). */
+  get allVoteSum(): number { return this.allNominees.reduce((s, n) => s + (n.vote_count || 0), 0); }
+  get totalVotesCast(): number { return this.overview?.totalVotes ?? this.allVoteSum; }
+  get approvedCount(): number { return this.allNominees.filter(n => n.is_approved).length; }
+  get pendingCount(): number { return this.allNominees.filter(n => !n.is_approved).length; }
+
+  get rankedNominees(): VotingNominee[] {
+    return this.allNominees
+      .filter(n => n.is_approved)
+      .sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0) || a.nominee_name.localeCompare(b.nominee_name));
+  }
+  get leaderVotes(): number { return this.rankedNominees[0]?.vote_count || 0; }
+  /** True when two or more nominees share the top spot with at least one vote. */
+  get isTie(): boolean {
+    const r = this.rankedNominees;
+    return r.length > 1 && r[0].vote_count > 0 && r[0].vote_count === r[1].vote_count;
+  }
+  getAdminPercent(n: VotingNominee): number {
+    const total = this.totalVotesCast;
+    return total ? Math.round(((n.vote_count || 0) / total) * 100) : 0;
+  }
+
+  /** Share of eligible people who have voted at least once. */
+  get participationPct(): number | null {
+    const o = this.overview;
+    if (!o || o.uniqueVoters == null || !o.eligibleVoters) return null;
+    return Math.min(100, Math.round((o.uniqueVoters / o.eligibleVoters) * 100));
+  }
+
+  /** How far through the voting window we are (0–100). */
+  get timeProgress(): number {
+    if (!this.category) return 0;
+    const s = new Date(this.category.voting_start_at).getTime();
+    const e = new Date(this.category.voting_end_at).getTime();
+    const now = Date.now();
+    if (now <= s) return 0;
+    if (now >= e) return 100;
+    return Math.round(((now - s) / (e - s)) * 100);
+  }
+  get timeLeftLabel(): string {
+    if (!this.category) return '';
+    const s = new Date(this.category.voting_start_at).getTime();
+    const e = new Date(this.category.voting_end_at).getTime();
+    const now = Date.now();
+    const fmt = (ms: number) => {
+      const mins = Math.max(1, Math.round(ms / 60000));
+      if (mins < 60) return `${mins} minute${mins !== 1 ? 's' : ''}`;
+      const hrs = Math.round(mins / 60);
+      if (hrs < 48) return `${hrs} hour${hrs !== 1 ? 's' : ''}`;
+      const days = Math.round(hrs / 24);
+      return `${days} day${days !== 1 ? 's' : ''}`;
+    };
+    if (now < s) return `Opens in ${fmt(s - now)}`;
+    if (now > e) return 'Voting has ended';
+    return `${fmt(e - now)} left`;
+  }
+
+  get maxDayVotes(): number {
+    return Math.max(1, ...(this.overview?.votesByDay.map(d => d.votes) ?? [1]));
+  }
+  formatDay(day: string): string {
+    return new Date(day + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
   }
 
   // ── Computed getters ───────────────────────────────
