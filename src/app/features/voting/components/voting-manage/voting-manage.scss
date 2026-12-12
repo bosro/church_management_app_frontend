@@ -262,7 +262,7 @@
       background: white;
       border-radius: 50%;
       transition: 0.3s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      
     }
   }
 
@@ -317,7 +317,6 @@
   border: none;
   &:hover:not(:disabled) {
     background: #6d28d9;
-    transform: translateY(-1px);
   }
 }
 .btn-secondary {

@@ -124,7 +124,7 @@
 }
 .stat-card-outstanding {
   border-color: #ddd6fe;
-  background: linear-gradient(180deg, #faf9ff 0%, #ffffff 100%);
+  background: #faf9ff;
 }
 .stat-card {
   background: #fff; border-radius: 12px; padding: 1.25rem;
@@ -154,7 +154,7 @@
   .progress-track {
     height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden;
     .progress-fill {
-      height: 100%; background: linear-gradient(90deg, #5b21b6, #7c3aed);
+      height: 100%; background: #5b21b6;
       border-radius: 999px; transition: width 0.6s ease;
     }
   }
@@ -311,7 +311,7 @@ tr:last-child td { border-bottom: none; }
 
 .modal-box {
   background: #fff; border-radius: 16px; padding: 2rem;
-  width: 100%; box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+  width: 100%; 
   animation: slideUp 0.2s ease;
 }
 
@@ -446,8 +446,6 @@ tr:last-child td { border-bottom: none; }
   gap: 1rem;
   &:hover {
     border-color: #c4b5fd;
-    box-shadow: 0 4px 16px rgba(91, 33, 182, 0.08);
-    transform: translateY(-2px);
   }
 }
 
@@ -526,7 +524,7 @@ tr:last-child td { border-bottom: none; }
     overflow: hidden;
     .cc-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #5b21b6, #7c3aed);
+      background: #5b21b6;
       border-radius: 999px;
       transition: width 0.4s ease;
     }

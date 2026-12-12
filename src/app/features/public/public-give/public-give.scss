@@ -2,7 +2,7 @@
 .give-wrapper {
   --brand: #5b21b6;
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 2rem 1rem;
   display: flex;
   justify-content: center;
@@ -15,7 +15,7 @@
 .status-card, .give-card {
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 }
 
 .status-card {
@@ -67,7 +67,7 @@
     width: 100%; box-sizing: border-box;
     padding: 0.8125rem 0.875rem; border: 1.5px solid #d1d5db; border-radius: 10px;
     font-size: 1rem; font-family: inherit; color: #111827; background: #fff;
-    &:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+    &:focus { outline: none; border-color: var(--brand);  }
     &.invalid { border-color: #dc2626; }
   }
   .err { color: #dc2626; font-size: 0.8125rem; }

@@ -91,7 +91,7 @@ interface Counts { unread: number; open: number; answered: number; closed: numbe
     .grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
     .list { display: flex; flex-direction: column; gap: 8px; }
     .row { text-align: left; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; cursor: pointer; width: 100%; display: block; }
-    .row.on { border-color: #7c3aed; box-shadow: 0 0 0 2px #ede9fe; }
+    .row.on { border-color: #7c3aed;  }
     .r1 { display: flex; justify-content: space-between; color: #111827; font-size: .92rem; }
     .r2 { color: #374151; font-size: .86rem; margin: 3px 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .r3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #9ca3af; font-size: .74rem; }

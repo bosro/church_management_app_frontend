@@ -677,7 +677,7 @@
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   .modal-header {
@@ -784,7 +784,7 @@
   max-width: 420px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   .export-modal-header {
@@ -946,7 +946,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 380px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
   text-align: center;
 
@@ -1056,7 +1056,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
   text-align: center;
 
@@ -1199,7 +1199,7 @@
   background: white;
   border: 1px solid #E5E7EB;
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  
   z-index: 100;
   overflow: hidden;
   max-height: 220px;
@@ -1219,7 +1219,7 @@
 
   .student-search-avatar {
     width: 34px; height: 34px; min-width: 34px;
-    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    background: #4F46E5;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     color: white; font-size: 12px; font-weight: 700;
@@ -1388,7 +1388,7 @@
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   @media (max-width: 640px) {
@@ -1589,7 +1589,7 @@
   width: 36px;
   height: 36px;
   min-width: 36px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: #4f46e5;
   border-radius: 50%;
   display: flex;
   align-items: center;

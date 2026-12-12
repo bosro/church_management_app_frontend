@@ -32,7 +32,7 @@ const STAFF_ROLES = ['church_admin', 'pastor', 'senior_pastor', 'associate_pasto
 
       <div class="card linkbox">
         <div class="row"><strong>Prayer link for people who have not signed up</strong>
-          <span class="chip" [ngClass]="link?.enabled ? 'answered' : 'archived'" *ngIf="link">{{ link.enabled ? 'On' : 'Off' }}</span></div>
+          <span class="chip" [ngClass]="link.enabled ? 'answered' : 'archived'" *ngIf="link">{{ link.enabled ? 'On' : 'Off' }}</span></div>
         <p class="muted2">Send this link by WhatsApp, SMS or put it on your church website. Anyone can open it and send a request, with or without a name. You will see it below.</p>
         <div class="muted" *ngIf="linkLoading">Getting your link…</div>
         <code class="url" *ngIf="link">{{ linkUrl }}</code>

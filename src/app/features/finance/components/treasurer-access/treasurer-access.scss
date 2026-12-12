@@ -10,7 +10,7 @@
 .muted { color: #6B7280; font-size: .875rem; margin: .125rem 0 .75rem; line-height: 1.5; &.small { font-size: .8125rem; margin: 0; } }
 .warn { background: #FEF3C7; border: 1px solid #FDE68A; color: #92400E; border-radius: 10px; padding: .5rem .75rem; font-size: .8125rem; margin: .5rem 0; display: flex; gap: .5rem; align-items: center; }
 .switch { width: 54px; height: 30px; border-radius: 999px; border: none; background: #D1D5DB; position: relative; cursor: pointer; flex: none; transition: background .2s;
-  span { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  span { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s;  }
   &.on { background: #059669; span { transform: translateX(24px); } } &:disabled { opacity: .5; cursor: not-allowed; } }
 .linkbox { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; input { flex: 1; min-width: 220px; } }
 .qr { text-align: center; padding: 1rem 0 .25rem; }

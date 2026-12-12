@@ -113,7 +113,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
     }
   }
 }
@@ -220,7 +219,7 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+          background: #7c3aed;
           color: white;
           font-weight: 700;
           font-size: 0.875rem;
@@ -292,7 +291,6 @@
 
       &:hover {
         background: #6d28d9;
-        transform: translateY(-2px);
       }
     }
   }
@@ -451,8 +449,7 @@
       transition: all 0.2s;
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        
       }
 
       .insight-icon {
@@ -564,7 +561,7 @@
 
         &.active {
           background: white;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          
 
           i {
             color: #5b21b6;
@@ -843,7 +840,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
     }
   }
 }

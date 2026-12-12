@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "CommonJS", "moduleResolution": "node",
+    "esModuleInterop": true, "resolveJsonModule": true, "strict": false,
+    "skipLibCheck": true, "noEmit": true, "types": ["node"]
+  },
+  "include": ["lib", "tests", "data", "playwright.config.ts"]
+}

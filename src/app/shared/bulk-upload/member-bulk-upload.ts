@@ -164,7 +164,7 @@ export function parseCsv(text: string): string[][] {
     .chip{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#ede9fe;color:#5b21b6}
     .chip.offline{background:#fef3c7;color:#92400e} .chip.finished{background:#d1fae5;color:#065f46} .chip.error{background:#fee2e2;color:#991b1b}
     .bar{height:12px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin-top:14px}
-    .bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#5b2bb5);border-radius:999px;transition:width .4s ease}
+    .bar i{display:block;height:100%;background:#7c3aed;border-radius:999px;transition:width .4s ease}
     .bar.done i{background:#10b981} .pct{text-align:right;font-size:12px;color:#6b7280;margin-top:3px}
     .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     .b{display:inline-block;background:#5b2bb5;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}

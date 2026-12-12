@@ -122,7 +122,6 @@
 
       &:hover:not(:disabled) {
         background: #6D28D9;
-        transform: translateY(-2px);
         //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
       }
     }
@@ -260,7 +259,6 @@
 
     &:hover {
       //box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
     }
 
     .card-header {
@@ -430,7 +428,6 @@
 
       &:hover {
         background: #6D28D9;
-        transform: translateY(-2px);
         //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
       }
     }

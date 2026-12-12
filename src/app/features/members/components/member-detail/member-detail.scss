@@ -197,7 +197,7 @@
         font-size: 2.5rem;
         font-weight: 700;
         color: #5B21B6;
-        background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+        background: #DDD6FE;
       }
     }
 
@@ -297,7 +297,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+        background: #F5F3FF;
         color: #5B21B6;
         border-radius: 10px;
         font-size: 1.5rem;
@@ -883,7 +883,7 @@
 
   .pledge-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #5B21B6, #7C3AED);
+    background: #5B21B6;
     border-radius: 3px;
     transition: width 0.4s ease;
   }
@@ -947,8 +947,6 @@
   transition: box-shadow 0.2s, transform 0.2s;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
   }
 
   &--inactive {
@@ -974,7 +972,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+    background: #F5F3FF;
     flex-shrink: 0;
 
     i {

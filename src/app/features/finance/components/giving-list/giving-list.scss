@@ -120,7 +120,6 @@
 
   &:hover {
     background: #4c1d95;
-    transform: translateY(-1px);
   }
 }
 
@@ -270,7 +269,6 @@
 
   &:hover {
     border-color: #c4b5fd;
-    transform: translateY(-2px);
   }
 
   &.active {
@@ -611,7 +609,7 @@
       font-size: 0.8125rem;
       font-weight: 700;
       color: #5b21b6;
-      background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+      background: #ddd6fe;
     }
   }
 
@@ -838,7 +836,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(91, 33, 182, 0.45);
+  
   z-index: 100;
   transition: all 0.2s;
 
@@ -1136,7 +1134,7 @@
         font-size: 0.75rem;
         font-weight: 700;
         color: #5b21b6;
-        background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+        background: #ddd6fe;
       }
     }
 
@@ -1176,7 +1174,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     color: #5b21b6;
-    background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+    background: #ddd6fe;
     flex-shrink: 0;
   }
 
@@ -1342,25 +1340,25 @@ button:disabled {
   }
 
   &.active {
-    background: #0f3460;
-    border-color: #0f3460;
-    color: #00c3ff;
+    background: #f3f4f6;
+    border-color: #111827;
+    color: #111827;
 
     i {
-      color: #00c3ff;
+      color: #111827;
     }
   }
 
   &:hover:not(.active) {
-    border-color: #0f3460;
-    color: #0f3460;
+    border-color: #9ca3af;
+    color: #111827;
   }
 }
 
 // Paystack badge
 .payment-method-badge.paystack-badge {
-  background: #0f3460;
-  color: #00c3ff;
+  background: #f3f4f6;
+  color: #374151;
   display: inline-flex;
   align-items: center;
 }
@@ -1393,26 +1391,26 @@ button:disabled {
   }
 
   &:hover:not(.active) {
-    border-color: #302b63;
-    color: #302b63;
+    border-color: #9ca3af;
+    color: #111827;
   }
 
   &.active {
-    background: linear-gradient(135deg, #0f0c29, #302b63);
-    border-color: #302b63;
-    color: #00c3ff;
+    background: #f3f4f6;
+    border-color: #111827;
+    color: #111827;
 
     i {
-      color: #00c3ff;
+      color: #111827;
     }
   }
 }
 
 // ── Paystack badge & channel suffix ──────────────────────────
 .payment-method-badge[data-method="paystack"] {
-  background: linear-gradient(135deg, #0f0c29, #302b63);
-  color: #00c3ff;
-  border: none;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
 }
 
 .ps-channel {

@@ -23,7 +23,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 440px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   @media (max-width: 480px) {
@@ -162,7 +162,6 @@
 
     &:hover:not(:disabled) {
       background: #b91c1c;
-      transform: translateY(-1px);
     }
   }
 
@@ -172,7 +171,6 @@
 
     &:hover:not(:disabled) {
       background: #b45309;
-      transform: translateY(-1px);
     }
   }
 
@@ -182,7 +180,6 @@
 
     &:hover:not(:disabled) {
       background: #6d28d9;
-      transform: translateY(-1px);
     }
   }
 }

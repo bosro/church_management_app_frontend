@@ -97,7 +97,7 @@
     text-align: center;
     transition: border-color 0.2s;
 
-    &:focus { outline: none; border-color: #6366F1; box-shadow: 0 0 0 2px rgba(99,102,241,0.15); }
+    &:focus { outline: none; border-color: #6366F1;  }
     &::placeholder { color: #D1D5DB; }
   }
 

@@ -1,6 +1,6 @@
 .public-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 2rem 1rem;
   display: flex;
   align-items: flex-start;
@@ -22,7 +22,7 @@
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   .spinner {
     width: 48px;
@@ -121,7 +121,6 @@
 
     &:hover {
       background: color-mix(in srgb, var(--brand, #5b21b6) 85%, #000);
-      transform: translateY(-1px);
     }
   }
 }
@@ -131,7 +130,7 @@
   background: white;
   border-radius: 16px;
   padding: 2.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   @media (max-width: 640px) {
     padding: 1.5rem 1.25rem;
@@ -356,8 +355,7 @@
     }
 
     &:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px color-mix(in srgb, var(--brand, #5b21b6) 35%, transparent);
+      
     }
 
     &:disabled {

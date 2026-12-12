@@ -308,7 +308,6 @@
 
           &:hover:not(:disabled) {
             background: #6d28d9;
-            transform: translateY(-2px);
             //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
           }
         }
@@ -528,8 +527,6 @@
 
   &:hover:not(:disabled) {
     background: #6d28d9;
-
-    transform: translateY(-2px);
   }
 
   &:disabled {
@@ -819,7 +816,6 @@
 
   &:hover {
     background: #6D28D9;
-    transform: translateY(-1px);
   }
 }
 
@@ -1079,7 +1075,7 @@ textarea {
   &__fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #7c3aed, #5b21b6);
+    background: #7c3aed;
     transition: width .4s;
   }
 }

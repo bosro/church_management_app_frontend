@@ -214,7 +214,7 @@
 
   &:hover {
     border-color: #e5e7eb;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    
   }
 
   .stat-icon {
@@ -332,7 +332,7 @@
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #10b981, #34d399);
+      background: #10b981;
       border-radius: 100px;
       transition: width 0.5s ease;
       min-width: 4px;
@@ -610,7 +610,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 20px;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  background: #fffbeb;
   border: 2px solid #f59e0b;
   border-radius: 12px;
   margin-bottom: 20px;
@@ -763,11 +763,11 @@ expenses-action-group {
     .eip-fill {
       height: 100%;
       border-radius: 100px;
-      background: linear-gradient(90deg, #4f46e5, #818cf8);
+      background: #4f46e5;
       transition: width 0.4s ease;
 
       &.eip-over {
-        background: linear-gradient(90deg, #dc2626, #ef4444);
+        background: #dc2626;
       }
     }
   }
@@ -808,7 +808,7 @@ expenses-action-group {
   .shimmer-row {
     height: 10px;
     border-radius: 6px;
-    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+    background: #f3f4f6;
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite;
 

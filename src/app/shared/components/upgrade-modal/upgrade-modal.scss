@@ -27,7 +27,7 @@
   max-width: 860px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+  
   animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
   &::-webkit-scrollbar { width: 4px; }
@@ -42,7 +42,7 @@
 
 // ── Header ─────────────────────────────────────────────────────────
 .modal-header {
-  background: linear-gradient(135deg, #1E1040 0%, #2D1B69 60%, #3B1F8C 100%);
+  background: #1E1040;
   padding: 2rem 2rem 1.5rem;
   position: relative;
   overflow: hidden;
@@ -78,7 +78,7 @@
 .header-icon {
   width: 56px;
   height: 56px;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: #F59E0B;
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -86,7 +86,7 @@
   margin: 0 auto 1rem;
   position: relative;
   z-index: 1;
-  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+  
 
   i {
     font-size: 1.75rem;
@@ -172,7 +172,7 @@
 .save-badge {
   display: inline-block;
   padding: 0.125rem 0.5rem;
-  background: linear-gradient(135deg, #F59E0B, #D97706);
+  background: #F59E0B;
   color: white;
   border-radius: 10px;
   font-size: 0.6875rem;
@@ -205,18 +205,16 @@
 
   &:hover {
     border-color: #C4B5FD;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(91, 33, 182, 0.1);
+    
   }
 
   &.popular {
     background: linear-gradient(180deg, #F5F3FF 0%, white 100%);
     border-color: #7C3AED;
-    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.15);
+    
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(124, 58, 237, 0.2);
+      
     }
   }
 }
@@ -226,14 +224,14 @@
   top: -13px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #7C3AED, #5B21B6);
+  background: #7C3AED;
   color: white;
   padding: 0.25rem 1rem;
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+  
 }
 
 .plan-card h3 {
@@ -328,12 +326,11 @@
 
   &:hover {
     background: #6D28D9;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(91, 33, 182, 0.35);
+    
   }
 
   .popular & {
-    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    background: #7C3AED;
   }
 }
 
@@ -487,7 +484,7 @@
     &:focus {
       outline: none;
       border-color: #5B21B6;
-      box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.08);
+      
     }
 
     &::placeholder { color: #9CA3AF; }
@@ -595,8 +592,7 @@
 
     &:hover:not(:disabled) {
       background: #6D28D9;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
+      
     }
 
     &:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }

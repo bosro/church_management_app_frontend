@@ -63,7 +63,7 @@ import { SupabaseService } from '../../../core/services/supabase';
   styles: [`
     :host{display:block;min-height:100vh;background:#f5f3ff}
     .wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px;box-sizing:border-box}
-    .card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(91,43,181,.10)}
+    .card{background:#fff;border-radius:18px;padding:22px;}
     .eyebrow{margin:0 0 4px;color:#5b2bb5;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
     h1{margin:0 0 6px;font-size:22px;color:#111827} .sub{color:#6b7280;font-size:14px;margin:0 0 14px;line-height:1.5}
     label{display:block;font-size:13px;font-weight:600;color:#374151;margin:12px 0 4px} .opt{font-weight:400;color:#9ca3af}

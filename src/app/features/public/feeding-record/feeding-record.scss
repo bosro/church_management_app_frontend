@@ -8,7 +8,7 @@
 
 // ─── Header ───────────────────────────────────────────────────
 .feeding-header {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: #4f46e5;
   padding: 20px 24px;
   display: flex;
   align-items: center;
@@ -436,7 +436,7 @@
     width: 36px;
     height: 36px;
     min-width: 36px;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: #4f46e5;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -509,7 +509,7 @@
   display: inline-block;
   width: 70px;
   height: 14px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: #f0f0f0;
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite;
   border-radius: 4px;
@@ -709,7 +709,7 @@
   border-radius: 16px;
   width: 100%;
   max-width: 500px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  
   animation: slideUp 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -999,7 +999,7 @@
   width: 100%;
   max-width: 520px;
   max-height: 88vh;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  
   animation: slideUp 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -1245,7 +1245,7 @@
   border-radius: 16px;
   width: 100%;
   max-width: 380px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  
   animation: slideUp 0.25s ease;
   padding: 28px 24px 20px;
   text-align: center;
@@ -1477,7 +1477,7 @@
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  
   z-index: 200;
   overflow: hidden;
   animation: fadeIn 0.12s ease;
@@ -1809,7 +1809,7 @@
   border-radius: 18px;
   padding: 28px 24px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  
 
   h1 {
     font-size: 20px;
@@ -1935,7 +1935,7 @@
     &.active {
       background: #fff;
       color: #111827;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+      
     }
   }
 }

@@ -318,7 +318,7 @@ type Filter = 'all' | 'active' | 'expiring' | 'expired' | 'suspended';
     .b{background:#5b2bb5;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
     .b.sec{background:#fff;color:#374151;border:1px solid #d1d5db} .b.danger{background:#b91c1c} .b:disabled{opacity:.5;cursor:not-allowed}
     .shade{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:900} .shade.hi{z-index:1000}
-    .panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#f9fafb;z-index:901;overflow-y:auto;padding:18px 18px 40px;box-sizing:border-box;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+    .panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#f9fafb;z-index:901;overflow-y:auto;padding:18px 18px 40px;box-sizing:border-box;}
     .phead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
     .phead h2{margin:0 0 4px;font-size:20px;word-break:break-word}
     .pacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}

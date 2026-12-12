@@ -44,7 +44,7 @@
               title="Set up the treasurer's PIN link">
               <i class="ri-key-2-line"></i><span>Treasurer Link</span>
             </button>
-            <button class="btn-primary" *ngIf="permissionService.isAdmin || permissionService.finance.manage"
+            <button class="btn-secondary" *ngIf="permissionService.isAdmin || permissionService.finance.manage"
               (click)="viewWithdrawals()">
               <i class="ri-bank-card-line"></i><span>Withdrawals</span>
             </button>
@@ -124,7 +124,7 @@
                Tithes/Offerings are individual-only since bulk records aren't broken down that way. -->
           <div class="stats-section">
             <div class="stat-card stat-card-primary">
-              <div class="stat-icon" style="background: #D1FAE5; color: #059669;">
+              <div class="stat-icon">
                 <i class="ri-money-dollar-circle-line"></i>
               </div>
               <div class="stat-info">
@@ -137,7 +137,7 @@
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon" style="background: #DBEAFE; color: #2563EB;">
+              <div class="stat-icon">
                 <i class="ri-wallet-line"></i>
               </div>
               <div class="stat-info">
@@ -148,7 +148,7 @@
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon" style="background: #DDD6FE; color: #7C3AED;">
+              <div class="stat-icon">
                 <i class="ri-hand-heart-line"></i>
               </div>
               <div class="stat-info">
@@ -159,7 +159,7 @@
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon" style="background: #FED7AA; color: #EA580C;">
+              <div class="stat-icon">
                 <i class="ri-exchange-dollar-line"></i>
               </div>
               <div class="stat-info">
@@ -254,7 +254,7 @@
               (click)="viewCategoryTransactions(summary.category_id)" role="button" tabindex="0">
 
               <div class="cat-card-top">
-                <div class="cat-icon" [style.background]="getCategoryIconBg(i)" [style.color]="getCategoryIconColor(i)">
+                <div class="cat-icon">
                   <i [class]="getCategoryIcon(i)"></i>
                 </div>
                 <div class="cat-name">{{ summary.category_name }}</div>
@@ -290,7 +290,7 @@
             <div class="cat-card cat-card-expenses" (click)="viewExpenses()" role="button" tabindex="0"
               *ngIf="permissionService.isAdmin || permissionService.finance.view">
               <div class="cat-card-top">
-                <div class="cat-icon" style="background: #FEE2E2; color: #DC2626;">
+                <div class="cat-icon">
                   <i class="ri-receipt-line"></i>
                 </div>
                 <div class="cat-name">All Expenses</div>

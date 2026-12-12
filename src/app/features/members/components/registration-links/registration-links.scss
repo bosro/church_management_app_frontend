@@ -140,7 +140,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
     }
   }
 }
@@ -484,7 +483,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
     }
   }
 }
@@ -717,12 +715,11 @@
       }
 
       &.btn-primary {
-        background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+        background: #5b21b6;
         color: white;
 
         &:hover:not(:disabled) {
-          background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
-          transform: translateY(-2px);
+          background: #6d28d9;
         }
 
         &:disabled {
@@ -768,7 +765,7 @@
       background: white;
       border-radius: 50%;
       transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      
     }
   }
 
@@ -788,7 +785,7 @@
   justify-content: center;
   align-items: center;
   padding: 2.5rem;
-  background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+  background: #f9fafb;
   border-radius: 16px;
   margin-bottom: 1.5rem;
   border: 2px dashed #e5e7eb;
@@ -839,7 +836,6 @@
 
       &:hover {
         background: #6d28d9;
-        transform: translateY(-2px);
       }
 
       i {
@@ -987,7 +983,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 440px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
   text-align: center;
 

@@ -115,7 +115,7 @@ interface Detail { ticket: { id: string; subject: string; category: string; stat
     .btn { background: #5b21b6; color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; cursor: pointer; font-size: .92rem; }
     .btn[disabled] { opacity: .55; cursor: default; }
     .tk { text-align: left; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; cursor: pointer; display: block; width: 100%; }
-    .tk.on { border-color: #7c3aed; box-shadow: 0 0 0 2px #ede9fe; }
+    .tk.on { border-color: #7c3aed;  }
     .r1 { display: flex; justify-content: space-between; gap: 8px; color: #111827; font-size: .92rem; }
     .r2 { color: #6b7280; font-size: .83rem; margin: 3px 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .r3 { display: flex; justify-content: space-between; align-items: center; color: #9ca3af; font-size: .75rem; }

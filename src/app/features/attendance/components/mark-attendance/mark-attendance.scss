@@ -425,7 +425,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     color: #5b21b6;
-    background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+    background: #ddd6fe;
     line-height: 1;
   }
 }
@@ -435,7 +435,7 @@
 }
 
 .avatar-absent {
-  background: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%) !important;
+  background: #fee2e2 !important;
   color: #dc2626 !important;
 }
 
@@ -1049,7 +1049,7 @@
   border-radius: 14px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.22s ease;
   overflow: hidden;
 

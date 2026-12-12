@@ -69,7 +69,7 @@ import { Tutorial, TutorialsService, tutorialThumb } from './tutorials.service';
     .chips button.on{background:#5b2bb5;color:#fff}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
     .card{display:block;text-align:left;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;padding:0;cursor:pointer;font:inherit}
-    .card:hover{box-shadow:0 6px 18px rgba(91,43,181,.14);border-color:#c4b5fd}
+    .card:hover{border-color:#c4b5fd}
     .thumb{position:relative;aspect-ratio:16/9;background:#1f1147;display:flex;align-items:center;justify-content:center}
     .thumb img{width:100%;height:100%;object-fit:cover;display:block} .ph{color:#c4b5fd;font-size:34px}
     .play{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(91,43,181,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}

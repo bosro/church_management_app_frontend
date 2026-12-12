@@ -189,7 +189,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+      background: #F5F3FF;
       color: #5B21B6;
       border-radius: 16px;
       flex-shrink: 0;
@@ -345,7 +345,6 @@
 
     &:hover {
       background: #6D28D9;
-      transform: translateY(-2px);
       //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
   }
@@ -456,7 +455,7 @@
           font-size: 0.875rem;
           font-weight: 700;
           color: #5B21B6;
-          background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+          background: #DDD6FE;
         }
       }
 
@@ -517,7 +516,7 @@
         font-size: 1.25rem;
         font-weight: 700;
         color: #5B21B6;
-        background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+        background: #DDD6FE;
       }
     }
 
@@ -622,7 +621,6 @@
 
       &:hover:not(:disabled) {
         background: #6D28D9;
-        transform: translateY(-2px);
         //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
       }
 
@@ -678,7 +676,7 @@
         font-size: 1.5rem;
         font-weight: 700;
         color: #5B21B6;
-        background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+        background: #DDD6FE;
       }
     }
 
@@ -780,7 +778,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      background: #FBBF24;
       border-radius: 50%;
 
       i {
@@ -813,7 +811,7 @@
         font-size: 1.75rem;
         font-weight: 700;
         color: #5B21B6;
-        background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+        background: #DDD6FE;
       }
     }
 

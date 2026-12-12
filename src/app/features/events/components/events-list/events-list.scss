@@ -78,7 +78,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
       //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
   }
@@ -87,7 +86,7 @@
 // Upcoming Events Banner
 // Fix the upcoming banner layout
 .upcoming-banner {
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  background: #5b21b6;
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -363,7 +362,6 @@
 
       &:hover {
         //box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-        transform: translateY(-2px);
         border-color: #5b21b6;
       }
 
@@ -384,7 +382,7 @@
           justify-content: center;
           width: 72px;
           height: 72px;
-          background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+          background: #f5f3ff;
           color: #5b21b6;
           border-radius: 10px;
 
@@ -622,7 +620,6 @@
 
         &:hover {
           background: #6d28d9;
-          transform: translateY(-2px);
           //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
         }
       }
@@ -1032,7 +1029,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.5rem;
-    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+    background: #5b21b6;
     color: white;
 
     h3 {
@@ -1099,7 +1096,7 @@
         align-items: center;
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+        background: #f5f3ff;
         color: #5b21b6;
         border-radius: 8px;
         justify-content: center;

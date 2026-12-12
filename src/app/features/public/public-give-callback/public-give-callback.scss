@@ -1,11 +1,11 @@
 .cb-wrapper {
   min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 1rem; font-family: "Nunito Sans", sans-serif;
 }
 .cb-card {
   background: #fff; border-radius: 16px; padding: 2.5rem 2rem; width: 100%; max-width: 480px;
-  text-align: center; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  text-align: center; 
   h2 { font-size: 1.625rem; font-weight: 800; color: #111827; margin: 0 0 0.5rem; }
   p { color: #6b7280; margin: 0 0 0.75rem; line-height: 1.5; }
   .lead { color: #374151; font-size: 1.0625rem; }

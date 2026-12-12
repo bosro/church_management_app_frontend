@@ -128,7 +128,7 @@
   transition: all 0.2s;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    
   }
 }
 
@@ -149,7 +149,7 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+      background: #5B21B6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -303,7 +303,6 @@
 
       &:hover {
         background: #059669;
-        transform: translateY(-2px);
       }
     }
 
@@ -313,7 +312,6 @@
 
       &:hover {
         background: #DC2626;
-        transform: translateY(-2px);
       }
     }
   }
@@ -461,7 +459,7 @@
       &:focus {
         outline: none;
         border-color: #5B21B6;
-        box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        
       }
     }
 

@@ -80,7 +80,6 @@
 
     &:hover {
       //box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
     }
 
     .stat-icon {
@@ -140,7 +139,6 @@
 
     &:hover {
       //box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
 
       .action-arrow {
         transform: translateX(4px);
@@ -154,7 +152,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+      background: #F5F3FF;
       color: #5B21B6;
       flex-shrink: 0;
 

@@ -29,7 +29,7 @@ import { SupabaseService } from '../../../core/services/supabase';
   `,
   styles: [`
     .callback-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f9fafb; padding: 1rem; }
-    .callback-card { background: white; border-radius: 16px; padding: 3rem 2rem; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .callback-card { background: white; border-radius: 16px; padding: 3rem 2rem; max-width: 480px; width: 100%; text-align: center;  }
     .icon { font-size: 4rem; margin-bottom: 1rem; }
     .success-icon { color: #059669; }
     .error-icon { color: #dc2626; }

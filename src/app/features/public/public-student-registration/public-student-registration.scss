@@ -1,6 +1,6 @@
 .public-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 2rem 1rem;
   display: flex;
   align-items: flex-start;
@@ -22,7 +22,7 @@
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   .spinner {
     width: 48px;
@@ -109,7 +109,7 @@
     transition: all 0.2s;
     font-family: "Nunito Sans", sans-serif;
 
-    &:hover { background: #4338ca; transform: translateY(-1px); }
+    &:hover { background: #4338ca; }
   }
 }
 
@@ -118,7 +118,7 @@
   background: white;
   border-radius: 16px;
   padding: 2.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   @media (max-width: 640px) {
     padding: 1.5rem 1.25rem;
@@ -146,7 +146,7 @@
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: #4f46e5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -306,7 +306,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem;
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    background: #4f46e5;
     color: white;
     border: none;
     border-radius: 10px;
@@ -319,8 +319,7 @@
     i { font-size: 1.25rem; }
 
     &:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+      
     }
 
     &:disabled {

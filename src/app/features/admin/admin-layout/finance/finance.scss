@@ -154,18 +154,6 @@
     align-items: center;
     gap: 1rem;
 
-    &.stat-primary {
-      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
-
-      .stat-label,
-      .stat-meta {
-        color: rgba(255, 255, 255, 0.85);
-      }
-
-      .stat-value {
-        color: 111827;
-      }
-    }
 
     &.stat-alert {
       border: 2px solid #fca5a5;
@@ -336,7 +324,7 @@
 
   .bar-fill {
     width: 100%;
-    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+    background: #5b21b6;
     border-radius: 4px 4px 0 0;
     min-height: 4px;
     transition: height 0.4s ease;
@@ -382,7 +370,7 @@
 
   .horiz-fill {
     height: 100%;
-    background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+    background: #5b21b6;
     border-radius: 5px;
     transition: width 0.4s ease;
     min-width: 4px;
@@ -545,7 +533,7 @@
   .rank-badge {
     width: 22px;
     height: 22px;
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    background: #f59e0b;
     color: white;
     border-radius: 50%;
     font-size: 0.6875rem;
@@ -1050,7 +1038,7 @@
       height: 22px;
       background: white;
       border-radius: 50%;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      
       transition: transform 0.25s;
     }
   }
@@ -1177,7 +1165,6 @@
 
   &:hover:not(:disabled) {
     background: #6d28d9;
-    transform: translateY(-1px);
   }
 
   &:disabled {
@@ -1407,13 +1394,6 @@
   color: #6b7280 !important;
 }
 
-.stat-card.stat-primary .stat-info .stat-value {
-  color: #fff !important;
-}
-
-.stat-card.stat-primary .stat-info .stat-label {
-  color: rgba(255, 255, 255, .85) !important;
-}
 
 table th,
 table td {
@@ -1444,4 +1424,22 @@ select {
 
 .sa-finance .stat-card {
   min-width: 0;
+}
+
+// ── Flat, single-tone stat cards ─────────────────────────────
+.stats-grid .stat-card {
+  border: 1px solid #e5e7eb;
+
+  .stat-icon,
+  .stat-icon.green,
+  .stat-icon.blue,
+  .stat-icon.amber,
+  .stat-icon.teal,
+  .stat-icon.red {
+    background: #f3f4f6;
+
+    i {
+      color: #4b5563;
+    }
+  }
 }

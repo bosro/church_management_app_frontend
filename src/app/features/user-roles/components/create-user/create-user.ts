@@ -138,7 +138,7 @@ export class CreateUser implements OnInit, OnDestroy {
     position: fixed; top: 1rem; right: 1rem; z-index: 9999;
     background: #D1FAE5; border: 1px solid #6EE7B7; color: #065F46;
     padding: 1rem 1.5rem; border-radius: 8px; font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    
   `;
           successMsg.innerHTML = `✅ User invited successfully! An email has been sent to ${this.userForm.value.email}. Redirecting to permissions...`;
           document.body.appendChild(successMsg);

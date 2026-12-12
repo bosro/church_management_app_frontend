@@ -30,7 +30,7 @@
   .success-icon {
     width: 100px;
     height: 100px;
-    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    background: #10B981;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -132,7 +132,7 @@
         }
 
         &.completed {
-          background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+          background: #10B981;
 
           i {
             color: white;
@@ -202,7 +202,6 @@
 
   &:hover {
     background: #6D28D9;
-    transform: translateY(-2px);
     //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
   }
 }

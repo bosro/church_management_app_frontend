@@ -62,7 +62,7 @@ const PAGE = 12;
     .chips button.on{background:var(--c);border-color:var(--c);color:#fff}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:18px}
     .sm{display:block;color:inherit;text-decoration:none;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-    .sm:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0001}
+    .sm:hover{}
     .th{position:relative;aspect-ratio:16/9;background:#111827}
     .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
     .play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fffd;color:var(--c);display:flex;align-items:center;justify-content:center;padding-left:3px}

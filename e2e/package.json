@@ -1,0 +1,24 @@
+{
+  "name": "churchmann-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Read-only-by-default end-to-end and API test suite for the Churchmann app",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "inventory": "node scripts/build-inventory.mjs",
+    "test": "playwright test",
+    "test:api": "playwright test --project=setup --project=api",
+    "test:ui": "playwright test --project=setup --project=public --project=ui-church_admin --project=ui-member --project=ui-super_admin --project=ui-staff",
+    "test:security": "playwright test --project=setup --project=api -g \"anon|tenant|plain member\"",
+    "test:writes": "cross-env E2E_ALLOW_WRITES=1 playwright test --project=setup --project=api tests/api/writes.spec.ts",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.4.0"
+  }
+}

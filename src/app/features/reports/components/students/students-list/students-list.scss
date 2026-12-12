@@ -589,7 +589,7 @@
     .avatar-placeholder {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: #4f46e5;
       color: white;
       display: flex;
       align-items: center;
@@ -836,7 +836,7 @@
   max-width: 420px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   @media (max-width: 768px) {
@@ -1072,7 +1072,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   border: 1.5px solid #c7d2fe;
   border-radius: 10px;
   margin-bottom: 16px;
@@ -1159,7 +1159,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  background: #fff7ed;
   border: 2px solid #fb923c;
   border-radius: 10px;
   margin-bottom: 16px;
@@ -1226,7 +1226,6 @@
     }
     &:hover {
       background: #c2410c;
-      transform: translateY(-1px);
     }
 
     @media (max-width: 640px) {
@@ -1310,7 +1309,6 @@
       color: white;
       &:hover {
         background: #b91c1c;
-        transform: translateY(-1px);
       }
     }
   }
@@ -1407,7 +1405,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
   text-align: center;
 

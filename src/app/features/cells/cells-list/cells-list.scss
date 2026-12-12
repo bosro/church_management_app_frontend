@@ -73,7 +73,6 @@
   white-space: nowrap;
   &:hover {
     background: #6d28d9;
-    transform: translateY(-2px);
   }
   &:disabled {
     opacity: 0.6;
@@ -243,8 +242,7 @@
   flex-direction: column;
   transition: all 0.2s;
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    
   }
 
   &__top {
@@ -256,7 +254,7 @@
       width: 48px;
       height: 48px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      background: #f5f3ff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -689,7 +687,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
+  background: #ddd6fe;
   color: #5b21b6;
   font-size: 0.875rem;
   font-weight: 700;

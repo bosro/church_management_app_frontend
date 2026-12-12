@@ -47,7 +47,6 @@
 
     &:hover {
       background: #6d28d9;
-      transform: translateY(-2px);
     }
   }
 }
@@ -113,7 +112,7 @@
       &:focus {
         outline: none;
         border-color: #5b21b6;
-        box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        
       }
     }
   }
@@ -133,7 +132,7 @@
   transition: all 0.2s;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    
   }
 }
 
@@ -149,7 +148,7 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+    background: #5b21b6;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -404,7 +403,7 @@
       &:focus {
         outline: none;
         border-color: #5b21b6;
-        box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        
       }
     }
 

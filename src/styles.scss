@@ -62,7 +62,6 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: #5B21B6 !important;
-  //box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
 }
 
 /* Button Transitions */
@@ -71,7 +70,6 @@ button {
 }
 
 button:hover {
-  transform: translateY(-1px);
   //box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -79,7 +77,7 @@ button:hover {
 .card {
   background: white;
   border-radius: 12px;
-  //box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #E5E7EB;
   padding: 24px;
 }
 
@@ -223,4 +221,19 @@ div:has(> a[href^="/main/branches/"]) > a {
     width: 100%;
   }
   div:has(> a[href^="/main/branches/"]) > * { min-width: 0; }
+}
+
+/* ── Flat surface rules ─────────────────────────────────────
+   The app uses borders (not shadows) to separate surfaces.
+   :where() keeps specificity at zero so any component can
+   still override these.
+*/
+:where([class$="-modal"], .modal-content, .modal-box, .modal-container, .modal-card) {
+  border: 1px solid #E5E7EB;
+}
+
+/* Keyboard focus stays visible without glow */
+:where(button, a, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #5B21B6;
+  outline-offset: 2px;
 }

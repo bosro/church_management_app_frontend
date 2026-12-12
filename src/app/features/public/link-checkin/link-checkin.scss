@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  background: #5b21b6;
   padding: 1.5rem;
   position: relative;
 
@@ -152,7 +152,7 @@
     outline: none;
     border-color: #5b21b6;
     background: white;
-    box-shadow: 0 0 0 4px rgba(91, 33, 182, 0.1);
+    
   }
 }
 
@@ -217,7 +217,7 @@
     font-size: 1rem;
     font-weight: 700;
     color: #5b21b6;
-    background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+    background: #ddd6fe;
   }
 
   &--large {
@@ -554,7 +554,7 @@
     outline: none;
     border-color: #5B21B6;
     background: white;
-    box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+    
   }
 }
 
@@ -591,7 +591,7 @@
   font-family: 'Nunito Sans', sans-serif;
   margin-top: 0.5rem;
   i { font-size: 1.125rem; }
-  &:hover { background: #6D28D9; transform: translateY(-1px); }
+  &:hover { background: #6D28D9; }
   &:active { transform: translateY(0); }
 }
 
@@ -610,7 +610,7 @@
 
 // ── Visitor avatar placeholder icon variant ───────────────────────
 .lc-avatar__placeholder--visitor {
-  background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%) !important;
+  background: #EDE9FE !important;
   i {
     font-size: 2.5rem;
     color: #5B21B6;

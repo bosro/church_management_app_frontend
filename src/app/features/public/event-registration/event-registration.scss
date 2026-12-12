@@ -1,7 +1,7 @@
 // Public event registration page — matches the look of the other public pages.
 .public-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 2rem 1rem;
   display: flex;
   align-items: flex-start;
@@ -23,7 +23,7 @@
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   .spinner {
     width: 48px;
@@ -87,7 +87,7 @@
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   .hero {
     width: 100%;
@@ -239,7 +239,7 @@
     &:focus {
       outline: none;
       border-color: var(--brand, #5b21b6);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand, #5b21b6) 15%, transparent);
+      
     }
   }
 }

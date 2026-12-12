@@ -299,7 +299,7 @@
     &:focus {
       outline: none;
       border-color: #5B21B6;
-      box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.08);
+      
     }
   }
 
@@ -479,8 +479,7 @@
 
     &:hover:not(:disabled) {
       background: #6D28D9;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
+      
     }
 
     &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }

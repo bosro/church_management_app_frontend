@@ -52,7 +52,7 @@
   .header-icon {
     width: 52px;
     height: 52px;
-    background: linear-gradient(135deg, #0369a1, #0284c7);
+    background: #0369a1;
     border-radius: 14px;
     display: flex;
     align-items: center;
@@ -103,7 +103,6 @@
   border: none;
   &:hover {
     background: #0369a1;
-    transform: translateY(-2px);
   }
 }
 .btn-secondary {
@@ -254,8 +253,6 @@
 
   &:hover {
     border-color: #bae6fd;
-    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
-    transform: translateY(-2px);
   }
 
   &.inactive {
@@ -272,7 +269,7 @@
   .company-logo {
     width: 52px;
     height: 52px;
-    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    background: #e0f2fe;
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -547,7 +544,6 @@
     font-family: "Nunito Sans", sans-serif;
     &:hover {
       background: #0369a1;
-      transform: translateY(-2px);
     }
   }
 }

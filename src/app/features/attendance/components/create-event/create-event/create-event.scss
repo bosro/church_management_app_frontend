@@ -229,7 +229,6 @@
 
       &:hover {
         background: #6D28D9;
-        transform: translateY(-2px);
         //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
       }
     }
@@ -416,7 +415,6 @@
 
     &:hover:not(:disabled) {
       background: #6D28D9;
-      transform: translateY(-2px);
       //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
   }
@@ -602,7 +600,7 @@
       background: white;
       border-radius: 50%;
       transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      
     }
   }
 

@@ -18,7 +18,7 @@ import { BulkUploadService } from '../../core/services/bulk-upload.service';
     </span>
   </button>`,
   styles: [`
-    .pill{position:fixed;left:14px;bottom:14px;z-index:1200;display:flex;gap:10px;align-items:center;background:#111827;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font:inherit;max-width:calc(100vw - 28px)}
+    .pill{position:fixed;left:14px;bottom:14px;z-index:1200;display:flex;gap:10px;align-items:center;background:#111827;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 10px;cursor:pointer;font:inherit;max-width:calc(100vw - 28px)}
     .pill[hidden]{display:none}
     .ring{width:30px;height:30px;border-radius:50%;background:conic-gradient(#a78bfa var(--p,0%),#374151 0);position:relative;flex:0 0 auto}
     .ring:after{content:'';position:absolute;inset:6px;background:#111827;border-radius:50%}

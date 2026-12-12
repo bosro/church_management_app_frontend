@@ -11,7 +11,7 @@ import { TwoFactorService } from '../../core/services/two-factor-service';
   standalone: false,
   template: `
   <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f3ff;padding:1rem;font-family:system-ui,sans-serif">
-    <div style="background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:400px;box-shadow:0 10px 40px #5b21b61a;text-align:center">
+    <div style="background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:400px;text-align:center">
       <h2 style="margin:0 0 .5rem">Verify it's you</h2>
       <p *ngIf="to" style="color:#6b7280;margin:0 0 1.25rem">We sent a 6-digit code by {{ channel }} to <b>{{ to }}</b>.</p>
       <p *ngIf="!to && !err" style="color:#6b7280">Sending your code…</p>

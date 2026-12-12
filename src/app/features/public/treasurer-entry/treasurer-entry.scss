@@ -7,7 +7,7 @@
 .spin { animation: spin 1s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; padding: 1.125rem; box-shadow: 0 1px 2px rgba(17,24,39,.04);
+.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; padding: 1.125rem; 
   &.narrow { max-width: 420px; margin: 8vh auto 0; text-align: center; }
   h1 { margin: .25rem 0; font-size: 1.5rem; font-weight: 800; }
   h2 { margin: 1.125rem 0 .5rem; font-size: .9375rem; font-weight: 800; color: #374151; &:first-child { margin-top: 0; } } }
@@ -19,7 +19,7 @@
 
 .lab { display: block; text-align: left; font-size: .8125rem; font-weight: 800; color: #374151; margin: .75rem 0; }
 input, select { width: 100%; margin-top: .25rem; padding: .75rem .875rem; border: 1.5px solid #D1D5DB; border-radius: 12px; font-family: inherit; font-size: 1rem; background: #fff; color: #111827;
-  &:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,.15); } }
+  &:focus { outline: none; border-color: #7C3AED;  } }
 input.pin { text-align: center; letter-spacing: .5rem; font-size: 1.5rem; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; padding: .625rem 1rem; border-radius: 12px; border: 1px solid transparent; font-weight: 800; cursor: pointer; font-family: inherit; font-size: .9375rem;
@@ -35,7 +35,7 @@ input.pin { text-align: center; letter-spacing: .5rem; font-size: 1.5rem; }
 .grid { display: grid; gap: .875rem; max-width: 1080px; margin: 0 auto; grid-template-columns: 1fr; @media (min-width: 900px) { grid-template-columns: 1.15fr .85fr; align-items: start; } }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #F3F4F6; border-radius: 12px; padding: 4px; gap: 4px;
-  button { border: none; background: transparent; padding: .625rem .25rem; border-radius: 9px; font-weight: 800; color: #6B7280; cursor: pointer; font-family: inherit; font-size: .875rem; &.on { background: #fff; color: #5B21B6; box-shadow: 0 1px 3px rgba(0,0,0,.1); } } }
+  button { border: none; background: transparent; padding: .625rem .25rem; border-radius: 9px; font-weight: 800; color: #6B7280; cursor: pointer; font-family: inherit; font-size: .875rem; &.on { background: #fff; color: #5B21B6;  } } }
 .search { position: relative; margin-top: .75rem; i { position: absolute; top: 50%; transform: translateY(-50%); left: .875rem; color: #9CA3AF; &.spin { left: auto; right: .875rem; } }
   input { margin-top: 0; padding-left: 2.5rem; } }
 .hits { border: 1px solid #E5E7EB; border-radius: 12px; margin-top: .5rem; overflow: hidden;

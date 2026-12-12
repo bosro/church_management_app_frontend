@@ -4,7 +4,7 @@
 
 .public-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: #eef2ff;
   padding: 2rem 1rem;
   display: flex;
   align-items: center;
@@ -27,7 +27,7 @@
   border-radius: 16px;
   padding: 3rem 2.5rem;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  
 
   @media (max-width: 640px) {
     padding: 2rem 1.5rem;
@@ -70,7 +70,7 @@
   i { font-size: 2.75rem; }
 
   &.success {
-    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    background: #d1fae5;
     i { color: #059669; }
     // Subtle pulse animation on load
     animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -171,7 +171,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.75rem;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: #4f46e5;
   color: white;
   border: none;
   border-radius: 10px;
@@ -184,8 +184,7 @@
   i { font-size: 1.125rem; }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+    
   }
 }
 

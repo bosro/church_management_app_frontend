@@ -110,7 +110,6 @@
 
     &:hover {
       background: #6D28D9;
-      transform: translateY(-2px);
       //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
   }
@@ -262,7 +261,6 @@
 
     &:hover {
       //box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
     }
 
     .stat-icon {
@@ -491,7 +489,6 @@
 
       &:hover {
         background: #6D28D9;
-        transform: translateY(-2px);
         //box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
       }
     }
@@ -552,7 +549,7 @@
   padding: 2rem;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  
   animation: slideUp 0.25s ease;
 
   @media (max-width: 480px) {

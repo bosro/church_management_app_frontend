@@ -40,7 +40,7 @@
   &:focus {
     outline: none;
     border-color: #5b21b6;
-    box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+    
   }
   &.error {
     border-color: #ef4444;
@@ -252,8 +252,7 @@ textarea.form-control {
   color: white;
   &:hover:not(:disabled) {
     background: #6d28d9;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
+    
   }
 }
 

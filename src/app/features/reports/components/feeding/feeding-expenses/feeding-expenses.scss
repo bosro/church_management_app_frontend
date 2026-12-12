@@ -143,7 +143,7 @@
   padding: 1rem 1.5rem;
   background: white;
   border-radius: 10px;
-  border-left: 3px solid #059669;
+  border: 1px solid #e5e7eb;
   margin-bottom: 1.25rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -910,7 +910,7 @@
   width: 100%;
   max-width: 400px;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  
   animation: slideUp 0.25s ease;
   @media (max-width: 480px) {
     border-radius: 16px 16px 0 0;
@@ -1006,8 +1006,7 @@
       color: white;
       &:hover:not(:disabled) {
         background: #b91c1c;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+        
       }
     }
   }

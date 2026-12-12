@@ -71,7 +71,7 @@ history.component.scss
 
   &:hover {
     border-color: #5B21B6;
-    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.1);
+    
   }
 }
 
@@ -90,7 +90,7 @@ history.component.scss
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+  background: #5B21B6;
   border-radius: 12px;
   flex-shrink: 0;
 
@@ -269,12 +269,12 @@ history.component.scss
 .transaction-list { display: flex; flex-direction: column; gap: 1rem; }
 
 .transaction-card { background: white; border: 1px solid #E5E7EB; border-radius: 12px; padding: 1.25rem; transition: all 0.2s;
-  &:hover { border-color: #5B21B6; box-shadow: 0 4px 12px rgba(91, 33, 182, 0.1); }
+  &:hover { border-color: #5B21B6;  }
 }
 
 .transaction-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #E5E7EB; }
 
-.transaction-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%); border-radius: 12px; flex-shrink: 0;
+.transaction-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #5B21B6; border-radius: 12px; flex-shrink: 0;
   i { font-size: 1.5rem; color: white; }
 }
 
