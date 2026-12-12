@@ -17,6 +17,8 @@ export interface VotingOverview {
   uniqueVoters: number | null;      // null when the database does not let this role see every vote
   eligibleVoters: number | null;    // null when it cannot be counted
   votesByDay: { day: string; votes: number }[];
+  /** Real count per nominee, taken from the votes themselves (empty when not visible). */
+  votesByNominee: Record<string, number>;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -293,12 +295,12 @@ export class VotingService {
     return from(
       (async (): Promise<VotingOverview> => {
         const overview: VotingOverview = {
-          totalVotes: nomineeVoteSum, uniqueVoters: null, eligibleVoters: null, votesByDay: [],
+          totalVotes: nomineeVoteSum, uniqueVoters: null, eligibleVoters: null, votesByDay: [], votesByNominee: {},
         };
 
         const votesRes = await this.supabase.client
           .from('voting_votes')
-          .select('voter_id, created_at')
+          .select('voter_id, nominee_id, created_at')
           .eq('category_id', categoryId)
           .limit(50000);
 
@@ -308,6 +310,9 @@ export class VotingService {
         if (!votesRes.error && rows.length > 0 && rows.length >= nomineeVoteSum) {
           overview.totalVotes = rows.length;
           overview.uniqueVoters = new Set(rows.map(r => r.voter_id)).size;
+          for (const r of rows) {
+            overview.votesByNominee[r.nominee_id] = (overview.votesByNominee[r.nominee_id] || 0) + 1;
+          }
           const byDay = new Map<string, number>();
           for (const r of rows) {
             const d = (r.created_at || '').slice(0, 10);

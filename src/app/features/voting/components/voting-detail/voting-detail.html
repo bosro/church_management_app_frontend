@@ -29,23 +29,29 @@
               <div class="hero-dates">
                 <div class="hero-date">
                   <i class="ri-calendar-line"></i>
-                  <span>Voting: {{ formatDate(category.voting_start_at) }} – {{ formatDate(category.voting_end_at)
-                    }}</span>
+                  <span>Voting: {{ formatDate(category.voting_start_at) }} – {{ formatDate(category.voting_end_at) }}</span>
                 </div>
                 <div class="hero-date" *ngIf="category.nominations_start_at">
                   <i class="ri-user-add-line"></i>
-                  <span>Nominations: {{ formatDate(category.nominations_start_at) }} – {{
-                    formatDate(category.nominations_end_at || '') }}</span>
+                  <span>Nominations: {{ formatDate(category.nominations_start_at) }} – {{ formatDate(category.nominations_end_at || '') }}</span>
                 </div>
               </div>
             </div>
             <div class="hero-right">
-              <div class="vote-budget">
+              <div class="vote-budget" *ngIf="canVote">
                 <div class="budget-circle">
                   <span class="budget-num">{{ votesRemaining }}</span>
                   <span class="budget-label">left</span>
                 </div>
                 <p>of {{ maxVotes }} vote{{ maxVotes !== 1 ? 's' : '' }}</p>
+              </div>
+              <!-- Admins observe: show the running total instead of a vote budget -->
+              <div class="vote-budget" *ngIf="!canVote">
+                <div class="budget-circle">
+                  <span class="budget-num">{{ totalVotesCast }}</span>
+                  <span class="budget-label">votes</span>
+                </div>
+                <p>cast so far</p>
               </div>
             </div>
           </div>
@@ -62,8 +68,11 @@
         <!-- Actions Bar -->
         <div class="actions-bar">
           <div class="tabs" *ngIf="canManage">
+            <button class="tab-btn" [class.active]="activeTab === 'results'" (click)="activeTab = 'results'">
+              <i class="ri-bar-chart-box-line"></i> Results
+            </button>
             <button class="tab-btn" [class.active]="activeTab === 'vote'" (click)="activeTab = 'vote'">
-              <i class="ri-vote-line"></i> Voting View
+              <i class="ri-vote-line"></i> Ballot Preview
             </button>
             <button class="tab-btn" [class.active]="activeTab === 'manage'" (click)="activeTab = 'manage'">
               <i class="ri-settings-3-line"></i> Manage Nominees
@@ -80,12 +89,15 @@
         <!-- ══ VOTING TAB ══ -->
         <div *ngIf="activeTab === 'vote'">
 
-          <div *ngIf="isVotingOpen && votesRemaining > 0" class="info-banner info-purple">
-            <i class="ri-information-line"></i>
-            <span>You have <strong>{{ votesRemaining }}</strong> vote{{ votesRemaining !== 1 ? 's' : '' }} remaining.
-              Click a nominee card to cast your vote.</span>
+          <div *ngIf="!canVote" class="info-banner info-blue">
+            <i class="ri-eye-line"></i>
+            <span>You're viewing the ballot as an administrator. Administrators run the vote and can't cast votes. Use the <strong>Results</strong> tab to follow progress.</span>
           </div>
-          <div *ngIf="isVotingOpen && votesRemaining === 0" class="info-banner info-green">
+          <div *ngIf="canVote && isVotingOpen && votesRemaining > 0" class="info-banner info-purple">
+            <i class="ri-information-line"></i>
+            <span>You have <strong>{{ votesRemaining }}</strong> vote{{ votesRemaining !== 1 ? 's' : '' }} remaining. Click a nominee card to cast your vote.</span>
+          </div>
+          <div *ngIf="canVote && isVotingOpen && votesRemaining === 0" class="info-banner info-green">
             <i class="ri-checkbox-circle-line"></i>
             <span>You've used all your votes! You can click a voted nominee to remove your vote.</span>
           </div>
@@ -107,9 +119,14 @@
           </div>
 
           <div *ngIf="!loadingNominees" class="nominees-grid">
-            <div *ngFor="let nominee of nominees; let i = index" class="nominee-card" [class.voted]="nominee.has_voted"
-              [class.voting-open]="isVotingOpen" (click)="isVotingOpen ? castVote(nominee) : null">
-              <div class="rank-badge" *ngIf="category.status === 'closed' || category.show_results">#{{ i + 1 }}</div>
+            <div
+              *ngFor="let nominee of nominees; let i = index"
+              class="nominee-card"
+              [class.voted]="nominee.has_voted"
+              [class.voting-open]="isVotingOpen && canVote"
+              (click)="isVotingOpen && canVote ? castVote(nominee) : null"
+            >
+              <div class="rank-badge" *ngIf="category.status === 'closed' || category.show_results || canManage">#{{ i + 1 }}</div>
               <div class="voted-check" *ngIf="nominee.has_voted"><i class="ri-check-line"></i></div>
 
               <div class="nominee-photo">
@@ -124,21 +141,20 @@
                 <p *ngIf="nominee.nominee_description">{{ nominee.nominee_description }}</p>
               </div>
 
-              <div class="vote-bar-container" *ngIf="category.status === 'closed' || category.show_results">
+              <div class="vote-bar-container" *ngIf="category.status === 'closed' || category.show_results || canManage">
                 <div class="vote-bar">
-                  <div class="vote-bar-fill" [style.width.%]="getVotePercent(nominee)"></div>
+                  <div class="vote-bar-fill" [style.width.%]="canManage ? getAdminPercent(nominee) : getVotePercent(nominee)"></div>
                 </div>
                 <div class="vote-stats">
-                  <span>{{ nominee.vote_count }} vote{{ nominee.vote_count !== 1 ? 's' : '' }}</span>
-                  <span>{{ getVotePercent(nominee) }}%</span>
+                  <span>{{ canManage ? votesFor(nominee) : nominee.vote_count }} vote{{ (canManage ? votesFor(nominee) : nominee.vote_count) !== 1 ? 's' : '' }}</span>
+                  <span>{{ canManage ? getAdminPercent(nominee) : getVotePercent(nominee) }}%</span>
                 </div>
               </div>
 
-              <div class="vote-action" *ngIf="isVotingOpen">
+              <div class="vote-action" *ngIf="isVotingOpen && canVote">
                 <div *ngIf="voting[nominee.id]" class="vote-loading"><i class="ri-loader-4-line spin"></i></div>
                 <div *ngIf="!voting[nominee.id]">
-                  <span *ngIf="nominee.has_voted" class="voted-label"><i class="ri-check-double-line"></i> Voted — click
-                    to remove</span>
+                  <span *ngIf="nominee.has_voted" class="voted-label"><i class="ri-check-double-line"></i> Voted — click to remove</span>
                   <span *ngIf="!nominee.has_voted" class="vote-label"><i class="ri-thumb-up-line"></i> Vote</span>
                 </div>
               </div>
@@ -152,6 +168,104 @@
           </div>
         </div>
 
+        <!-- ══ RESULTS TAB (admin only): live tracking ══ -->
+        <div *ngIf="activeTab === 'results' && canManage" class="results-panel">
+
+          <div class="results-toolbar">
+            <span class="results-updated" *ngIf="lastRefreshed">
+              Updated {{ lastRefreshed | date: 'shortTime' }}<span *ngIf="isVotingOpen"> · refreshes every 30 seconds</span>
+            </span>
+            <button class="btn-sm btn-refresh" (click)="refreshResults()" [disabled]="loadingOverview">
+              <i class="ri-refresh-line" [class.spin]="loadingOverview"></i> Refresh
+            </button>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-tile">
+              <span class="stat-label">Total votes cast</span>
+              <span class="stat-value">{{ totalVotesCast }}</span>
+              <span class="stat-note">{{ maxVotes }} vote{{ maxVotes !== 1 ? 's' : '' }} allowed per person</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">People who voted</span>
+              <span class="stat-value">{{ overview?.uniqueVoters ?? '—' }}</span>
+              <span class="stat-note" *ngIf="overview?.eligibleVoters != null">of {{ overview?.eligibleVoters }} eligible</span>
+              <span class="stat-note" *ngIf="overview?.eligibleVoters == null">eligible count unavailable</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Participation</span>
+              <span class="stat-value">{{ participationPct != null ? participationPct + '%' : '—' }}</span>
+              <span class="stat-note">of eligible members</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Nominees</span>
+              <span class="stat-value">{{ approvedCount }}</span>
+              <span class="stat-note">
+                on the ballot<span *ngIf="pendingCount > 0"> · {{ pendingCount }} pending</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="results-card">
+            <div class="results-card-head">
+              <h3>Voting period</h3>
+              <span class="time-left">{{ timeLeftLabel }}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" [style.width.%]="timeProgress"></div></div>
+            <div class="progress-dates">
+              <span>{{ formatDate(category.voting_start_at) }}</span>
+              <span>{{ timeProgress }}% elapsed</span>
+              <span>{{ formatDate(category.voting_end_at) }}</span>
+            </div>
+            <div class="pending-note" *ngIf="pendingCount > 0">
+              <i class="ri-time-line"></i>
+              {{ pendingCount }} nomination{{ pendingCount !== 1 ? 's are' : ' is' }} waiting for approval and
+              won't appear on the ballot until approved.
+              <button class="link-btn" (click)="activeTab = 'manage'">Review now</button>
+            </div>
+          </div>
+
+          <div class="results-card">
+            <div class="results-card-head">
+              <h3>Standings</h3>
+              <span class="time-left" *ngIf="isTie">Tied for first</span>
+            </div>
+
+            <div class="standings" *ngIf="rankedNominees.length > 0">
+              <div class="standing-row" *ngFor="let n of rankedNominees; let i = index" [class.leader]="i === 0 && leaderVotes > 0 && !isTie">
+                <span class="standing-rank">{{ i + 1 }}</span>
+                <div class="standing-body">
+                  <div class="standing-top">
+                    <span class="standing-name">{{ n.nominee_name }}</span>
+                    <span class="standing-count">{{ votesFor(n) }} vote{{ votesFor(n) !== 1 ? 's' : '' }} · {{ getAdminPercent(n) }}%</span>
+                  </div>
+                  <div class="progress-track slim"><div class="progress-fill" [style.width.%]="getAdminPercent(n)"></div></div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="rankedNominees.length === 0" class="empty-manage">
+              <i class="ri-user-add-line"></i>
+              <p>No approved nominees yet</p>
+              <span>Approve nominations in the Manage Nominees tab to put them on the ballot.</span>
+            </div>
+          </div>
+
+          <div class="results-card" *ngIf="overview && overview.votesByDay.length > 0">
+            <div class="results-card-head"><h3>Votes per day</h3></div>
+            <div class="day-bars">
+              <div class="day-bar" *ngFor="let d of overview.votesByDay">
+                <span class="day-bar-count">{{ d.votes }}</span>
+                <div class="day-bar-fill" [style.height.%]="(d.votes / maxDayVotes) * 100"></div>
+                <span class="day-bar-label">{{ formatDay(d.day) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="results-footnote" *ngIf="overview && overview.uniqueVoters == null">
+            Per-person numbers aren't available for your account, so only totals from the nominee counts are shown.
+          </p>
+        </div>
+
         <!-- ══ MANAGE TAB (admin only) ══ -->
         <div *ngIf="activeTab === 'manage' && canManage">
 
@@ -161,8 +275,7 @@
               <div class="explainer-icon"><i class="ri-time-line"></i></div>
               <div>
                 <strong>Pending</strong>
-                <p>Nominations submitted by members that haven't been reviewed yet. Approve them to make them visible on
-                  the voting ballot.</p>
+                <p>Nominations submitted by members that haven't been reviewed yet. Approve them to make them visible on the voting ballot.</p>
               </div>
             </div>
             <div class="explainer-box explainer-approved">
@@ -214,7 +327,7 @@
                         {{ n.is_approved ? 'On Ballot' : 'Pending' }}
                       </span>
                     </td>
-                    <td class="votes-cell">{{ n.vote_count }}</td>
+                    <td class="votes-cell">{{ votesFor(n) }}</td>
                     <td>
                       <div class="table-actions">
                         <button *ngIf="!n.is_approved" class="btn-sm btn-approve" (click)="approveNominee(n)">
@@ -275,8 +388,14 @@
         <label>Search Church Members</label>
         <div class="member-search-box">
           <i class="ri-search-line search-icon"></i>
-          <input type="text" [(ngModel)]="memberSearchTerm" (ngModelChange)="onMemberSearch($event)"
-            placeholder="Type a name to search..." class="member-search-input" autocomplete="off" />
+          <input
+            type="text"
+            [(ngModel)]="memberSearchTerm"
+            (ngModelChange)="onMemberSearch($event)"
+            placeholder="Type a name to search..."
+            class="member-search-input"
+            autocomplete="off"
+          />
           <div *ngIf="searchingMembers" class="search-spinner">
             <i class="ri-loader-4-line spin"></i>
           </div>
@@ -294,7 +413,11 @@
 
         <!-- Results -->
         <div class="member-results" *ngIf="memberSearchResults.length > 0">
-          <div *ngFor="let member of memberSearchResults" class="member-result-item" (click)="selectMember(member)">
+          <div
+            *ngFor="let member of memberSearchResults"
+            class="member-result-item"
+            (click)="selectMember(member)"
+          >
             <div class="result-photo">
               <img *ngIf="member.photo_url" [src]="member.photo_url" [alt]="getMemberFullName(member)" />
               <div *ngIf="!member.photo_url" class="result-placeholder">
@@ -310,8 +433,7 @@
         </div>
 
         <!-- No results -->
-        <div class="no-results"
-          *ngIf="!searchingMembers && memberSearchTerm.length >= 2 && memberSearchResults.length === 0">
+        <div class="no-results" *ngIf="!searchingMembers && memberSearchTerm.length >= 2 && memberSearchResults.length === 0">
           <i class="ri-user-search-line"></i>
           <p>No members found for "{{ memberSearchTerm }}"</p>
         </div>
@@ -321,8 +443,7 @@
       <div *ngIf="selectedMember">
         <div class="selected-member-card">
           <div class="selected-photo">
-            <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url"
-              [alt]="getMemberFullName(selectedMember)" />
+            <img *ngIf="selectedMember.photo_url" [src]="selectedMember.photo_url" [alt]="getMemberFullName(selectedMember)" />
             <div *ngIf="!selectedMember.photo_url" class="selected-placeholder">
               {{ selectedMember.first_name.charAt(0) }}{{ selectedMember.last_name.charAt(0) }}
             </div>
@@ -338,9 +459,12 @@
 
         <div class="form-group" style="margin-top: 1.25rem;">
           <label>Why are you nominating them? <span class="optional-label">Optional</span></label>
-          <textarea [(ngModel)]="nominationNote"
-            placeholder="e.g., Always the first to volunteer, dedicated to the youth ministry..." class="form-input"
-            rows="3"></textarea>
+          <textarea
+            [(ngModel)]="nominationNote"
+            placeholder="e.g., Always the first to volunteer, dedicated to the youth ministry..."
+            class="form-input"
+            rows="3"
+          ></textarea>
         </div>
 
         <div class="modal-info-box">
@@ -352,7 +476,11 @@
 
     <div class="modal-footer">
       <button class="btn-secondary" (click)="closeNominateModal()">Cancel</button>
-      <button class="btn-primary" (click)="submitNomination()" [disabled]="!selectedMember || submittingNomination">
+      <button
+        class="btn-primary"
+        (click)="submitNomination()"
+        [disabled]="!selectedMember || submittingNomination"
+      >
         <span *ngIf="!submittingNomination">
           <i class="ri-send-plane-line"></i> Submit Nomination
         </span>
@@ -376,8 +504,7 @@
     <p>
       You are about to remove <strong>{{ nomineeToDelete?.nominee_name }}</strong> from the nominees list.
       <span *ngIf="(nomineeToDelete?.vote_count || 0) > 0" class="warning-note">
-        This nominee has {{ nomineeToDelete?.vote_count }} vote{{ nomineeToDelete?.vote_count !== 1 ? 's' : '' }} which
-        will also be removed.
+        This nominee has {{ nomineeToDelete?.vote_count }} vote{{ nomineeToDelete?.vote_count !== 1 ? 's' : '' }} which will also be removed.
       </span>
     </p>
     <div class="confirm-actions">

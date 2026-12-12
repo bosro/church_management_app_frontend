@@ -335,24 +335,35 @@ export class VotingDetail implements OnInit, OnDestroy {
 
   /** Sum of every nominee's vote_count (approved nominees only can hold votes). */
   get allVoteSum(): number { return this.allNominees.reduce((s, n) => s + (n.vote_count || 0), 0); }
-  get totalVotesCast(): number { return this.overview?.totalVotes ?? this.allVoteSum; }
+  get totalVotesCast(): number {
+    return Math.max(this.overview?.totalVotes ?? 0, this.allVoteSum);
+  }
   get approvedCount(): number { return this.allNominees.filter(n => n.is_approved).length; }
   get pendingCount(): number { return this.allNominees.filter(n => !n.is_approved).length; }
+
+  /**
+   * Votes for one nominee. Uses the nominee's stored counter, but if the real votes
+   * are visible to this admin and show more, those win (the stored counter can lag
+   * behind when the database trigger that maintains it is missing).
+   */
+  votesFor(n: VotingNominee): number {
+    return Math.max(n.vote_count || 0, this.overview?.votesByNominee?.[n.id] || 0);
+  }
 
   get rankedNominees(): VotingNominee[] {
     return this.allNominees
       .filter(n => n.is_approved)
-      .sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0) || a.nominee_name.localeCompare(b.nominee_name));
+      .sort((a, b) => this.votesFor(b) - this.votesFor(a) || a.nominee_name.localeCompare(b.nominee_name));
   }
-  get leaderVotes(): number { return this.rankedNominees[0]?.vote_count || 0; }
+  get leaderVotes(): number { return this.rankedNominees[0] ? this.votesFor(this.rankedNominees[0]) : 0; }
   /** True when two or more nominees share the top spot with at least one vote. */
   get isTie(): boolean {
     const r = this.rankedNominees;
-    return r.length > 1 && r[0].vote_count > 0 && r[0].vote_count === r[1].vote_count;
+    return r.length > 1 && this.votesFor(r[0]) > 0 && this.votesFor(r[0]) === this.votesFor(r[1]);
   }
   getAdminPercent(n: VotingNominee): number {
     const total = this.totalVotesCast;
-    return total ? Math.round(((n.vote_count || 0) / total) * 100) : 0;
+    return total ? Math.round((this.votesFor(n) / total) * 100) : 0;
   }
 
   /** Share of eligible people who have voted at least once. */
