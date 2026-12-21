@@ -18,6 +18,10 @@
         <span class="stat-value">{{ inactiveUsersCount }}</span>
         <span class="stat-label">Inactive</span>
       </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ attentionCount }}</span>
+        <span class="stat-label">Need attention</span>
+      </div>
     </div>
   </div>
 
@@ -101,6 +105,8 @@
             <span class="status-badge" [class.active]="user.is_active" [class.inactive]="!user.is_active">
               {{ user.is_active ? 'Active' : 'Inactive' }}
             </span>
+            <span class="status-badge warn" *ngIf="isUnconfirmed(user)">Email not confirmed</span>
+            <span class="status-badge warn" *ngIf="isPending(user)">Pending approval</span>
           </td>
           <td>{{ formatDate(user.created_at) }}</td>
           <td>
@@ -112,6 +118,16 @@
               <button *ngIf="!user.church_id && isAdminRole(user.role)" class="btn-icon btn-provision"
                 (click)="openProvisionModal(user)" title="Provision Church">
                 <i class="ri-building-2-line"></i>
+              </button>
+
+              <button *ngIf="needsVerification(user)" class="btn-icon btn-verify" (click)="openVerifyModal(user)"
+                title="Verify email, approve & activate">
+                <i class="ri-shield-check-line"></i>
+              </button>
+
+              <button *ngIf="isUnconfirmed(user)" class="btn-icon btn-resend" (click)="resendConfirmation(user)"
+                [disabled]="resendingId === user.id" title="Resend confirmation email">
+                <i class="ri-mail-send-line"></i>
               </button>
 
               <button class="btn-icon" [class.btn-activate]="!user.is_active" [class.btn-deactivate]="user.is_active"
@@ -322,6 +338,47 @@
         <button class="btn btn-danger" (click)="confirmDeleteUser()" [disabled]="deleting">
           <i class="ri-delete-bin-line"></i>
           {{ deleting ? 'Deleting...' : 'Delete Permanently' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verify User Modal -->
+  <div class="modal-overlay" *ngIf="showVerifyModal" (click)="closeVerifyModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Verify &amp; Activate User</h2>
+        <button class="close-btn" (click)="closeVerifyModal()">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" *ngIf="userToVerify">
+        <div class="delete-user-info">
+          <div class="user-avatar">{{ (userToVerify.full_name || userToVerify.email).charAt(0).toUpperCase() }}</div>
+          <div>
+            <strong>{{ userToVerify.full_name || 'No name' }}</strong>
+            <p>{{ userToVerify.email }}</p>
+            <p>{{ userToVerify.church?.name || 'No Church' }} · {{ userToVerify.role }}</p>
+          </div>
+        </div>
+
+        <p class="modal-description">
+          This will mark the email as confirmed, approve the account and activate it, so the person can sign in right away.
+          Only do this if you trust that the email address belongs to them.
+        </p>
+
+        <div *ngIf="errorMessage" class="alert alert-error">
+          <i class="ri-error-warning-line"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeVerifyModal()" [disabled]="verifying">Cancel</button>
+        <button class="btn btn-primary" (click)="confirmVerifyUser()" [disabled]="verifying">
+          <i class="ri-shield-check-line"></i>
+          {{ verifying ? 'Verifying...' : 'Verify, Approve & Activate' }}
         </button>
       </div>
     </div>

@@ -47,7 +47,19 @@ export class Users implements OnInit {
     { value: 'all', label: 'All Status' },
     { value: 'active', label: 'Active' },
     { value: 'inactive', label: 'Inactive' },
+    { value: 'unverified', label: 'Email not confirmed' },
+    { value: 'pending', label: 'Pending approval' },
+    { value: 'attention', label: 'Needs attention' },
   ];
+
+  // email-confirmation info from auth.users (filled by the admin_user_auth_status RPC)
+  authStatus: Record<string, { email_confirmed_at: string | null; last_sign_in_at: string | null }> = {};
+  authStatusLoaded = false;
+
+  showVerifyModal = false;
+  userToVerify: UserWithChurch | null = null;
+  verifying = false;
+  resendingId = '';
 
   showProvisionModal = false;
   provisionUserId = '';
@@ -81,10 +93,92 @@ export class Users implements OnInit {
         this.users = data;
         this.applyFilters();
         this.loading = false;
+        this.loadAuthStatuses();
       },
       error: (error) => {
         this.errorMessage = error.message || 'Failed to load users';
         this.loading = false;
+      },
+    });
+  }
+
+  /** Loads who has really confirmed their email. If the SQL has not been run yet, the page still works. */
+  loadAuthStatuses(): void {
+    this.adminService.getAuthStatuses().subscribe({
+      next: (map) => {
+        this.authStatus = map;
+        this.authStatusLoaded = true;
+        this.applyFilters();
+      },
+      error: (error) => {
+        console.error('Could not load email confirmation status:', error);
+        this.authStatusLoaded = false;
+      },
+    });
+  }
+
+  isUnconfirmed(user: UserWithChurch): boolean {
+    if (!this.authStatusLoaded) return false;
+    const s = this.authStatus[user.id];
+    return !!s && !s.email_confirmed_at;
+  }
+
+  isPending(user: UserWithChurch): boolean {
+    return (user.approval_status || 'pending') === 'pending';
+  }
+
+  needsAttention(user: UserWithChurch): boolean {
+    return this.isUnconfirmed(user) || this.isPending(user) || !user.is_active;
+  }
+
+  needsVerification(user: UserWithChurch): boolean {
+    return this.isUnconfirmed(user) || this.isPending(user);
+  }
+
+  openVerifyModal(user: UserWithChurch): void {
+    this.userToVerify = user;
+    this.showVerifyModal = true;
+    this.errorMessage = '';
+  }
+
+  closeVerifyModal(): void {
+    this.showVerifyModal = false;
+    this.userToVerify = null;
+  }
+
+  confirmVerifyUser(): void {
+    if (!this.userToVerify) return;
+    this.verifying = true;
+    this.errorMessage = '';
+
+    this.adminService.verifyUser(this.userToVerify.id).subscribe({
+      next: () => {
+        this.successMessage = `${this.userToVerify?.email} verified, approved and activated.`;
+        this.verifying = false;
+        this.closeVerifyModal();
+        this.loadUsers();
+        setTimeout(() => (this.successMessage = ''), 4000);
+      },
+      error: (error) => {
+        this.errorMessage = error.message || 'Failed to verify user';
+        this.verifying = false;
+      },
+    });
+  }
+
+  resendConfirmation(user: UserWithChurch): void {
+    this.resendingId = user.id;
+    this.errorMessage = '';
+    this.adminService.resendConfirmationEmail(user.email).subscribe({
+      next: () => {
+        this.successMessage = `Confirmation email sent to ${user.email}.`;
+        this.resendingId = '';
+        setTimeout(() => (this.successMessage = ''), 4000);
+      },
+      error: (error) => {
+        this.errorMessage = error.message || 'Could not resend the email';
+        this.resendingId = '';
+        setTimeout(() => (this.errorMessage = ''), 5000);
       },
     });
   }
@@ -114,7 +208,10 @@ export class Users implements OnInit {
       const matchesStatus =
         this.selectedStatus === 'all' ||
         (this.selectedStatus === 'active' && user.is_active) ||
-        (this.selectedStatus === 'inactive' && !user.is_active);
+        (this.selectedStatus === 'inactive' && !user.is_active) ||
+        (this.selectedStatus === 'unverified' && this.isUnconfirmed(user)) ||
+        (this.selectedStatus === 'pending' && this.isPending(user)) ||
+        (this.selectedStatus === 'attention' && this.needsAttention(user));
 
       return matchesSearch && matchesRole && matchesStatus;
     });
@@ -205,6 +302,13 @@ export class Users implements OnInit {
 
   toggleUserStatus(user: UserWithChurch): void {
     const newStatus = !user.is_active;
+
+    // Activating someone who is unconfirmed or still pending would not let them in,
+    // so run the full verify + approve + activate instead.
+    if (newStatus && this.needsVerification(user)) {
+      this.openVerifyModal(user);
+      return;
+    }
 
     this.adminService.toggleUserStatus(user.id, newStatus).subscribe({
       next: () => {
@@ -343,6 +447,10 @@ export class Users implements OnInit {
 
   get activeUsersCount(): number {
     return this.users.filter((u) => u.is_active).length;
+  }
+
+  get attentionCount(): number {
+    return this.users.filter((u) => this.needsAttention(u)).length;
   }
 
   get inactiveUsersCount(): number {

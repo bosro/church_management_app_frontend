@@ -35,7 +35,8 @@ export class VotingManage implements OnInit, OnDestroy {
   ngOnInit(): void {
     const canManage =
       this.permissionService.isAdmin ||
-      this.permissionService.hasRole(['church_admin', 'pastor']);
+      this.permissionService.hasRole(['church_admin', 'pastor']) ||
+      this.permissionService.voting.manage;
     if (!canManage) {
       this.router.navigate(['/main/voting']);
       return;

@@ -290,6 +290,7 @@ const routes: Routes = [
         canActivate: [PermissionGuard],
         data: {
           requiresFeature: 'voting',
+          permission: 'voting.manage',
           roles: [...ALL_STAFF_ROLES, 'member'],
         },
         loadChildren: () =>

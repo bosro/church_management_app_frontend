@@ -32,7 +32,8 @@ export class VotingList implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.canManage =
       this.permissionService.isAdmin ||
-      this.permissionService.hasRole(['church_admin', 'pastor']);
+      this.permissionService.hasRole(['church_admin', 'pastor']) ||
+      this.permissionService.voting.manage;
     this.loadCategories();
   }
 

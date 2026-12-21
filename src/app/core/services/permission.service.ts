@@ -97,6 +97,12 @@ export class PermissionService {
     };
   }
 
+  get voting() {
+    return {
+      manage: this.can('voting.manage'),
+    };
+  }
+
   get branches() {
     return {
       view: this.can('branches.view'),

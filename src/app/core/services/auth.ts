@@ -186,7 +186,26 @@ export class AuthService {
           throw new Error('Profile not found');
         }
 
-        const userProfile = profile[0];
+        let userProfile = profile[0];
+
+        // Supabase says the email is confirmed but the profile was never updated: repair it now.
+        if ((userProfile.approval_status || 'pending') === 'pending' && data.user?.email_confirmed_at) {
+          const { data: synced, error: syncError } =
+            await this.supabase.client.rpc('sync_my_confirmation');
+          if (syncError || synced !== true) {
+            console.error('sync_my_confirmation failed:', syncError);
+            await this.supabase.client.auth.signOut();
+            throw new Error(
+              'Your email is confirmed, but we could not finish activating your account. Please try again or contact support.',
+            );
+          }
+          const { data: fresh } = await this.supabase.query<User>('profiles', {
+            filters: { id: data.user.id },
+            select: '*',
+          });
+          userProfile = fresh?.[0] ?? userProfile;
+        }
+
         const approvalStatus = userProfile.approval_status || 'pending';
 
         if (approvalStatus === 'pending') {
@@ -376,7 +395,9 @@ export class AuthService {
       needsEmailConfirmation: !data.user.email_confirmed_at,
       pendingApproval: false,
       message:
-        'Please check your email to confirm your account. Once confirmed, you can sign in immediately!',
+        error || result?.success === false
+          ? 'Your account was created, but we could not finish setting up your church. Please confirm your email, then contact support.'
+          : 'Please check your email to confirm your account. Once confirmed, you can sign in immediately!',
     };
   }
 
@@ -397,6 +418,14 @@ export class AuthService {
       role: role,
       phone_number: signUpData.phone,
     };
+
+    // Keep the church details on the auth user, so a half-finished sign-up can be repaired later
+    if (signUpData.signup_type === 'admin') {
+      userMetadata['church_name'] = signUpData.church_name;
+      userMetadata['church_location'] = signUpData.church_location;
+      userMetadata['church_size'] = signUpData.church_size;
+      userMetadata['position'] = signUpData.position;
+    }
 
     // Only members carry a church_id at signup time
     if (signUpData.signup_type === 'member' && signUpData.church_id) {
@@ -475,7 +504,12 @@ export class AuthService {
 
         let errorMessage = 'Failed to sign up';
 
-        if (
+        if (/load failed|failed to fetch|networkerror|respondwith/i.test(error.message || '')) {
+          errorMessage =
+            'We could not reach the server. Check your internet connection and try again. If a confirmation email arrives, your account was already created.';
+        } else if (/rate limit/i.test(error.message || '')) {
+          errorMessage = 'Too many emails were requested. Please wait a while and try again.';
+        } else if (
           error.message?.includes('User already registered') ||
           error.message?.includes('already been registered') ||
           error.code === '23505'

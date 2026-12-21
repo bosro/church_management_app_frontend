@@ -8,6 +8,7 @@ import {
   UserPermission,
   RoleTemplate,
   AVAILABLE_PERMISSIONS,
+  HIDDEN_PERMISSION_CATEGORIES,
   Permission,
   PermissionCategory,
   UserListResult,
@@ -665,13 +666,16 @@ export class UserRolesService {
   // ==================== UTILITY ====================
 
   getAvailablePermissions(): Permission[] {
-    return AVAILABLE_PERMISSIONS;
+    return AVAILABLE_PERMISSIONS.filter(
+      (p) => !HIDDEN_PERMISSION_CATEGORIES.includes(p.category),
+    );
   }
 
   getPermissionsByCategory(): Record<string, Permission[]> {
     const grouped: Record<string, Permission[]> = {};
 
     AVAILABLE_PERMISSIONS.forEach((permission) => {
+      if (HIDDEN_PERMISSION_CATEGORIES.includes(permission.category)) return;
       if (!grouped[permission.category]) {
         grouped[permission.category] = [];
       }

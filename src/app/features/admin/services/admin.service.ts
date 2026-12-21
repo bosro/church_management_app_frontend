@@ -499,4 +499,58 @@ export class AdminService {
       catchError((err) => throwError(() => err)),
     );
   }
+
+  /**
+   * Email-confirmation info from auth.users (super admin only, via RPC).
+   * Returns a map of user id -> { email_confirmed_at, last_sign_in_at }.
+   */
+  getAuthStatuses(): Observable<
+    Record<string, { email_confirmed_at: string | null; last_sign_in_at: string | null }>
+  > {
+    return from(this.supabase.client.rpc('admin_user_auth_status')).pipe(
+      map(({ data, error }) => {
+        if (error) throw new Error(error.message);
+        const out: Record<string, { email_confirmed_at: string | null; last_sign_in_at: string | null }> = {};
+        for (const row of (data as any[]) || []) {
+          out[row.id] = {
+            email_confirmed_at: row.email_confirmed_at,
+            last_sign_in_at: row.last_sign_in_at,
+          };
+        }
+        return out;
+      }),
+    );
+  }
+
+  /**
+   * Manually verify a user's email, approve and activate them (super admin only).
+   */
+  verifyUser(userId: string): Observable<any> {
+    return from(
+      this.supabase.client.rpc('admin_verify_user', { p_user_id: userId }),
+    ).pipe(
+      map(({ data, error }) => {
+        if (error) throw new Error(error.message);
+        if (data?.success === false) throw new Error(data.message);
+        return data;
+      }),
+    );
+  }
+
+  /**
+   * Send the sign-up confirmation email again.
+   */
+  resendConfirmationEmail(email: string): Observable<void> {
+    return from(
+      this.supabase.client.auth.resend({
+        type: 'signup',
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/email-confirmed` },
+      }),
+    ).pipe(
+      map(({ error }) => {
+        if (error) throw new Error(error.message);
+      }),
+    );
+  }
 }

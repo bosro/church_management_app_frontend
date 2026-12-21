@@ -173,7 +173,6 @@ export class Sidebar implements OnInit {
     //   roles: ['church_admin', 'pastor', 'senior_pastor', 'associate_pastor'],
     //   excludeRoles: ['super_admin'],
     // },
-    { icon: 'ri-play-circle-line', label: 'Tutorials', route: '/main/tutorials', active: false, excludeRoles: ['super_admin'] },
     {
       icon: 'ri-calendar-check-line',
       label: 'Attendance',
@@ -270,10 +269,13 @@ export class Sidebar implements OnInit {
       route: '/main/voting',
       active: false,
       featureFlag: 'voting', // ← ADD
+      permission: 'voting.manage', // lets anyone granted "Manage Voting" see the menu
       roles: [
         'church_admin',
         'pastor',
         'member',
+        'cell_leader',
+        'secretary',
         'group_leader',
         'ministry_leader',
         'senior_pastor',
@@ -315,6 +317,8 @@ export class Sidebar implements OnInit {
       permission: 'users.permissions',
       excludeRoles: ['super_admin'],
     },
+    { icon: 'ri-play-circle-line', label: 'Tutorials', route: '/main/tutorials', active: false, excludeRoles: ['super_admin'] },
+
     { icon: 'ri-customer-service-2-line', label: 'Help & Support', route: '/main/support', active: false },
     {
       icon: 'ri-bar-chart-line',

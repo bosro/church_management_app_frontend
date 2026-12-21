@@ -330,6 +330,7 @@ export class RoleTemplates implements OnInit, OnDestroy {
       events: 'ri-calendar-event-line',
       communications: 'ri-message-3-line',
       forms: 'ri-file-list-3-line',
+      voting: 'ri-award-line',
       branches: 'ri-building-line',
       sermons: 'ri-volume-up-line',
       settings: 'ri-settings-3-line',

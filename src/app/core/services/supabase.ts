@@ -36,6 +36,20 @@ export class SupabaseService {
       environment.supabaseUrl,
       environment.supabaseAnonKey,
       {
+        global: {
+          // Keep login/sign-up and Edge Function calls away from the service worker.
+          // (Not applied to database calls: they would read the parameter as a filter.)
+          fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+            if (typeof input === 'string' || input instanceof URL) {
+              const url = new URL(input.toString());
+              if (/^\/(auth|functions)\/v1\//.test(url.pathname)) {
+                url.searchParams.set('ngsw-bypass', 'true');
+                return fetch(url.toString(), init);
+              }
+            }
+            return fetch(input, init);
+          },
+        },
         auth: {
           persistSession: true,
           autoRefreshToken: true,

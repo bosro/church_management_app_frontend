@@ -14,10 +14,17 @@ import { takeUntil, takeWhile } from 'rxjs/operators';
 export class EmailConfirmed implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   countdown = 10;
+  linkFailed = false;
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
+    // Supabase reports an expired or already-used link in the URL
+    const query = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.substring(1));
+    this.linkFailed = ['error', 'error_code'].some((k) => query.has(k) || hash.has(k));
+    if (this.linkFailed) return;
+
     // Start countdown
     interval(1000)
       .pipe(

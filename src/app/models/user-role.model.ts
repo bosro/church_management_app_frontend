@@ -29,6 +29,7 @@ export type PermissionCategory =
   | 'events'
   | 'communications'
   | 'forms'
+  | 'voting'
   | 'branches'
   | 'sermons'
   | 'settings'
@@ -109,6 +110,9 @@ export const AVAILABLE_PERMISSIONS: Permission[] = [
   { name: 'forms.submissions', label: 'View Submissions', category: 'forms', description: 'View and export form submissions' },
   { name: 'forms.delete', label: 'Delete Forms', category: 'forms', description: 'Delete forms and submissions' },
 
+  // Voting
+  { name: 'voting.manage', label: 'Manage Voting', category: 'voting', description: 'Create voting categories, approve nominees and follow live results (this person manages the vote, so they cannot vote in it)' },
+
   // Branches
   { name: 'branches.view', label: 'View Branches', category: 'branches', description: 'View branch information' },
   { name: 'branches.manage', label: 'Manage Branches', category: 'branches', description: 'Create, edit, and delete branches' },
@@ -131,6 +135,13 @@ export const AVAILABLE_PERMISSIONS: Permission[] = [
   { name: 'users.permissions', label: 'Manage Permissions', category: 'users', description: 'Grant and revoke user permissions' },
   { name: 'users.roles', label: 'Manage Roles', category: 'users', description: 'Create and edit role templates' }
 ];
+
+/**
+ * Categories that exist in the code but have no entry in the app menu, so they are
+ * not shown on the permission screens. Their permission names stay valid, so any
+ * existing grants keep working. Remove a category from this list to show it again.
+ */
+export const HIDDEN_PERMISSION_CATEGORIES: PermissionCategory[] = ['forms'];
 
 // Permission utility functions
 export function getPermissionByName(name: string): Permission | undefined {

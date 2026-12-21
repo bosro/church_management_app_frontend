@@ -66,7 +66,8 @@ export class VotingDetail implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.canManage =
       this.permissionService.isAdmin ||
-      this.permissionService.hasRole(['church_admin', 'pastor']);
+      this.permissionService.hasRole(['church_admin', 'pastor']) ||
+      this.permissionService.voting.manage;
     // canManage = super_admin, church_admin, pastor: the people who run the vote
     this.canVote = !this.canManage;
     this.categoryId = this.route.snapshot.paramMap.get('id') || '';
