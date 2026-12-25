@@ -17,10 +17,16 @@
               <p class="subtitle">Create award categories and let members vote</p>
             </div>
           </div>
-          <button *ngIf="canManage" class="btn-primary" (click)="createCategory()">
-            <i class="ri-add-line"></i>
-            New Category
-          </button>
+          <div *ngIf="canManage" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-secondary" [disabled]="exporting" (click)="exportWinners()">
+              <i class="ri-download-2-line"></i>
+              {{ exporting ? 'Exporting…' : 'Export winners' }}
+            </button>
+            <button class="btn-primary" (click)="createCategory()">
+              <i class="ri-add-line"></i>
+              New Category
+            </button>
+          </div>
         </div>
 
         <!-- Alerts -->

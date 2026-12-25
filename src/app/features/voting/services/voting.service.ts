@@ -337,6 +337,68 @@ export class VotingService {
     ).pipe(catchError(err => throwError(() => err)));
   }
 
+  // ── EXPORT ────────────────────────────────────────────
+
+  /**
+   * Final standings for every category, ranked, ready for a spreadsheet.
+   * Real vote counts (from the votes themselves) win over the stored counter when visible,
+   * the same rule the results page uses.
+   */
+  async getStandingsForExport(): Promise<{
+    category: string; status: string; rank: number; nominee: string; votes: number; result: string;
+  }[]> {
+    const catsRes = await this.supabase.client
+      .from('voting_categories')
+      .select('*')
+      .eq('church_id', this.churchId)
+      .order('voting_start_at', { ascending: true });
+    if (catsRes.error) throw new Error(catsRes.error.message);
+    const cats = (catsRes.data || []).map(c => this.enrichCategory(c));
+
+    const out: { category: string; status: string; rank: number; nominee: string; votes: number; result: string }[] = [];
+    const statusText: Record<string, string> = {
+      upcoming: 'Upcoming', nominations_open: 'Nominations open', voting_open: 'Voting open', closed: 'Closed',
+    };
+
+    for (const cat of cats) {
+      const nomRes = await this.supabase.client
+        .from('voting_nominees').select('*')
+        .eq('category_id', cat.id).eq('is_approved', true);
+      if (nomRes.error) throw new Error(nomRes.error.message);
+      const nominees = nomRes.data || [];
+      if (!nominees.length) continue;
+
+      const sum = nominees.reduce((a: number, n: any) => a + (n.vote_count || 0), 0);
+      const overview = await new Promise<VotingOverview | null>((resolve) =>
+        this.getVotingOverview(cat.id, sum).subscribe({ next: resolve, error: () => resolve(null) }));
+
+      const rows = nominees
+        .map((n: any) => ({
+          name: n.nominee_name as string,
+          votes: Math.max(n.vote_count || 0, overview?.votesByNominee?.[n.id] || 0),
+        }))
+        .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
+
+      const top = rows[0].votes;
+      const tiedAtTop = rows.filter(r => r.votes === top).length > 1;
+      const closed = cat.status === 'closed';
+
+      let rank = 0, prev = -1;
+      rows.forEach((r, i) => {
+        if (r.votes !== prev) { rank = i + 1; prev = r.votes; }
+        let result = '';
+        if (r.votes > 0 && rank === 1) {
+          result = closed ? (tiedAtTop ? 'Winner (tie)' : 'Winner') : 'Leading (voting not closed)';
+        }
+        out.push({
+          category: cat.title, status: statusText[cat.status || 'upcoming'] || '',
+          rank, nominee: r.name, votes: r.votes, result,
+        });
+      });
+    }
+    return out;
+  }
+
   // ── HELPERS ───────────────────────────────────────────
 
   private enrichCategory(c: any): VotingCategory {

@@ -487,3 +487,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover:not(:disabled) { background: #f3f4f6; }
+  &:disabled { opacity: .6; cursor: not-allowed; }
+}

@@ -22,6 +22,7 @@ export class VotingList implements OnInit, OnDestroy {
   successMessage = '';
 
   canManage = false;
+  exporting = false;
 
   constructor(
     private votingService: VotingService,
@@ -57,6 +58,43 @@ export class VotingList implements OnInit, OnDestroy {
           this.loading = false;
         },
       });
+  }
+
+
+  /** Download every category's final standings as one spreadsheet-friendly CSV. */
+  async exportWinners(): Promise<void> {
+    if (this.exporting) return;
+    this.exporting = true;
+    this.errorMessage = '';
+    try {
+      const rows = await this.votingService.getStandingsForExport();
+      if (!rows.length) {
+        this.errorMessage = 'There are no approved nominees to export yet.';
+        return;
+      }
+      const esc = (v: unknown) => {
+        let t = String(v ?? '');
+        if (/^[=+\-@]/.test(t)) t = "'" + t; // stop spreadsheet formulas from names
+        return '"' + t.replace(/"/g, '""') + '"';
+      };
+      const lines = [
+        ['Category', 'Status', 'Rank', 'Nominee', 'Votes', 'Result'].map(esc).join(','),
+        ...rows.map(r => [r.category, r.status, r.rank, r.nominee, r.votes, r.result].map(esc).join(',')),
+      ];
+      const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `voting-winners-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      this.successMessage = 'Winners exported.';
+      setTimeout(() => (this.successMessage = ''), 3000);
+    } catch (e: any) {
+      this.errorMessage = e?.message || 'Failed to export winners';
+    } finally {
+      this.exporting = false;
+    }
   }
 
   viewCategory(id: string): void {
